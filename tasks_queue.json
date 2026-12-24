@@ -1,0 +1,10 @@
+[
+  {
+    "id": "demo-001",
+    "department": "research",
+    "task_goal": "Find one high-pain B2B micro-SaaS idea buildable in 7 days for $0.",
+    "attempt": 1,
+    "status": "pending",
+    "submission": "We should build an AI chatbot app for everyone. People love AI!"
+  }
+]
