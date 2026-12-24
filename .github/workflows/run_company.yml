@@ -1,0 +1,66 @@
+name: Run MEENIK AI Team (Milo + Kiko, Pip, Byte, Zuzu, Toto)
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-daily-team:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Kiko — E1 (Daily SaaS Research)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+        run: python3 employee_research.py
+
+      - name: Run Pip — E2 (Product Strategist — 7-Day MVP Spec)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+        run: python3 employee_product.py
+
+      - name: Run Byte — E3 (Engineering & QA — MVP Builder)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+        run: python3 employee_developer.py
+
+      - name: Run Zuzu — E4 (Organic Growth & Design)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+        run: python3 employee_content.py
+
+      - name: Run Toto — E5 (Sales & Support — Draft Only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+        run: python3 employee_outreach.py
+
+      - name: Run Milo — Head Agent (Review & Telegram Alert)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 head_agent.py
+
+      - name: Save updated queue, review log, builds, marketing, and outreach drafts
+        run: |
+          git config user.name "ai-company-bot"
+          git config user.email "ai-company@users.noreply.github.com"
+          git add tasks_queue.json review_log.json builds/ marketing/ outreach/ || true
+          git diff --cached --quiet || (git commit -m "Daily Full AI Company (E1-E5+Head) run" && git push)
