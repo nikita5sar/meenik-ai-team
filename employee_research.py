@@ -131,10 +131,13 @@ def collect_global_signals(industry_query: str) -> list:
 
 
 def call_gemini(payload_text: str) -> dict:
-    url = (
-        f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
-    )
+    import time
+    primary = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    candidates = []
+    for m in [primary, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"]:
+        if m and m not in candidates:
+            candidates.append(m)
+
     body = {
         "system_instruction": {"parts": [{"text": RESEARCH_EMPLOYEE_PROMPT}]},
         "contents": [{"parts": [{"text": payload_text}]}],
@@ -143,20 +146,37 @@ def call_gemini(payload_text: str) -> dict:
             "responseMimeType": "application/json",
         },
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Gemini API error {e.code}: {e.read().decode()}")
-
-    raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(raw_text)
+    encoded = json.dumps(body).encode("utf-8")
+    last_err = None
+    for model in candidates:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
+        for delay in [0, 5, 12, 25]:
+            if delay:
+                print(f"[Retrying {model} in {delay}s after transient error...]")
+                time.sleep(delay)
+            req = urllib.request.Request(
+                url,
+                data=encoded,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
+                return json.loads(raw_text)
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="ignore")
+                last_err = RuntimeError(f"Gemini API error {e.code} ({model}): {err_body}")
+                if e.code in (429, 500, 502, 503, 504):
+                    continue
+                if e.code == 404:
+                    break
+                raise last_err
+            except Exception as e:
+                last_err = e
+                continue
+    raise RuntimeError(f"All Gemini models failed after retries: {last_err}")
 
 
 def load_queue() -> list:
