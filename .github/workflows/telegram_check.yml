@@ -1,0 +1,63 @@
+name: MEENIK Telegram Remote Control
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meenik-bot
+  cancel-in-progress: false
+
+jobs:
+  check-telegram-commands:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Telegram for Founder messages, changes, user metrics & button taps
+        id: tg
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FOUNDER_FORM_ENDPOINT: ${{ secrets.FOUNDER_FORM_ENDPOINT }}
+        run: python3 telegram_listener.py
+
+      - name: Run Connected MEENIK Pipeline (Milo Silent QA + Publish + Growth Alert)
+        if: steps.tg.outputs.should_run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FOUNDER_FORM_ENDPOINT: ${{ secrets.FOUNDER_FORM_ENDPOINT }}
+          CUSTOM_TOPIC: ${{ steps.tg.outputs.custom_topic }}
+          FOUNDER_CHANGE_NOTE: ${{ steps.tg.outputs.founder_change }}
+        run: python3 run_pipeline.py
+
+      - name: Save state, decisions, growth tracker, live Pages docs & assets
+        run: |
+          git config user.name "ai-company-bot"
+          git config user.email "ai-company@users.noreply.github.com"
+          [ -f telegram_state.json ] && git add telegram_state.json
+          [ -f tasks_queue.json ] && git add tasks_queue.json
+          [ -f review_log.json ] && git add review_log.json
+          [ -f milo_consultations.json ] && git add milo_consultations.json
+          [ -f name_checks.json ] && git add name_checks.json
+          [ -f growth_tracker.json ] && git add growth_tracker.json
+          [ -f agent_memory.json ] && git add agent_memory.json
+          [ -d waitlist ] && git add waitlist
+          [ -d builds ] && git add builds
+          [ -d docs ] && git add docs
+          [ -d marketing ] && git add marketing
+          [ -d outreach ] && git add outreach
+          git diff --cached --quiet || (git commit -m "Telegram sync & MEENIK v6 live publish" && git push)

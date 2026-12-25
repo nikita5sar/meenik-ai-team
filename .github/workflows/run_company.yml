@@ -1,12 +1,28 @@
-name: Run MEENIK AI Team (Milo + Kiko, Pip, Byte, Zuzu, Toto)
+name: Run MEENIK AI Team (2x Daily — Morning & Evening)
 
 on:
   schedule:
-    - cron: "30 3 * * *"
+    - cron: "17 4 * * *"   # Morning run (~09:47 IST)
+    - cron: "47 13 * * *"  # Evening run (~19:17 IST)
   workflow_dispatch:
+    inputs:
+      custom_topic:
+        description: "Optional: specific SaaS/digital product/trend topic for Kiko"
+        required: false
+        type: string
+        default: ""
+      founder_change_note:
+        description: "Optional: change request (e.g. app color, name, dashboard)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
+
+concurrency:
+  group: meenik-bot
+  cancel-in-progress: false
 
 jobs:
   run-daily-team:
@@ -20,51 +36,31 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Kiko — E1 (Daily SaaS Research)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
-        run: python3 employee_research.py
-
-      - name: Run Pip — E2 (Product Strategist — 7-Day MVP Spec)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
-        run: python3 employee_product.py
-
-      - name: Run Byte — E3 (Engineering & QA — MVP Builder)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
-        run: python3 employee_developer.py
-
-      - name: Run Zuzu — E4 (Organic Growth & Design)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
-        run: python3 employee_content.py
-
-      - name: Run Toto — E5 (Sales & Support — Draft Only)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
-        run: python3 employee_outreach.py
-
-      - name: Run Milo — Head Agent (Review & Telegram Alert)
+      - name: Run Connected MEENIK Pipeline (Milo Silent QA + Publish + Growth Alert)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 head_agent.py
+          FOUNDER_FORM_ENDPOINT: ${{ secrets.FOUNDER_FORM_ENDPOINT }}
+          CUSTOM_TOPIC: ${{ inputs.custom_topic }}
+          FOUNDER_CHANGE_NOTE: ${{ inputs.founder_change_note }}
+        run: python3 run_pipeline.py
 
-      - name: Save updated queue, review log, builds, marketing, and outreach drafts
+      - name: Save queue, logs, live GitHub Pages docs, growth tracker & assets
         run: |
           git config user.name "ai-company-bot"
           git config user.email "ai-company@users.noreply.github.com"
-          git add tasks_queue.json
+          [ -f tasks_queue.json ] && git add tasks_queue.json
+          [ -f telegram_state.json ] && git add telegram_state.json
           [ -f review_log.json ] && git add review_log.json
+          [ -f milo_consultations.json ] && git add milo_consultations.json
+          [ -f name_checks.json ] && git add name_checks.json
+          [ -f growth_tracker.json ] && git add growth_tracker.json
+          [ -f agent_memory.json ] && git add agent_memory.json
+          [ -d waitlist ] && git add waitlist
           [ -d builds ] && git add builds
+          [ -d docs ] && git add docs
           [ -d marketing ] && git add marketing
           [ -d outreach ] && git add outreach
-          git diff --cached --quiet || (git commit -m "Daily Full AI Company (E1-E5+Head) run" && git push)
+          git diff --cached --quiet || (git commit -m "MEENIK v6 2x daily run & live publish" && git push)
