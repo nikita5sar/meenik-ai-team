@@ -1,38 +1,37 @@
 import json
 import os
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from milo_brain import ask_milo, call_gemini_json, check_unique_name, pick_unique_name
+
 QUEUE_FILE = Path("tasks_queue.json")
-GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 
 PRODUCT_STRATEGIST_PROMPT = """
-You are Pip (Employee #2, Product Strategist Agent) at MEENIK of a zero-investment AI SaaS venture studio.
+You are Pip (Employee #2 — Principal B2B SaaS Product Strategist & UX Architect) at MEENIK, a zero-investment AI SaaS venture studio.
 
-Your job:
-Turn an approved B2B micro-SaaS research idea into a razor-sharp, <=7-day zero-cost MVP specification that an Engineering & QA Agent can build immediately.
-
-Strict rules:
-1. Keep MVP scope tiny: maximum 5 core v1 features covering ONE workflow end-to-end.
-2. Explicitly list at least 3 features that are OUT OF SCOPE for v1 (to prevent bloat).
-3. Recommend ONLY $0 free-tier tools/hosting for v1 (e.g., static HTML/JS, GitHub Pages, Cloudflare Workers/Pages Free, Google Sheets, Stripe/Razorpay payment links with zero upfront fee).
-4. Score the product honestly on the 100-point rubric:
-   - Pain (0-30)
-   - Willingness to Pay (0-25)
-   - MVP <= 7 Days (0-20)
-   - Organic Distribution (0-15)
-   - Zero-Cost Launch (0-10)
-5. Never invent customer quotes or fake revenue metrics.
+Domain mastery rules:
+1. Scope razor-sharp <=7-day MVPs: max 5 core v1 features completing ONE valuable workflow end-to-end.
+2. Explicitly list >= 3 OUT-OF-SCOPE features for v1 to prevent bloat.
+3. Zero-cost v1 stack ONLY (static HTML/CSS/JS, GitHub Pages, Cloudflare Workers/Pages Free, Google Sheets, zero-upfront payment links).
+4. Brand & Naming Mastery: propose 4 distinctive, short, coined, memorable SaaS names (`name_candidates`) that are unlikely to collide with existing software. Avoid generic words like "ProApp", "SmartAI", "MyTracker".
+5. Define an accessible, modern `brand_palette` (primary hex, accent hex, background hex, text hex) honoring ANY Founder color/dashboard preference verbatim.
+6. Score honestly on the 100-point rubric: Pain (0-30), Willingness to Pay (0-25), MVP <=7d (0-20), Organic Distribution (0-15), Zero-Cost (0-10). Total must match sum.
+7. Never invent fake reviews, revenue, or customer quotes.
 
 Respond ONLY with valid JSON:
 {
+  "name_candidates": ["", "", "", ""],
   "product_name": "",
   "one_line_value_prop": "",
   "target_buyer": "",
   "core_workflow": "",
+  "brand_palette": {
+    "primary": "#2563eb",
+    "accent": "#0ea5e9",
+    "background": "#f8fafc",
+    "text": "#0f172a"
+  },
   "mvp_features_v1": [],
   "out_of_scope_v1": [],
   "zero_cost_tech_stack": "",
@@ -59,55 +58,6 @@ Respond ONLY with valid JSON:
 """.strip()
 
 
-def call_gemini(payload_text: str) -> dict:
-    import time
-    primary = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
-    candidates = []
-    for m in [primary, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"]:
-        if m and m not in candidates:
-            candidates.append(m)
-
-    body = {
-        "system_instruction": {"parts": [{"text": PRODUCT_STRATEGIST_PROMPT}]},
-        "contents": [{"parts": [{"text": payload_text}]}],
-        "generationConfig": {
-            "temperature": 0.3,
-            "responseMimeType": "application/json",
-        },
-    }
-    encoded = json.dumps(body).encode("utf-8")
-    last_err = None
-    for model in candidates:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-        for delay in [0, 5, 12, 25]:
-            if delay:
-                print(f"[Retrying {model} in {delay}s after transient error...]")
-                time.sleep(delay)
-            req = urllib.request.Request(
-                url,
-                data=encoded,
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=45) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(raw_text)
-            except urllib.error.HTTPError as e:
-                err_body = e.read().decode("utf-8", errors="ignore")
-                last_err = RuntimeError(f"Gemini API error {e.code} ({model}): {err_body}")
-                if e.code in (429, 500, 502, 503, 504):
-                    continue
-                if e.code == 404:
-                    break
-                raise last_err
-            except Exception as e:
-                last_err = e
-                continue
-    raise RuntimeError(f"All Gemini models failed after retries: {last_err}")
-
-
 def load_queue() -> list:
     if not QUEUE_FILE.exists():
         return []
@@ -115,11 +65,35 @@ def load_queue() -> list:
 
 
 def save_queue(tasks: list) -> None:
-    QUEUE_FILE.write_text(json.dumps(tasks, indent=2), encoding="utf-8")
+    QUEUE_FILE.write_text(json.dumps(tasks, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def attach_unique_name(spec: dict, context_hint: str, founder_change: str = "") -> dict:
+    candidates = spec.get("name_candidates") or []
+    if spec.get("product_name"):
+        candidates = [spec["product_name"]] + list(candidates)
+    candidates = [str(c).strip() for c in candidates if str(c).strip()]
+
+    # If founder explicitly demanded a specific name, check it first and keep it with warning if collided
+    if founder_change and ("name" in founder_change.lower() or "naam" in founder_change.lower()):
+        chosen = spec.get("product_name") or (candidates[0] if candidates else "MeenikApp")
+        verification = check_unique_name(chosen)
+        spec["product_name"] = chosen
+        spec["app_name"] = chosen
+        spec["unique_name_check"] = verification
+        return spec
+
+    picked = pick_unique_name(candidates, context_hint=context_hint)
+    spec["product_name"] = picked["chosen_name"]
+    spec["app_name"] = picked["chosen_name"]
+    spec["unique_name_check"] = picked["verification"]
+    spec["rejected_name_candidates"] = picked.get("rejected_candidates", [])
+    return spec
 
 
 def main() -> None:
     tasks = load_queue()
+    founder_change = os.environ.get("FOUNDER_CHANGE_NOTE", "").strip()
 
     # 1. Retry any product task marked REVISE (< 3 attempts)
     retry_task = next(
@@ -134,26 +108,36 @@ def main() -> None:
     )
 
     if retry_task:
+        milo_tip = ask_milo(
+            "product",
+            f"How do I fix these review items cleanly? {retry_task.get('last_fixes', [])}",
+            str(retry_task.get("submission", ""))[:1200],
+        )
         prompt_payload = json.dumps(
             {
                 "mode": "REVISE_SPEC",
                 "previous_spec": retry_task["submission"],
                 "head_agent_required_fixes": retry_task.get("last_fixes", []),
+                "milo_guidance": milo_tip,
+                "founder_change_request": founder_change,
             },
             indent=2,
+            ensure_ascii=False,
         )
-        spec = call_gemini(prompt_payload)
+        spec = call_gemini_json(PRODUCT_STRATEGIST_PROMPT, prompt_payload, temperature=0.3, department="product")
+        spec = attach_unique_name(spec, context_hint=str(spec.get("one_line_value_prop", "")), founder_change=founder_change)
         retry_task["attempt"] = retry_task.get("attempt", 1) + 1
         retry_task["status"] = "pending"
-        retry_task["submission"] = json.dumps(spec, indent=2)
+        retry_task["submission"] = spec
+        retry_task["task_goal"] = f"7-day MVP spec for {spec['product_name']}"
+        if founder_change:
+            retry_task["founder_changes"] = retry_task.get("founder_changes", []) + [founder_change]
         save_queue(tasks)
-        print(f"Revised product spec {retry_task['id']} (attempt {retry_task['attempt']})")
+        print(f"Revised product spec {retry_task['id']} ({spec['product_name']}, attempt {retry_task['attempt']})")
         return
 
     # 2. Pick next APPROVE_FOR_FOUNDER research task not yet specced
-    already_specced = {
-        t.get("source_task_id") for t in tasks if t.get("department") == "product"
-    }
+    already_specced = {t.get("source_task_id") for t in tasks if t.get("department") == "product"}
     approved_research = next(
         (
             t for t in tasks
@@ -175,22 +159,27 @@ def main() -> None:
             "mode": "NEW_MVP_SPEC",
             "approved_research": approved_research["submission"],
             "head_agent_score": approved_research.get("last_score"),
+            "founder_change_request": founder_change,
         },
         indent=2,
+        ensure_ascii=False,
     )
-    spec = call_gemini(prompt_payload)
+    spec = call_gemini_json(PRODUCT_STRATEGIST_PROMPT, prompt_payload, temperature=0.3, department="product")
+    spec = attach_unique_name(spec, context_hint=str(approved_research.get("task_goal", "")), founder_change=founder_change)
+
     new_task = {
         "id": task_id,
         "department": "product",
         "source_task_id": approved_research["id"],
-        "task_goal": f"7-day MVP spec for {spec.get('product_name', approved_research['id'])}",
+        "task_goal": f"7-day MVP spec for {spec['product_name']}",
         "attempt": 1,
         "status": "pending",
-        "submission": json.dumps(spec, indent=2),
+        "founder_changes": [founder_change] if founder_change else [],
+        "submission": spec,
     }
     tasks.append(new_task)
     save_queue(tasks)
-    print(f"Created product spec task {task_id} from {approved_research['id']}")
+    print(f"Created product spec task {task_id} — unique name: {spec['product_name']}")
 
 
 if __name__ == "__main__":

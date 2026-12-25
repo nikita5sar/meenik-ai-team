@@ -7,6 +7,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
+from milo_brain import call_gemini_json
+
 QUEUE_FILE = Path("tasks_queue.json")
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -35,7 +37,7 @@ RESEARCH_EMPLOYEE_PROMPT = """
 You are Kiko (Employee #1, Global Market Intelligence Agent) at MEENIK, a zero-investment AI SaaS venture studio.
 
 Your daily job:
-Analyze the live global signals provided (`today_industry` + `live_signals` collected from Hacker News, GitHub, and Google News RSS) and propose ONE specific, boring, high-pain B2B micro-SaaS or micro-app idea that a solo founder can build in <= 7 days at $0 cost.
+Analyze the live global signals provided (`today_industry` + `live_signals` collected from Hacker News, GitHub, and Google News RSS) and propose ONE specific, high-pain B2B micro-SaaS, micro-app, digital product (template/toolkit/dashboard), or data-backed trending opportunity that a solo founder can build and publish in <= 7 days at $0 cost. Never misuse data, never fabricate metrics/URLs, and keep everything ethical and professional.
 
 Strict rules:
 1. Analyze data globally across ALL industries — prioritize today's rotating industry (`today_industry`), OR pick the strongest real pain signal inside `live_signals`.
@@ -131,53 +133,7 @@ def collect_global_signals(industry_query: str) -> list:
 
 
 def call_gemini(payload_text: str) -> dict:
-    import time
-    primary = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
-    candidates = []
-    for m in [primary, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"]:
-        if m and m not in candidates:
-            candidates.append(m)
-
-    body = {
-        "system_instruction": {"parts": [{"text": RESEARCH_EMPLOYEE_PROMPT}]},
-        "contents": [{"parts": [{"text": payload_text}]}],
-        "generationConfig": {
-            "temperature": 0.5,
-            "responseMimeType": "application/json",
-        },
-    }
-    encoded = json.dumps(body).encode("utf-8")
-    last_err = None
-    for model in candidates:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-        for delay in [0, 5, 12, 25]:
-            if delay:
-                print(f"[Retrying {model} in {delay}s after transient error...]")
-                time.sleep(delay)
-            req = urllib.request.Request(
-                url,
-                data=encoded,
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=45) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(raw_text)
-            except urllib.error.HTTPError as e:
-                err_body = e.read().decode("utf-8", errors="ignore")
-                last_err = RuntimeError(f"Gemini API error {e.code} ({model}): {err_body}")
-                if e.code in (429, 500, 502, 503, 504):
-                    continue
-                if e.code == 404:
-                    break
-                raise last_err
-            except Exception as e:
-                last_err = e
-                continue
-    raise RuntimeError(f"All Gemini models failed after retries: {last_err}")
-
+    return call_gemini_json(RESEARCH_EMPLOYEE_PROMPT, payload_text, temperature=0.3, department="research")
 
 def load_queue() -> list:
     if not QUEUE_FILE.exists():
@@ -196,9 +152,15 @@ def main() -> None:
     ]
 
     now = datetime.now(timezone.utc)
-    day_index = now.timetuple().tm_yday % len(GLOBAL_INDUSTRIES)
-    industry_name, industry_query = GLOBAL_INDUSTRIES[day_index]
-    print(f"Today's global industry focus: {industry_name}")
+    custom_topic = os.environ.get("CUSTOM_TOPIC", "").strip()
+    if custom_topic:
+        industry_name = f"Founder Request: {custom_topic}"
+        industry_query = custom_topic
+        print(f"Custom Founder topic requested: {custom_topic}")
+    else:
+        day_index = now.timetuple().tm_yday % len(GLOBAL_INDUSTRIES)
+        industry_name, industry_query = GLOBAL_INDUSTRIES[day_index]
+        print(f"Today's global industry focus: {industry_name}")
 
     live_signals = collect_global_signals(industry_query)
     print(f"Collected {len(live_signals)} live global signals.")
