@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prruvi — Client Approval Portal & Version Control</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            background-color: #fafafa;
+            color: #18181b;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-xl mx-auto w-full space-y-8">
+        
+        <!-- Header / Value Prop -->
+        <div class="text-center space-y-4">
+            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 border border-indigo-100">
+                Private Beta Waitlist
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900">
+                Stop unbilled client revisions. Lock scope effortlessly.
+            </h1>
+            <p class="text-base sm:text-lg text-zinc-600">
+                The dead-simple client approval portal and version control tracker built specifically for boutique creative agencies.
+            </p>
+        </div>
+
+        <!-- Benefit Bullets -->
+        <div class="bg-white rounded-2xl shadow-xs border border-zinc-200 p-6 space-y-4">
+            <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">✓</div>
+                <p class="text-sm text-zinc-700"><strong class="text-zinc-900">Instant Secure Sharing:</strong> Upload creative files and share secure client magic links with zero login friction.</p>
+            </div>
+            <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">✓</div>
+                <p class="text-sm text-zinc-700"><strong class="text-zinc-900">Pin-Point Comments:</strong> Let clients drop visual feedback directly onto deliverables without endless email threads.</p>
+            </div>
+            <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">✓</div>
+                <p class="text-sm text-zinc-700"><strong class="text-zinc-900">Scope-Lock Sign-Off:</strong> Freeze revisions instantly with one-click version approvals and automated timestamp logging.</p>
+            </div>
+        </div>
+
+        <!-- Google-Form Style Card Stack -->
+        <div class="bg-white rounded-2xl shadow-sm border border-zinc-200 overflow-hidden">
+            <!-- Top Accent Bar -->
+            <div class="h-2 bg-[#4f46e5] w-full"></div>
+
+            <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="p-6 sm:p-8 space-y-6">
+                <input type="hidden" name="_subject" value="New Waitlist Signup — Prruvi">
+                
+                <!-- Contact Information -->
+                <div class="space-y-4 pb-6 border-b border-zinc-100">
+                    <h2 class="text-lg font-semibold text-zinc-900">Request Early Access</h2>
+                    
+                    <div class="space-y-1">
+                        <label class="block text-sm font-medium text-zinc-700" for="name">Your Name <span class="text-cyan-600">*</span></label>
+                        <input type="text" id="name" name="name" required class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#4f46e5] focus:border-transparent">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-sm font-medium text-zinc-700" for="email">Work Email <span class="text-cyan-600">*</span></label>
+                        <input type="email" id="email" name="email" required class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#4f46e5] focus:border-transparent">
+                    </div>
+                </div>
+
+                <!-- Q1 -->
+                <div class="space-y-1">
+                    <label class="block text-sm font-medium text-zinc-700" for="q1_current_problem">What is your biggest frustration with current client review and approval tools? <span class="text-cyan-600">*</span></label>
+                    <textarea id="q1_current_problem" name="q1_current_problem" rows="3" required class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#4f46e5] focus:border-transparent"></textarea>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-1">
+                    <label class="block text-sm font-medium text-zinc-700" for="q2_why_our_app">Why do you want to try Prruvi for your agency? <span class="text-cyan-600">*</span></label>
+                    <textarea id="q2_why_our_app" name="q2_why_our_app" rows="3" required class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#4f46e5] focus:border-transparent"></textarea>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-1">
+                    <label class="block text-sm font-medium text-zinc-700" for="q3_timeline">How soon do you need a tool like Prruvi in your workflow? <span class="text-cyan-600">*</span></label>
+                    <select id="q3_timeline" name="q3_timeline" required class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-[#4f46e5] focus:border-transparent">
+                        <option value="" disabled selected>Select timeline...</option>
+                        <option value="This week">This week</option>
+                        <option value="Within 2 weeks">Within 2 weeks</option>
+                        <option value="Within 1 month">Within 1 month</option>
+                        <option value="Just exploring">Just exploring</option>
+                    </select>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-1">
+                    <label class="block text-sm font-medium text-zinc-700" for="q4_willing_to_pay">Would you be willing to pay $29/month if Prruvi permanently solves unbilled revisions? <span class="text-cyan-600">*</span></label>
+                    <select id="q4_willing_to_pay" name="q4_willing_to_pay" required class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-[#4f46e5] focus:border-transparent">
+                        <option value="" disabled selected>Select option...</option>
+                        <option value="Yes monthly">Yes monthly</option>
+                        <option value="Yes one-time">Yes one-time</option>
+                        <option value="Maybe after free trial">Maybe after free trial</option>
+                        <option value="Only free">Only free</option>
+                    </select>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-1">
+                    <label class="block text-sm font-medium text-zinc-700" for="q5_must_have_feature">What is the #1 must-have feature you want on Day 1? (Optional)</label>
+                    <input type="text" id="q5_must_have_feature" name="q5_must_have_feature" class="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#4f46e5] focus:border-transparent">
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit" class="w-full py-3 px-4 rounded-xl text-white font-medium bg-[#4f46e5] hover:bg-indigo-700 transition duration-150 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[#4f46e5]">
+                        Join Private Beta Waitlist
+                    </button>
+                </div>
+
+                <!-- Success State Container -->
+                <div id="success-message" class="hidden text-center py-6 space-y-3">
+                    <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto font-bold text-xl">✓</div>
+                    <h3 class="text-lg font-semibold text-zinc-900">You're on the list!</h3>
+                    <p class="text-sm text-zinc-600">Thank you for helping us shape Prruvi. We'll reach out as soon as your agency workspace is ready.</p>
+                    <p id="demo-counter" class="text-xs text-zinc-400 mt-2"></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-zinc-500 py-4">
+            &copy; 2026 Prruvi. Built with zero-investment venture studio methodology.
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successMessage = document.getElementById('success-message');
+        const demoCounter = document.getElementById('demo-counter');
+
+        form.addEventListener('submit', function(e) {
+            const actionAttr = form.getAttribute('action');
+            
+            if (actionAttr === 'https://formspree.io/f/maejanak' || actionAttr.includes('FORM_ENDPOINT_HERE') || actionAttr === '') {
+                e.preventDefault();
+                
+                // Save submission locally for demo preview
+                const formData = new FormData(form);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
+                dataObj['submitted_at'] = new Date().toISOString();
+                
+                let signups = JSON.parse(localStorage.getItem('prruvi_waitlist') || '[]');
+                signups.push(dataObj);
+                localStorage.setItem('prruvi_waitlist', JSON.stringify(signups));
+                
+                // Hide form inputs and show success
+                Array.from(form.children).forEach(child => {
+                    if (child !== successMessage) {
+                        child.style.display = 'none';
+                    }
+                });
+                
+                successMessage.classList.remove('hidden');
+                demoCounter.textContent = `(Demo Preview Count: ${signups.length} signup(s) stored locally)`;
+            } else {
+                // Allow normal POST submission to Formspree/etc.
+                return true;
+            }
+        });
+    </script>
+</body>
+</html>

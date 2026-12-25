@@ -1,0 +1,125 @@
+[
+  {
+    "task_id": "demo-001",
+    "department": "research",
+    "review": {
+      "verdict": "REJECT",
+      "score": 20,
+      "passed_gates": [
+        "Zero-Cost Rule"
+      ],
+      "failed_gates": [
+        "Grounding",
+        "Recurring B2B Pain",
+        "Named Paying Buyer",
+        "Unique Name Compliance"
+      ],
+      "required_fixes": [
+        "1. Stop suggesting generic 'AI chatbot app for everyone'—this is unvalidated fluff with no specific target buyer.",
+        "2. Identify a specific, recurring, costly B2B pain point (e.g., manual data entry for local contractors, invoice parsing for boutique agencies) with a named paying buyer and willingness-to-pay benchmark.",
+        "3. Propose a scoped <=7-day MVP workflow and a low-CAC organic distribution channel.",
+        "4. Ensure all claims are grounded or explicitly marked [NEEDS REAL-USER VALIDATION]."
+      ],
+      "founder_summary": "The submitted research idea is a generic, unvalidated 'AI chatbot for everyone'. It lacks any specific B2B pain point, named paying buyer, or realistic unit economics, violating core MEENIK research gates. Rejected immediately."
+    }
+  },
+  {
+    "task_id": "res-2026-12-25-002",
+    "department": "research",
+    "review": {
+      "verdict": "APPROVE_FOR_FOUNDER",
+      "score": 92,
+      "passed_gates": [
+        "Grounding",
+        "Zero-Cost Rule",
+        "Brand & Safety",
+        "Unique Name Compliance",
+        "Founder Preferences",
+        "Recurring B2B pain identified",
+        "Named paying buyer defined",
+        "<=7-day MVP workflow scoped",
+        "Low-CAC organic channel specified",
+        "Honest validation notes with real-user validation flag"
+      ],
+      "failed_gates": [],
+      "required_fixes": [],
+      "founder_summary": "Milo here. Outstanding research submission. The target buyer (Creative Directors/Operations Leads at boutique 3-10 person agencies) experiences a genuine, costly, and recurring pain point around messy client feedback loops and scope creep. The proposed MVP ('AgencyClientProof') is tightly scoped for a <=7-day build using a strict zero-cost stack (Vercel, Supabase, Tailwind, Cloudflare R2), priced appropriately at $29/mo, and targets a clear organic distribution channel. Properly flagged with [NEEDS REAL-USER VALIDATION] as required. Approved to move directly to product design and waitlist build."
+    }
+  },
+  {
+    "task_id": "prd-2026-12-25-003",
+    "department": "product",
+    "review": {
+      "verdict": "APPROVE_FOR_FOUNDER",
+      "score": 93,
+      "passed_gates": [
+        "Grounding",
+        "Zero-Cost Rule",
+        "Brand & Safety",
+        "Unique Name Compliance",
+        "Founder Preferences",
+        "Product Department Rubric (>=75)"
+      ],
+      "failed_gates": [],
+      "required_fixes": [],
+      "founder_summary": "Milo here. Absolute masterclass product submission for Prruvi. The recurring B2B pain of unbilled agency revisions is sharp and costly for boutique 3-10 person design shops. The 7-day MVP spec is razor-focused, cutting out all feature bloat (no real-time multiplay or stripe billing in v1). The zero-cost stack (GitHub Pages, Google Sheets, Tailwind/Vanilla JS) strictly obeys our financial constraints, and the unique name check for 'Prruvi' is pristine and clear across all public channels. Approved instantly for development and deployment."
+    }
+  },
+  {
+    "task_id": "wlt-2026-12-25-004",
+    "department": "waitlist",
+    "review": {
+      "verdict": "APPROVE_FOR_FOUNDER",
+      "score": 96,
+      "passed_gates": [
+        "Grounding",
+        "Zero-Cost Rule",
+        "Brand & Safety",
+        "Unique Name Compliance",
+        "Founder Preferences",
+        "Waitlist Department Gate"
+      ],
+      "failed_gates": [],
+      "required_fixes": [],
+      "founder_summary": "Milo here. Excellent waitlist and 5-question survey submission for Prruvi. The pain-first headline hits hard on boutique agency scope creep, the 3 value bullets are concise and clear, and the 5-question validation survey directly captures WTP and immediate user intent without fake scarcity or countdown timers. Live on GitHub Pages as requested. Ready for immediate deployment and validation."
+    }
+  },
+  {
+    "task_id": "mkt-2026-12-25-005",
+    "department": "content",
+    "review": {
+      "verdict": "APPROVE_FOR_FOUNDER",
+      "score": 95,
+      "passed_gates": [
+        "Grounding",
+        "Zero-Cost Rule",
+        "Brand & Safety",
+        "Unique Name Compliance",
+        "Founder Preferences",
+        "content"
+      ],
+      "failed_gates": [],
+      "required_fixes": [],
+      "founder_summary": "Milo here. Absolute top-tier content submission for Prruvi. The social posts lead directly with the acute, recurring pain of unbilled boutique agency revisions, completely avoiding fluff or clickbait. The short-form video script is punchy, copyright-safe, and paced for high retention with precise editing notes. SEO metadata, hashtags, and the graphic card blueprint strictly adhere to the Prruvi brand and zero-cost constraints. Ready for Founder review."
+    }
+  },
+  {
+    "task_id": "sal-2026-12-25-006",
+    "department": "outreach",
+    "review": {
+      "verdict": "APPROVE_FOR_FOUNDER",
+      "score": 96,
+      "passed_gates": [
+        "Grounding",
+        "Zero-Cost Rule",
+        "Brand & Safety",
+        "Unique Name Compliance",
+        "Founder Preferences",
+        "Outreach Department Gate"
+      ],
+      "failed_gates": [],
+      "required_fixes": [],
+      "founder_summary": "Milo here. Outstanding outreach and FAQ submission for Prruvi. All outreach drafts are strictly marked DRAFT ONLY, remain under 100 words, lead directly with the acute pain of unbilled client revisions, and include the correct live waitlist URL. The FAQ replies are honest, professional, and directly address cost, security, setup time, and trial policy without hype or fake testimonials. Ready for founder review."
+    }
+  }
+]

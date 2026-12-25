@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Prruvi",
+    "slug": "prruvi",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-25T06:05:39.428293+00:00"
+  }
+]

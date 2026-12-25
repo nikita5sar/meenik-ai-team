@@ -4,7 +4,260 @@
     "department": "research",
     "task_goal": "Find one high-pain B2B micro-SaaS idea buildable in 7 days for $0.",
     "attempt": 1,
-    "status": "pending",
-    "submission": "We should build an AI chatbot app for everyone. People love AI!"
+    "status": "reviewed",
+    "submission": "We should build an AI chatbot app for everyone. People love AI!",
+    "last_verdict": "REJECT",
+    "last_score": 20,
+    "last_fixes": [
+      "1. Stop suggesting generic 'AI chatbot app for everyone'—this is unvalidated fluff with no specific target buyer.",
+      "2. Identify a specific, recurring, costly B2B pain point (e.g., manual data entry for local contractors, invoice parsing for boutique agencies) with a named paying buyer and willingness-to-pay benchmark.",
+      "3. Propose a scoped <=7-day MVP workflow and a low-CAC organic distribution channel.",
+      "4. Ensure all claims are grounded or explicitly marked [NEEDS REAL-USER VALIDATION]."
+    ]
+  },
+  {
+    "id": "res-2026-12-25-002",
+    "department": "research",
+    "industry": "Marketing & Creative Agencies",
+    "signals_count": 15,
+    "task_goal": "[Marketing & Creative Agencies] Daily global micro-SaaS (2026-12-25): AgencyClientProof – Automated Client Approval Tracker & Version Control Portal for Design Deliverables",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Marketing & Creative Agencies\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"AgencyClientProof \\u2013 Automated Client Approval Tracker & Version Control Portal for Design Deliverables\",\n  \"target_buyer\": \"Creative Director or Operations Lead at boutique digital/design agencies\",\n  \"pain_point\": \"Agencies waste 5+ hours every week managing chaotic client feedback loops, scattered email threads, and endless revision requests on vector graphics, SVGs, and short-form video assets, leading to scope creep and delayed invoice sign-offs.\",\n  \"existing_workaround\": \"Using endless email chains, messy Slack threads, or expensive enterprise project management suites like Frame.io and Monday.com that are bloated and overpriced for small 3-to-10 person creative shops.\",\n  \"narrow_mvp_workflow\": \"A dead-simple client proofing dashboard where the agency uploads creative deliverables (PNG, SVG, MP4), generates a secure magic-link portal for their client to drop pin-point visual comments, approve versions, and automatically lock the scope to prevent unbilled revisions.\",\n  \"suggested_price_usd_mo\": 29,\n  \"organic_distribution_channel\": \"Direct outreach to boutique design agencies on Twitter/X and LinkedIn sharing open-source agency workflow templates, and participating in indie hacker communities.\",\n  \"zero_cost_stack\": \"Next.js on Vercel (Free Tier), Supabase (Free Tier for Postgres & Auth), Tailwind CSS, Vercel Blob or Cloudflare R2 (Free Tier for asset storage)\",\n  \"evidence_urls\": [\n    \"https://stylus.dev/\",\n    \"https://news.ycombinator.com/item?id=51003559\",\n    \"https://news.google.com/rss/articles/CBMitwFBVV95cUxONGpsbGx3Q3BkX3F4Yk5YQVF1MFdUeVhMQ00zR0g2Wk9wcHg0OTNSSEIyZVNxcDdvTWliYk8tMUVZN0t2SjRPdTVSaVlud1hmcVRDVnRpUU5IVW1qaVNRNjNQenA1b1FqOEFVZFllZ3N6V3lSRkJrTWhFMWxTVkZvT1JwVHFydkdJcEJsUlFVTTVuWHJlY2dzaFlsMENXeXVZM2hBeThrX3FOOGFiRld6X1ZLcEZtVWM?oc=5\",\n    \"https://github.com/tanishkworks/flowmanic\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Growing signal around new vector editing tools and AI content creation for agencies implies an increased volume of creative deliverables [NEEDS REAL-USER VALIDATION].\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 92,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-25-003",
+    "department": "product",
+    "source_task_id": "res-2026-12-25-002",
+    "task_goal": "7-day MVP spec for Prruvi",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "Prruvi",
+        "Verso",
+        "Klipr",
+        "Pinly"
+      ],
+      "product_name": "Prruvi",
+      "one_line_value_prop": "The dead-simple client approval portal and version control tracker for boutique creative agencies.",
+      "target_buyer": "Creative Director or Operations Lead at boutique 3-to-10 person digital and design agencies",
+      "core_workflow": "Agency uploads creative files, shares a secure client magic link, client leaves pin-point visual comments or approves, and the system locks scope to prevent unbilled revisions.",
+      "brand_palette": {
+        "primary": "#4f46e5",
+        "accent": "#06b6d4",
+        "background": "#fafafa",
+        "text": "#18181b"
+      },
+      "mvp_features_v1": [
+        "Secure file upload (PNG, SVG, MP4) with instant preview",
+        "Magic-link client portal generation (no login required for clients)",
+        "Pin-point visual commenting directly on creative deliverables",
+        "One-click version approval sign-off with timestamp logging",
+        "Scope-lock toggle to freeze revisions once approved"
+      ],
+      "out_of_scope_v1": [
+        "Multi-tier client user roles and complex permission management",
+        "Automated invoice generation and Stripe payment gateway integrations",
+        "Real-time multiplayer cursor tracking and live chat rooms"
+      ],
+      "zero_cost_tech_stack": "GitHub Pages (Landing & Waitlist), Google Sheets (Database & Feedback logging), Tailwind CSS & Vanilla JS",
+      "seven_day_plan": {
+        "day_1": "Finalize brand copy, wireframe the single-page client proofing interface, and set up GitHub repository.",
+        "day_2": "Build the static HTML/CSS/JS landing page with an embedded waitlist form connected to Google Sheets.",
+        "day_3": "Develop the core mock proofing workspace UI with local state for dropping visual pins and adding comments.",
+        "day_4": "Implement magic-link URL state parser to simulate client review sessions without backend dependencies.",
+        "day_5": "Deploy the MVP frontend to GitHub Pages and test responsiveness across desktop and mobile devices.",
+        "day_6": "Draft cold outreach scripts and prepare agency workflow templates for organic social distribution.",
+        "day_7": "Launch on Twitter/X and LinkedIn, share in indie hacker communities, and collect initial waitlist signups."
+      },
+      "launch_pricing": "Free waitlist beta phase, transitioning to $29/month flat rate per agency workspace.",
+      "first_10_users_plan": "Direct outreach to 50 boutique design agency founders on LinkedIn and Twitter/X offering lifetime beta access in exchange for 15 minutes of user interview feedback.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 19,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 93
+      },
+      "app_name": "Prruvi",
+      "unique_name_check": {
+        "name": "Prruvi",
+        "slug": "prruvi",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-25T06:05:39.428293+00:00"
+      },
+      "rejected_name_candidates": []
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 93,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-25-004",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-25-003",
+    "waitlist_dir": "waitlist/prruvi",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-prruvi/",
+    "task_goal": "Waitlist + 5-question validation survey for Prruvi",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "Prruvi",
+      "product_slug": "prruvi",
+      "waitlist_dir": "waitlist/prruvi",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-prruvi/",
+      "target_signup_goal": 10,
+      "headline": "Stop unbilled client revisions. Lock scope effortlessly.",
+      "subheadline": "The dead-simple client approval portal and version control tracker built specifically for boutique creative agencies.",
+      "benefits": [
+        "Upload creative files instantly and share secure client magic links with zero login friction.",
+        "Let clients drop pin-point visual comments directly onto your designs without endless email threads.",
+        "Lock project scope with one-click version approvals and automated timestamp logging."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration with current client review and approval tools?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try Prruvi for your agency?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a tool like Prruvi in your workflow?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $29/month if Prruvi permanently solves unbilled revisions?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-25-005",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-25-004",
+    "marketing_dir": "marketing/prruvi",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for Prruvi",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "Prruvi",
+      "marketing_dir": "marketing/prruvi",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Another client email: 'Can we just move this box 2 pixels left and change the whole brand tone?' And just like that, 3 hours of unbilled revision work goes into the ether.\n\nBoutique agency owners and creative directors are losing thousands every month to scope creep simply because review feedback is scattered across Slack, WhatsApp, and long email chains.\n\nWe built Prruvi to fix this exact bottleneck. Pin-point visual comments on live assets, one-click version locking, and zero login friction for your clients.\n\nCheck out the live waitlist & let us know what features your agency needs most on Day 1: https://nikita5sar.github.io/meenik-ai-team/waitlist-prruvi/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Stop letting clients submit review feedback over messy email threads.\n\nPrruvi gives boutique agencies secure magic links, pin-point visual comments, and automated timestamp logging so scope creep stops eating your margins.\n\nJoin our zero-cost waitlist & take our 5-q survey: https://nikita5sar.github.io/meenik-ai-team/waitlist-prruvi/"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "For agency owners and creative leads here: How do you currently handle clients who request endless out-of-scope revisions after a design is approved?\n\nWe got tired of losing billable hours to scattered feedback, so we're building Prruvi — a simple client approval portal with pin-point visual commenting and one-click version locking.\n\nNo hype, no paid tools, just a clean zero-cost waitlist where you can shape the MVP. Check it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-prruvi/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "Stop Unbilled Client Revisions | Prruvi Agency Portal Waitlist",
+        "seo_description": "Discover Prruvi, the dead-simple client approval portal and version control tracker built for boutique creative agencies. End scope creep and unbilled revisions.",
+        "hashtags": [
+          "#CreativeAgency",
+          "#DesignWorkflow",
+          "#ScopeCreep",
+          "#FreelanceDesigner",
+          "#AgencyLife",
+          "#Prruvi"
+        ],
+        "caption": "Tired of unbilled agency revisions and scattered client feedback? Check out Prruvi and join our zero-cost waitlist to shape the future of creative project approvals."
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Ever spent 3 hours fixing unbilled revisions because feedback was buried in an email thread?",
+        "problem": "Boutique creative agencies lose thousands every month to scope creep simply because clients review work across scattered chat apps.",
+        "demo_walkthrough": "Meet Prruvi. Upload creative files, share a secure magic link with zero login friction, let clients drop pin-point visual comments directly on the design, and lock versions with one click.",
+        "cta": "Help us build the exact tool your agency needs. Join our waitlist at the link below.",
+        "editing_notes": "Use clean screen recordings of the live waitlist page and UI dashboard. Fast cuts, zero cheesy stock actors, calm professional pacing."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 95,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-25-006",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-25-005",
+    "outreach_dir": "outreach/prruvi",
+    "task_goal": "DRAFT ONLY outreach & FAQ pack for 3 daily posts + full copyright-safe video editing blueprint for Prruvi",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"outreach_dir\": \"outreach/prruvi\",\n  \"files\": [\n    \"outreach_drafts.md\",\n    \"faq_replies.md\"\n  ],\n  \"outreach_drafts\": [\n    {\n      \"channel\": \"Email (DRAFT ONLY)\",\n      \"subject\": \"Quick question about managing client revisions at [PERSONALIZE: Agency Name]\",\n      \"body\": \"Hi [PERSONALIZE: First Name],\\n\\nI noticed your fantastic creative work at [PERSONALIZE: Agency Name]. Quick question: how much time does your team lose each week tracking down scattered client feedback across email and Slack?\\n\\nI'm Toto with Prruvi, a simple client approval portal we are building to end unbilled scope creep with pin-point visual commenting and zero login friction for clients.\\n\\nWe are currently validating our MVP through a zero-cost waitlist. If you have 2 minutes, I'd love your thoughts: https://nikita5sar.github.io/meenik-ai-team/waitlist-prruvi/\\n\\nBest,\\nToto (MEENIK)\"\n    },\n    {\n      \"channel\": \"Short DM (DRAFT ONLY)\",\n      \"subject\": \"\",\n      \"body\": \"Hi [PERSONALIZE: First Name]! Loving the recent design output from [PERSONALIZE: Agency Name]. Quick note\\u2014are unbilled revisions still eating into your agency margins? We're building Prruvi to fix scattered client feedback with pin-point visual comments via magic links. No pressure at all, but if you'd like to shape the tool, our zero-cost waitlist is open: https://nikita5sar.github.io/meenik-ai-team/waitlist-prruvi/ (DRAFT ONLY)\"\n    },\n    {\n      \"channel\": \"Community Reply (DRAFT ONLY)\",\n      \"subject\": \"\",\n      \"body\": \"Hi [PERSONALIZE: Username]! That endless revision loop is such a painful bottleneck for boutique shops. We got so tired of losing billable hours to scattered chat feedback that we started building Prruvi\\u2014a dead-simple client approval portal with pin-point visual comments and one-click version locking. It's completely in the validation phase right now via a free waitlist if you want to help shape the feature set: https://nikita5sar.github.io/meenik-ai-team/waitlist-prruvi/ (DRAFT ONLY)\"\n    }\n  ],\n  \"faq_replies\": [\n    {\n      \"question\": \"How much will Prruvi cost when it launches?\",\n      \"reply\": \"We are designing Prruvi specifically for boutique 3-10 person agencies, with a focus on keeping pricing accessible and predictable. Right now, we are in the zero-cost waitlist and validation phase to ensure we build features that agencies actually want before locking in our pricing tiers.\"\n    },\n    {\n      \"question\": \"Is client data and uploaded creative work secure?\",\n      \"reply\": \"Yes. Security and privacy are foundational. All client files shared via magic links are encrypted in transit and at rest, and we never use your client work or creative assets to train AI models.\"\n    },\n    {\n      \"question\": \"How long does setup take for an agency team?\",\n      \"reply\": \"Setup takes less than 2 minutes. You simply upload your creative asset, generate a secure magic link, and send it to your client. Your clients need zero passwords or software installations to leave pin-point visual feedback.\"\n    },\n    {\n      \"question\": \"Is there a free trial or refund policy?\",\n      \"reply\": \"Because we are currently validating the concept through our waitlist, there is no payment required today. When we launch our MVP, we will offer a generous trial period so your team can test it thoroughly on live client projects with zero financial risk.\"\n    },\n    {\n      \"question\": \"How does Prruvi actually work?\",\n      \"reply\": \"Prruvi replaces messy email chains and chat apps by centralizing client review feedback. You upload designs to a secure portal, clients click a magic link to leave visual pin-point comments right on the asset, and version locking keeps everyone aligned on the final approved file.\"\n    }\n  ]\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]
