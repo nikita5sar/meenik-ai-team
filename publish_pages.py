@@ -14,36 +14,28 @@ PAGES_BASE_URL = os.environ.get(
 
 
 def publish_all_builds() -> list[dict]:
-    """
-    Copies every built MVP app from builds/<slug>/index.html into docs/<slug>/index.html
-    and generates a clean, mobile-friendly docs/index.html MEENIK Live Apps Gallery
-    so apps publish live on a free standard HTTPS subdomain (*.github.io) with ₹0 cost.
-    """
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     live_apps: list[dict] = []
 
-    if not BUILDS_DIR.exists():
-        (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
-        return live_apps
-
-    for app_dir in sorted(BUILDS_DIR.iterdir()):
-        if not app_dir.is_dir():
-            continue
-        index_src = app_dir / "index.html"
-        if not index_src.exists():
-            continue
-        slug = app_dir.name
-        dest = DOCS_DIR / slug
-        dest.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(index_src, dest / "index.html")
-        readme_src = app_dir / "README.md"
-        if readme_src.exists():
-            shutil.copy2(readme_src, dest / "README.md")
-
-        title = slug.replace("-", " ").title()
-        live_url = f"{PAGES_BASE_URL}/{slug}/"
-        live_apps.append({"slug": slug, "title": title, "url": live_url})
-
+    if BUILDS_DIR.exists():
+        for app_dir in sorted(BUILDS_DIR.iterdir()):
+            if not app_dir.is_dir():
+                continue
+            index_src = app_dir / "index.html"
+            if not index_src.exists():
+                continue
+            slug = app_dir.name
+            dest = DOCS_DIR / slug
+            dest.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(index_src, dest / "index.html")
+            readme_src = app_dir / "README.md"
+            if readme_src.exists():
+                shutil.copy2(readme_src, dest / "README.md")
+            live_apps.append({
+                "slug": slug,
+                "title": slug.replace("-", " ").title(),
+                "url": f"{PAGES_BASE_URL}/{slug}/",
+            })
 
     if WAITLIST_DIR.exists():
         for wl_dir in sorted(WAITLIST_DIR.iterdir()):
@@ -62,7 +54,6 @@ def publish_all_builds() -> list[dict]:
                 "url": f"{PAGES_BASE_URL}/{slug}/",
             })
 
-    # Write .nojekyll so GitHub Pages serves raw HTML directly without Jekyll errors
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     cards_html = "\n".join(
@@ -70,11 +61,11 @@ def publish_all_builds() -> list[dict]:
         <article class="card">
           <h2>{a['title']}</h2>
           <p class="url">{a['url']}</p>
-          <a class="btn" href="./{a['slug']}/">Open Live App →</a>
+          <a class="btn" href="./{a['slug']}/">Open Live Page →</a>
         </article>
         """.strip()
         for a in live_apps
-    ) or '<p class="empty">Pehla app jald hi live hoga. Team build kar rahi hai!</p>'
+    ) or '<p class="empty">Pehla app ya waitlist jald hi live hoga!</p>'
 
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     gallery_html = f"""<!DOCTYPE html>
@@ -82,7 +73,7 @@ def publish_all_builds() -> list[dict]:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEENIK — Live Micro-Apps & Tools</title>
+  <title>MEENIK — Live Micro-Apps & Waitlists</title>
   <style>
     :root {{ --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --primary: #2563eb; --border: #e2e8f0; }}
     * {{ box-sizing: border-box; }}
@@ -102,8 +93,8 @@ def publish_all_builds() -> list[dict]:
 </head>
 <body>
   <header>
-    <h1>MEENIK Live Apps</h1>
-    <p>Focused micro-apps & digital tools hosted free on GitHub Pages HTTPS.</p>
+    <h1>MEENIK Live Apps & Waitlists</h1>
+    <p>Focused micro-apps & validation waitlists hosted free on GitHub Pages HTTPS.</p>
   </header>
   <main>
     {cards_html}
@@ -114,7 +105,7 @@ def publish_all_builds() -> list[dict]:
 """
     (DOCS_DIR / "index.html").write_text(gallery_html, encoding="utf-8")
     (DOCS_DIR / "live_apps.json").write_text(json.dumps(live_apps, indent=2), encoding="utf-8")
-    print(f"[GitHub Pages Publisher] Synced {len(live_apps)} live app(s) into docs/ -> {PAGES_BASE_URL}/")
+    print(f"[GitHub Pages Publisher] Synced {len(live_apps)} live page(s) into docs/ -> {PAGES_BASE_URL}/")
     return live_apps
 
 
