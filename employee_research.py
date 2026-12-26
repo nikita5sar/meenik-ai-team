@@ -46,6 +46,7 @@ Strict rules:
 4. Focus on ONE narrow workflow with clear ROI.
 5. Grounding rule: Cite ONLY URLs that actually appear verbatim inside `live_signals` (copy them into `evidence_urls`). NEVER invent URLs, fake quotes, or fake statistics. Mark anything not directly proven by a signal as "[NEEDS REAL-USER VALIDATION]".
 6. Do NOT repeat any idea already listed in `existing_ideas`.
+7. Also look for OLD BORING/BLOATED apps that people ALREADY pay for but dislike using — propose a dead-simple 1-tap, camera-first, voice-first, or AI-simplified version (like Cal AI: photo->calories, Whisper: voice->text everywhere, ResumeX: voice/text->resume, Alarmy: photo-to-stop-alarm). Prioritize products that work on Android + iOS + Web (installable PWA).
 
 Respond ONLY with valid JSON:
 {
@@ -148,7 +149,7 @@ def save_queue(tasks: list) -> None:
 def main() -> None:
     tasks = load_queue()
     existing_ideas = [
-        t.get("task_goal", "") + " | " + t.get("submission", "")[:140] for t in tasks
+        t.get("task_goal", "") + " | " + json.dumps(t.get("submission", ""), ensure_ascii=False)[:140] for t in tasks
     ]
 
     now = datetime.now(timezone.utc)

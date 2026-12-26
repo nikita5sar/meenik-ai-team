@@ -121,6 +121,36 @@ def send_telegram_document(file_path: Path, caption: str = "") -> None:
         print(f"[Telegram sendDocument failed for {file_path.name}: {e}]")
 
 
+
+def send_telegram_video(file_path: Path, caption: str = "") -> None:
+    if not (TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID):
+        return
+    if not file_path.exists() or file_path.stat().st_size == 0 or file_path.stat().st_size > 48 * 1024 * 1024:
+        return
+    boundary = f"----MeenikVid{uuid.uuid4().hex}"
+    parts: list[bytes] = []
+    for k, v in [("chat_id", str(TELEGRAM_CHAT_ID)), ("caption", caption[:1000]), ("supports_streaming", "true")]:
+        if v:
+            parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8"))
+    parts.append(
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"video\"; filename=\"{file_path.name}\"\r\n"
+        f"Content-Type: video/mp4\r\n\r\n".encode("utf-8")
+    )
+    parts.append(file_path.read_bytes())
+    parts.append(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo",
+        data=b"".join(parts),
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            resp.read()
+        print(f"[Telegram] Sent video {file_path.name}")
+    except Exception as e:
+        print(f"[Telegram sendVideo failed: {e}]")
+
 def approval_keyboard(project_id: str) -> dict:
     return {
         "inline_keyboard": [
@@ -298,10 +328,15 @@ def send_final_package_to_founder(project_tasks: list[dict], change_note: str = 
         attachments.extend([
             (o / "outreach_drafts.md", f"DRAFT ONLY Outreach — {app_name}"),
             (o / "faq_replies.md", f"FAQ & Support Replies — {app_name}"),
+            (o / "prospect_leads.md", f"Who To Contact (Real Public Leads & Search Links) — {app_name}"),
         ])
 
     for path, caption in attachments:
         send_telegram_document(path, caption)
+    if content and content.get("marketing_dir"):
+        mp4 = Path(content["marketing_dir"]) / "short_video.mp4"
+        if mp4.exists():
+            send_telegram_video(mp4, f"Ready-to-Post Short Video (9:16, 100% Original Audio) — {app_name}")
 
 
 def main() -> None:

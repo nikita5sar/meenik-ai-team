@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from milo_brain import ask_milo, call_gemini_json, slugify
+from video_maker import build_short_video
 
 QUEUE_FILE = Path("tasks_queue.json")
 MARKETING_DIR = Path("marketing")
@@ -169,6 +170,15 @@ def write_marketing_files(pack: dict) -> str:
     )
     (target / "seo_and_captions.md").write_text(seo_md, encoding="utf-8")
     (target / "post_graphic.html").write_text(pack.get("post_graphic_html", ""), encoding="utf-8")
+    try:
+        build_short_video(
+            target,
+            pack.get("product_name", slug),
+            pack.get("short_video_script", {}),
+            live_url=f"https://nikita5sar.github.io/meenik-ai-team/waitlist-{slug}/",
+        )
+    except Exception as e:
+        print(f"[video_maker skipped: {e}]")
     return str(target)
 
 

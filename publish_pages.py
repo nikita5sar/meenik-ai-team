@@ -14,6 +14,11 @@ PAGES_BASE_URL = os.environ.get(
 
 
 def publish_all_builds() -> list[dict]:
+    """
+    Copies every built MVP app (builds/<slug>/index.html -> docs/<slug>/index.html)
+    AND every waitlist page (waitlist/<slug>/index.html -> docs/waitlist-<slug>/index.html)
+    into docs/ for free GitHub Pages HTTPS hosting, plus regenerates docs/index.html.
+    """
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     live_apps: list[dict] = []
 
@@ -28,6 +33,17 @@ def publish_all_builds() -> list[dict]:
             dest = DOCS_DIR / slug
             dest.mkdir(parents=True, exist_ok=True)
             shutil.copy2(index_src, dest / "index.html")
+            manifest = {
+                "name": slug.replace("-", " ").title(),
+                "short_name": slug.replace("-", " ").title()[:12],
+                "start_url": "./",
+                "display": "standalone",
+                "background_color": "#0f172a",
+                "theme_color": "#2563eb",
+                "icons": [],
+            }
+            (dest / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
             readme_src = app_dir / "README.md"
             if readme_src.exists():
                 shutil.copy2(readme_src, dest / "README.md")

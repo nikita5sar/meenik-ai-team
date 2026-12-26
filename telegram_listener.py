@@ -185,6 +185,36 @@ def handle_text_command(text: str, tasks: list, state: dict) -> tuple[bool, bool
         send_reply(format_memory_summary())
         return False, False, "", ""
 
+
+    if lower in ("publish", "publish it", "publish kar do", "publish kar do sab kuchh", "links", "/links", "live", "/live"):
+        live_file = Path("docs/live_apps.json")
+        if live_file.exists():
+            try:
+                apps = json.loads(live_file.read_text(encoding="utf-8"))
+            except Exception:
+                apps = []
+            if apps:
+                lines = ["MEENIK · ALREADY LIVE LINKS (GitHub Pages HTTPS):"]
+                for a in apps:
+                    lines.append(f"- {a.get('title')}: {a.get('url')}")
+                lines.append("\nReal app unlock karne ke liye bhejo: build now (ya waitlist 10).")
+                send_reply("\n".join(lines))
+                return False, False, "", ""
+        send_reply("Abhi docs/live_apps.json ready nahi hai — team ko run karke publish kar rhi hu!")
+        return False, True, "", ""
+
+    if lower in ("ok", "okay", "ok approved", "approved", "approve"):
+        latest_ready = next(
+            (t for t in reversed(tasks) if t.get("last_verdict") == "APPROVE_FOR_FOUNDER" and not t.get("founder_decision")),
+            None,
+        )
+        if latest_ready:
+            latest_ready["founder_decision"] = "APPROVED"
+            send_reply(f"Approved! Latest item '{latest_ready['id']}' ({latest_ready.get('department')}) mark ho gaya.")
+            return True, False, "", ""
+        send_reply("Sab items already approved hain! Live links dekhne ke liye bhejo: /links")
+        return False, False, "", ""
+
     if lower in ("/status", "status"):
         send_reply(build_status_text(tasks, state))
         return False, False, "", ""
