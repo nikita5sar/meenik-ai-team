@@ -32,6 +32,11 @@ jobs:
           FOUNDER_FORM_ENDPOINT: ${{ secrets.FOUNDER_FORM_ENDPOINT }}
         run: python3 telegram_listener.py
 
+      - name: Install free video rendering tools (Pillow, edge-tts, ffmpeg)
+        run: |
+          pip install --quiet pillow edge-tts || true
+          which ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || true
+
       - name: Run Connected MEENIK Pipeline (Milo Silent QA + Publish + Growth Alert)
         if: steps.tg.outputs.should_run == 'true'
         env:
