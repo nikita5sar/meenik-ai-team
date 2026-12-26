@@ -122,6 +122,36 @@ def send_telegram_document(file_path: Path, caption: str = "") -> None:
 
 
 
+
+def send_telegram_photo(file_path: Path, caption: str = "") -> None:
+    if not (TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID):
+        return
+    if not file_path.exists() or file_path.stat().st_size == 0:
+        return
+    boundary = f"----MeenikImg{uuid.uuid4().hex}"
+    parts: list[bytes] = []
+    for k, v in [("chat_id", str(TELEGRAM_CHAT_ID)), ("caption", caption[:1000])]:
+        if v:
+            parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8"))
+    parts.append(
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"{file_path.name}\"\r\n"
+        f"Content-Type: image/png\r\n\r\n".encode("utf-8")
+    )
+    parts.append(file_path.read_bytes())
+    parts.append(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto",
+        data=b"".join(parts),
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            resp.read()
+        print(f"[Telegram] Sent photo {file_path.name}")
+    except Exception as e:
+        print(f"[Telegram sendPhoto failed: {e}]")
+
 def send_telegram_video(file_path: Path, caption: str = "") -> None:
     if not (TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID):
         return
@@ -337,6 +367,9 @@ def send_final_package_to_founder(project_tasks: list[dict], change_note: str = 
         mp4 = Path(content["marketing_dir"]) / "short_video.mp4"
         if mp4.exists():
             send_telegram_video(mp4, f"Ready-to-Post Short Video (9:16, 100% Original Audio) — {app_name}")
+        png = Path(content["marketing_dir"]) / "post_graphic.png"
+        if png.exists():
+            send_telegram_photo(png, f"Ready-to-Post 1080x1080 Social Graphic — {app_name}")
 
 
 def main() -> None:

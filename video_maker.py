@@ -242,3 +242,58 @@ def build_short_video(marketing_dir: str | Path, product_name: str, video_script
         return out_mp4
     print(f"[video_maker] ffmpeg failed: {res.stderr[-300:]}")
     return None
+
+
+def build_post_graphic_png(
+    marketing_dir: str | Path,
+    product_name: str,
+    headline: str,
+    subtitle: str,
+    live_url: str = "",
+    primary: str = "#2563eb",
+    accent: str = "#0ea5e9",
+) -> Path | None:
+    """Renders a crisp ready-to-post 1080x1080 square PNG social card using Pillow (₹0)."""
+    if not HAS_PIL:
+        print("[video_maker] PNG card skipped — Pillow missing.")
+        return None
+    mdir = Path(marketing_dir)
+    mdir.mkdir(parents=True, exist_ok=True)
+    out_png = mdir / "post_graphic.png"
+
+    size = 1080
+    img = Image.new("RGB", (size, size), (15, 23, 42))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([0, 0, size, 24], fill=primary)
+    draw.rectangle([0, size - 20, size, size], fill=accent)
+    draw.rounded_rectangle([64, 64, size - 64, size - 64], radius=36, fill=(30, 41, 59), outline=accent, width=4)
+
+    f_badge = _load_font(34, bold=True)
+    f_head = _load_font(66, bold=True)
+    f_sub = _load_font(40, bold=False)
+    f_url = _load_font(30, bold=True)
+
+    badge_txt = product_name.upper()[:24]
+    bb = draw.textbbox((0, 0), badge_txt, font=f_badge)
+    bw = bb[2] - bb[0] + 56
+    draw.rounded_rectangle([120, 128, 120 + bw, 198], radius=20, fill=primary)
+    draw.text((148, 144), badge_txt, fill=(255, 255, 255), font=f_badge)
+
+    y = 260
+    for line in _wrap_text(draw, headline, f_head, size - 240)[:4]:
+        draw.text((120, y), line, fill=(248, 250, 252), font=f_head)
+        y += 84
+
+    y += 30
+    for line in _wrap_text(draw, subtitle, f_sub, size - 240)[:4]:
+        draw.text((120, y), line, fill=(203, 213, 225), font=f_sub)
+        y += 56
+
+    if live_url:
+        draw.rounded_rectangle([120, size - 230, size - 120, size - 148], radius=18, fill=primary)
+        draw.text((152, size - 206), live_url.replace("https://", "")[:46], fill=(255, 255, 255), font=f_url)
+
+    draw.text((120, size - 118), "MEENIK AI STUDIO · READY TO POST", fill=(148, 163, 184), font=_load_font(26, bold=True))
+    img.save(out_png)
+    print(f"[video_maker] Created 1080x1080 PNG card: {out_png} ({out_png.stat().st_size} bytes)")
+    return out_png
