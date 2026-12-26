@@ -2,66 +2,66 @@
 **Format:** 9:16 Vertical (YouTube Shorts / Reels) | **Duration:** 45s
 
 ## Concept
-9:16 Vertical Product Walkthrough for YouTube Shorts & Reels demonstrating 1-tap hotel maintenance voice tickets.
+9:16 Vertical demonstration of StayPing solving hotel maintenance chaos for independent boutique hotels.
 
 ## Full Voiceover Script
-Stop losing guest repair requests in endless WhatsApp group chats. In independent boutique hotels, verbal call-outs get buried. Here is StayPing. Just tap the browser mic and speak: 'AC leaking in Room 204, urgent.' StayPing instantly extracts room details, builds a clean Kanban ticket, and dispatches a formatted alert to maintenance. Zero app installation required. Try the live waitlist now.
+Stop losing guest repair requests in endless WhatsApp group chats. For independent boutique hotels, staff juggle messy threads and paper notebooks. Here is StayPing — live right now on Netlify. Open your mobile browser, tap the mic, and say: 'AC leaking in Room 204, urgent.' Our AI instantly extracts the room details, sorts it on a live Kanban board, and dispatches a clean WhatsApp alert in one tap. No app downloads required. Try it live today at stayping.netlify.app.
 
 ## Character Sheet (Brand-Safe)
 ### Use These Characters:
-- Friendly boutique hotel front desk professional in professional attire
-- Clean, realistic, respectful expressions showing relief and efficiency
-- Clear demonstration of browser UI on desktop and mobile
+- Friendly independent boutique hotel front desk manager in smart casual attire
+- Clear, well-lit office or lobby environment
+- Professional, calm, and trustworthy tone
 ### DO NOT Use:
-- Fake exaggerated reactions or misleading earnings claims
-- Unprofessional, aggressive, or stereotypical character depictions
-- Watermarked stock footage or unauthorized brand logos
+- Misleading fake income claims or exaggerated reactions
+- Unlicensed stock footage or watermarked assets
+- Derogatory or unprofessional language
 
 ## Shot-by-Shot Edit Timeline (Captions, Beats & Sounds)
 
-### 00:00-00:06
-- **Visual:** Messy chat notification popups on a smartphone screen with frustrated staff text overlays.
+### 00:00-00:05
+- **Visual:** Split screen showing chaotic WhatsApp group chat flooded with unread text messages.
 - **Spoken Line:** Stop losing guest repair requests in endless WhatsApp group chats.
-- **Caption On-Screen:** Tired of messy hotel maintenance chats?
-- **Beat / Transition Cue:** Hard cut on beat 1
-- **SFX / Sound Cue:** Notification ping digital pop
+- **Caption On-Screen:** Still using WhatsApp for Hotel Maintenance?
+- **Beat / Transition Cue:** Quick digital glitch cut
+- **SFX / Sound Cue:** Notification ping cluster
 
-### 00:06-00:15
-- **Visual:** Live StayPing dashboard overview showing empty kanban columns and clean UI.
-- **Spoken Line:** For independent boutique hotels, verbal call-outs get buried.
-- **Caption On-Screen:** Built for 15-50 room boutique hotels
-- **Beat / Transition Cue:** Smooth slide right
-- **SFX / Sound Cue:** Subtle ambient synth swell
+### 00:05-00:15
+- **Visual:** Front desk manager looking stressed holding a clipboard and phone in a boutique hotel lobby.
+- **Spoken Line:** For independent boutique hotels, staff juggle messy threads and paper notebooks.
+- **Caption On-Screen:** Missed Repairs = Unhappy Guests
+- **Beat / Transition Cue:** Smooth slide left
+- **SFX / Sound Cue:** Soft ambient room tone
 
-### 00:15-00:28
-- **Visual:** Close-up tapping browser mic button and speaking voice note into StayPing.
-- **Spoken Line:** Here is StayPing. Just tap the browser mic and speak: 'AC leaking in Room 204, urgent.'
-- **Caption On-Screen:** 1-Tap Voice Notes in Browser
-- **Beat / Transition Cue:** Quick zoom in
-- **SFX / Sound Cue:** Mic activation click
+### 00:15-00:30
+- **Visual:** Screen recording of StayPing web app on mobile browser showing 1-tap voice recording interface.
+- **Spoken Line:** Here is StayPing — live right now on Netlify. Open your mobile browser, tap the mic, and record the issue.
+- **Caption On-Screen:** StayPing Live on Netlify
+- **Beat / Transition Cue:** Zoom in on microphone button
+- **SFX / Sound Cue:** Subtle UI click and audio wave pulse
 
-### 00:28-00:37
-- **Visual:** Kanban board auto-populating Room 204 ticket with extracted AI tags and WhatsApp dispatch button.
-- **Spoken Line:** StayPing instantly extracts room details, builds a clean Kanban ticket, and dispatches a formatted alert.
-- **Caption On-Screen:** AI auto-extracts room & urgency
-- **Beat / Transition Cue:** Fast snap cut
+### 00:30-00:40
+- **Visual:** Kanban board auto-updating with Room 204 ticket, urgency tag, and 1-click WhatsApp dispatch button.
+- **Spoken Line:** Our AI instantly extracts the room details, sorts it on a live Kanban board, and dispatches a clean alert.
+- **Caption On-Screen:** Auto-Extracted & Organized Instantly
+- **Beat / Transition Cue:** Fast whip pan
 - **SFX / Sound Cue:** Success chime
 
-### 00:37-00:45
-- **Visual:** Live waitlist landing page URL displayed clearly on screen with browser frame.
-- **Spoken Line:** Zero app installation required. Try the live waitlist now.
-- **Caption On-Screen:** Join Early Access at StayPing
-- **Beat / Transition Cue:** Fade to black
-- **SFX / Sound Cue:** Soft closing chord
+### 00:40-00:45
+- **Visual:** Call to action screen displaying stayping.netlify.app URL clearly.
+- **Spoken Line:** No app downloads required. Try it live today at stayping.netlify.app.
+- **Caption On-Screen:** Try Free at stayping.netlify.app
+- **Beat / Transition Cue:** Fade to brand color
+- **SFX / Sound Cue:** Upbeat chord resolve
 
 ## 100% Copyright-Safe Original Audio Blueprint
-- **Tempo:** 110 BPM | **Mood:** Focused, professional, modern tech ambient
-- **Original Sound Recipe:** Clean rhythmic analog synth pluck arpeggio combined with warm sub-bass pad and light hi-hat percussion loop.
-- **SFX List:** Digital notification pop, Soft microphone click, Success chime bell
+- **Tempo:** 110 BPM | **Mood:** Professional, clean, energetic, and modern tech ambient
+- **Original Sound Recipe:** Warm analog synth pad at 110 BPM with a light persistent rhythm loop and subtle filtered white noise texture for modern SaaS feel.
+- **SFX List:** Digital notification ping, Soft mobile UI click, Success chime chord
 - **Source Rule:** 100% original / YouTube Audio Library / CC0 royalty-free ONLY
 
 ## Copyright & Safety Verification
-- [x] No copyrighted music used - 100% original synthesized audio stems
-- [x] No unlicensed video clips - only authentic live dashboard UI recordings
-- [x] No watermarked stock media
-- [x] No brand trademark misuse
+- [x] No copyrighted music used
+- [x] No unlicensed stock clips or watermarks
+- [x] No trademark misuse or false brand associations
+- [x] 100% original audio bed and clean UI screen recordings

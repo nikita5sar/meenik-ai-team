@@ -1,0 +1,8 @@
+[
+  {
+    "timestamp": "2026-12-26T15:57:48.581710+00:00",
+    "from": "content",
+    "question": "How do I improve this marketing & video editing pack? ['FOUNDER CHANGE REQUEST (MANDATORY): Prruvi ko publish kar do netlify pe taki ye live ho jaye aur user tak pahoch jaye aur jo content bna hai wo bhi social media pe post kar do']",
+    "milo_answer": "Milo here. Founder's orders are law: **Prruvi (StayPing) is going live on Netlify right now**, and our content pack is locked for multi-platform distribution. \n\nHere are your 3 exact execution steps:\n\n1. **Deploy to Netlify (Live in 3 mins):** Drag your `index.html` (waitlist + 5-question survey MVP) into a new Netlify drop folder. Connect your free GitHub repo for continuous instant deploys. Custom subdomain: `stayping.netlify.app`.\n2. **Launch Content Pack:** Take the 3 scheduled posts (Focus: ending messy hotel maintenance WhatsApp threads) and schedule them immediately via Buffer/Later across LinkedIn, X, and Indie Hackers.\n3. **Video Execution:** Follow our retention-paced short-form script (Hook in first 2s: *\"Stop losing hotel maintenance requests in WhatsApp chaos\"*), add B-roll of stressed front-desk managers, and post to TikTok/Reels/Shorts with target tags `#HotelOps #BoutiqueHotel`.\n\nExecute now. Zero friction, total market velocity."
+  }
+]

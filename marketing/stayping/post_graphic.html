@@ -5,19 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StayPing Social Card</title>
 <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    margin: 0;
-    padding: 0;
     width: 1080px;
     height: 1080px;
     background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    color: #F8FAFC;
+    color: #FFFFFF;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-sizing: border-box;
     padding: 80px;
+    overflow: hidden;
   }
   .header {
     display: flex;
@@ -27,14 +26,14 @@
   .logo {
     font-size: 36px;
     font-weight: 800;
-    color: #38BDF8;
     letter-spacing: -1px;
+    color: #38BDF8;
   }
   .badge {
     background: rgba(56, 189, 248, 0.15);
     color: #38BDF8;
     padding: 10px 24px;
-    border-radius: 999px;
+    border-radius: 50px;
     font-size: 20px;
     font-weight: 600;
     border: 1px solid rgba(56, 189, 248, 0.3);
@@ -43,20 +42,19 @@
     max-width: 900px;
   }
   h1 {
-    font-size: 64px;
+    font-size: 68px;
     line-height: 1.15;
     font-weight: 800;
-    margin: 0 0 30px 0;
+    margin-bottom: 30px;
     letter-spacing: -2px;
   }
   h1 span {
     color: #38BDF8;
   }
   p {
-    font-size: 30px;
-    line-height: 1.5;
+    font-size: 28px;
     color: #94A3B8;
-    margin: 0;
+    line-height: 1.5;
   }
   .footer {
     display: flex;
@@ -66,32 +64,28 @@
     padding-top: 40px;
   }
   .url {
-    font-size: 26px;
-    font-weight: 600;
+    font-size: 32px;
+    font-weight: 700;
     color: #F8FAFC;
   }
-  .cta-btn {
-    background: #38BDF8;
-    color: #0F172A;
-    padding: 18px 40px;
-    border-radius: 12px;
-    font-size: 24px;
-    font-weight: 700;
+  .tag {
+    font-size: 22px;
+    color: #64748B;
   }
 </style>
 </head>
 <body>
   <div class="header">
     <div class="logo">StayPing</div>
-    <div class="badge">Boutique Hotel Ops</div>
+    <div class="badge">Live on Netlify</div>
   </div>
   <div class="content">
-    <h1>Turn messy hotel maintenance chats into <span>1-tap voice tickets.</span></h1>
-    <p>Stop losing repair requests in endless chat threads. Built specifically for independent 15–50 room boutique hotels with zero app installation required.</p>
+    <h1>Turn Messy Hotel Maintenance WhatsApp Chats Into <span>1-Tap Voice Tickets</span></h1>
+    <p>Built specifically for independent 15-50 room boutique hotels. Zero app install required for staff.</p>
   </div>
   <div class="footer">
-    <div class="url">nikita5sar.github.io/meenik-ai-team/waitlist-stayping/</div>
-    <div class="cta-btn">Join Early Access</div>
+    <div class="url">stayping.netlify.app</div>
+    <div class="tag">#HotelOps #HospitalityTech</div>
   </div>
 </body>
 </html>
