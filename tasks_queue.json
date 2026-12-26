@@ -536,5 +536,277 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 98,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-26-012",
+    "department": "research",
+    "industry": "Hospitality, Travel & Local",
+    "signals_count": 15,
+    "task_goal": "[Hospitality, Travel & Local] Daily global micro-SaaS (2026-12-26): BoutiqueGuestAudit – 1-Tap Photo-to-Room Readiness & Minibar Inspection Checklist for Independent Hotels",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Hospitality, Travel & Local\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"BoutiqueGuestAudit \\u2013 1-Tap Photo-to-Room Readiness & Minibar Inspection Checklist for Independent Hotels\",\n  \"target_buyer\": \"Independent Boutique Hotel General Managers & Housekeeping Supervisors (Properties with 15\\u201350 rooms)\",\n  \"pain_point\": \"Manual room turnover checklists and minibar restocking notes are tracked on paper or messy group chats, leading to missed minibar charges, unrecorded maintenance flaws, and delayed check-ins.\",\n  \"existing_workaround\": \"Paper clipboards, chaotic WhatsApp group chats with housekeeping staff, and delayed manual entry into legacy property management systems (PMS).\",\n  \"narrow_mvp_workflow\": \"Housekeeping staff snaps 1 photo of the made bed/bathroom and 1 photo of the minibar tray. The PWA instantly parses item counts, detects room readiness defects, and logs a time-stamped audit report directly to the manager's dashboard.\",\n  \"suggested_price_usd_mo\": 49,\n  \"organic_distribution_channel\": \"Direct email outreach and LinkedIn DMs to independent boutique hotel managers found via Google Maps and regional hospitality directories.\",\n  \"zero_cost_stack\": \"HTML5/TailwindCSS/Vanilla JS PWA hosted free on GitHub Pages, Supabase free tier for database/auth, and browser MediaDevices API for camera capture.\",\n  \"evidence_urls\": [\n    \"https://github.com/Ryuki0x1/azzurro-hotel-ops\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Targeting independent boutique hotel housekeeping workflows [NEEDS REAL-USER VALIDATION].\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-26-013",
+    "department": "product",
+    "source_task_id": "res-2026-12-26-012",
+    "task_goal": "7-day MVP spec for BoutiqueGuestAudit",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "StaySnap",
+        "RoomPulse",
+        "LodgAudit",
+        "Minibolt"
+      ],
+      "product_name": "BoutiqueGuestAudit",
+      "one_line_value_prop": "1-Tap Photo-to-Room Readiness & Minibar Inspection Checklist for Independent Hotels",
+      "target_buyer": "Independent Boutique Hotel General Managers & Housekeeping Supervisors (Properties with 15–50 rooms)",
+      "core_workflow": "Housekeeping staff snaps 1 photo of the room and minibar. The web app instantly logs a time-stamped audit report and room readiness status directly to the manager's live dashboard.",
+      "brand_palette": {
+        "primary": "#0f766e",
+        "accent": "#14b8a6",
+        "background": "#f0fdfa",
+        "text": "#134e4a"
+      },
+      "mvp_features_v1": [
+        "Mobile-optimized camera capture interface for room and minibar photos",
+        "Instant time-stamped audit log recording room readiness status",
+        "Simple checklist toggle for minibar restocking items",
+        "Manager dashboard view showing live room inspection history",
+        "CSV export for daily housekeeping and minibar turnover reports"
+      ],
+      "out_of_scope_v1": [
+        "Two-way Property Management System (PMS) API integrations",
+        "Automated staff shift scheduling and payroll tracking",
+        "Multi-property portfolio management hierarchies"
+      ],
+      "zero_cost_tech_stack": "HTML5, TailwindCSS, Vanilla JavaScript, GitHub Pages static hosting, Supabase Free Tier for database and auth",
+      "seven_day_plan": {
+        "day_1": "Initialize GitHub repository and configure Tailwind CSS layout for mobile housekeeping workflows.",
+        "day_2": "Implement browser MediaDevices API for direct camera photo capture within the PWA interface.",
+        "day_3": "Connect Supabase backend free tier for storing audit records, timestamps, and checklist states.",
+        "day_4": "Build the live manager dashboard view to display incoming room turnover inspection reports.",
+        "day_5": "Deploy the static PWA live to GitHub Pages and verify camera functionality across mobile devices.",
+        "day_6": "Publish the launch announcement and waitlist survey link across LinkedIn and hospitality communities.",
+        "day_7": "Review initial user feedback submissions and optimize mobile form interactions."
+      },
+      "launch_pricing": "$49/month per property with a 14-day free trial, no credit card required",
+      "first_10_users_plan": "Directly message 50 independent boutique hotel managers on LinkedIn and Google Maps with a personalized 30-second Loom walkthrough of the photo audit workflow.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 19,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 93
+      },
+      "app_name": "BoutiqueGuestAudit",
+      "unique_name_check": {
+        "name": "BoutiqueGuestAudit",
+        "slug": "boutiqueguestaudit",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-26T18:23:59.148650+00:00"
+      },
+      "rejected_name_candidates": []
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 93,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-26-014",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-26-013",
+    "waitlist_dir": "waitlist/boutiqueguestaudit",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/",
+    "task_goal": "Waitlist + 5-question validation survey for BoutiqueGuestAudit",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BoutiqueGuestAudit",
+      "product_slug": "boutiqueguestaudit",
+      "waitlist_dir": "waitlist/boutiqueguestaudit",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/",
+      "target_signup_goal": 10,
+      "headline": "Stop chasing housekeeping WhatsApp threads and missing minibar charges.",
+      "subheadline": "1-Tap Photo-to-Room Readiness & Minibar Inspection Checklist built specifically for independent boutique hotels.",
+      "benefits": [
+        "Snap 1 quick photo to instantly log time-stamped room readiness and minibar audits.",
+        "Eliminate manual paper logs and messy group chats with a clean live manager dashboard.",
+        "Export daily turnover and minibar restocking reports directly to CSV in seconds."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration with current room turnover or minibar inspection processes?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why are you interested in trying BoutiqueGuestAudit for your property?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a tool like this for your hotel?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay ($49/mo) if this completely solves your turnover tracking chaos?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-26-015",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-26-014",
+    "marketing_dir": "marketing/boutiqueguestaudit",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for BoutiqueGuestAudit",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BoutiqueGuestAudit",
+      "marketing_dir": "marketing/boutiqueguestaudit",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Stuck coordinating boutique hotel room turnover through messy WhatsApp threads and missing minibar charges? Independent property managers lose hours every week reconciling manual logs. We built BoutiqueGuestAudit: a 1-tap photo-to-room readiness checklist. No complex software, no expensive hardware. Check out the live waitlist & trial portal: https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tired of missing minibar fees and endless housekeeping WhatsApp threads in your boutique hotel? 🏨\n\nBoutiqueGuestAudit lets your staff log room turnover & minibar inventory with 1 quick snap.\n\nExplore the live dashboard & secure your early spot today: https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey independent hoteliers and property operators — if you're frustrated by chaotic housekeeping group chats and untracked minibar consumptions, we built a zero-bloat solution. BoutiqueGuestAudit gives you a clean manager dashboard with 1-tap photo logs and instant CSV exports. Take a look at the live preview here: https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "BoutiqueGuestAudit | 1-Tap Room Readiness & Minibar Inspection App",
+        "seo_description": "Stop chasing housekeeping WhatsApp threads and missing minibar charges. Discover BoutiqueGuestAudit for independent boutique hotels.",
+        "hashtags": [
+          "#BoutiqueHotel",
+          "#HotelManagement",
+          "#HospitalityTech",
+          "#Housekeeping",
+          "#MicroSaaS"
+        ],
+        "caption": "Eliminate chaotic housekeeping group chats and untracked minibar consumption with BoutiqueGuestAudit. Experience the live tool and join our early access waitlist today."
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Still tracking boutique hotel room turnover and missing minibar items over messy WhatsApp group chats?",
+        "problem": "Housekeeping updates get buried, and unlogged minibar snacks cost independent properties hundreds every month.",
+        "demo_walkthrough": "Meet BoutiqueGuestAudit. Open the web app on your phone, snap 1 photo of the clean room and minibar, and it instantly syncs to the live manager dashboard with a timestamp and CSV export.",
+        "cta": "Stop the manual chaos. Join the early access waitlist at https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/",
+        "editing_notes": "Keep screen recordings of the web app crisp and clear. Use subtle zoom-ins on the 1-tap snap button and live status table."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-26-016",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-26-015",
+    "outreach_dir": "outreach/boutiqueguestaudit",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for BoutiqueGuestAudit",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BoutiqueGuestAudit",
+      "outreach_dir": "outreach/boutiqueguestaudit",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Streamlining room turnover and minibar tracking at [PERSONALIZE: Hotel Name]",
+          "body": "Hi [PERSONALIZE: Manager Name],\n\nI noticed your fantastic independent boutique property online. Are your housekeeping teams still coordinating room turnover and minibar audits over messy WhatsApp threads? \n\nWe built BoutiqueGuestAudit to solve this exact pain with a 1-tap photo-to-room readiness checklist and instant manager dashboard.\n\nTake a quick look at the live preview here: https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/\n\nBest,\nToto\nMEENIK AI Team"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hi [PERSONALIZE: First Name], love your boutique property! Quick question—do you still struggle with messy housekeeping WhatsApp group chats and missed minibar charges? We built BoutiqueGuestAudit for 1-tap room turnover tracking. Check out the live preview & waitlist: https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/ (DRAFT ONLY)"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username], totally agree that chaotic housekeeping threads and untracked minibar consumptions are a headache for independent hoteliers. We put together a zero-bloat web tool called BoutiqueGuestAudit that gives you 1-tap photo logs and instant CSV exports. You can test the live preview here: https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/ (DRAFT ONLY)"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

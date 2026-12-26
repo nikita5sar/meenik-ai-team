@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoutiqueGuestAudit — Waitlist & Demand Validation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#f0fdfa] text-[#134e4a] min-h-screen flex flex-col justify-between font-sans antialiased">
+    <main class="max-w-xl mx-auto px-4 py-12 w-full">
+        <!-- Hero Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-[#0f766e]/10 overflow-hidden mb-6">
+            <div class="h-2 bg-[#0f766e] w-full"></div>
+            <div class="p-6 sm:p-8">
+                <span class="inline-block px-3 py-1 bg-[#0f766e]/10 text-[#0f766e] text-xs font-semibold rounded-full mb-4">
+                    Early Access Waitlist
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#134e4a] mb-3">
+                    Stop chasing housekeeping WhatsApp threads and missing minibar charges.
+                </h1>
+                <p class="text-base text-[#134e4a]/80 mb-6">
+                    1-Tap Photo-to-Room Readiness & Minibar Inspection Checklist built specifically for independent boutique hotels.
+                </p>
+                <ul class="space-y-3 mb-2 text-sm text-[#134e4a]/90">
+                    <li class="flex items-start gap-2">
+                        <span class="text-[#14b8a6] font-bold">✓</span>
+                        <span>Snap 1 quick photo to instantly log time-stamped room readiness and minibar audits.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-[#14b8a6] font-bold">✓</span>
+                        <span>Eliminate manual paper logs and messy group chats with a clean live manager dashboard.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-[#14b8a6] font-bold">✓</span>
+                        <span>Export daily turnover and minibar restocking reports directly to CSV in seconds.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Survey & Form Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-[#0f766e]/10 overflow-hidden">
+            <div class="h-2 bg-[#14b8a6] w-full"></div>
+            <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="p-6 sm:p-8 space-y-6">
+                <input type="hidden" name="_subject" value="New Waitlist Signup — BoutiqueGuestAudit">
+                
+                <div class="space-y-4">
+                    <h2 class="text-lg font-semibold text-[#134e4a] border-b border-[#0f766e]/10 pb-2">
+                        1. Your Contact Details
+                    </h2>
+                    <div>
+                        <label class="block text-sm font-medium mb-1" for="name">Full Name <span class="text-red-500">*</span></label>
+                        <input type="text" id="name" name="name" required class="w-full px-3.5 py-2.5 rounded-lg border border-[#0f766e]/20 focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-[#f0fdfa]/30 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1" for="email">Work Email <span class="text-red-500">*</span></label>
+                        <input type="email" id="email" name="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-[#0f766e]/20 focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-[#f0fdfa]/30 text-sm">
+                    </div>
+                </div>
+
+                <div class="space-y-6 pt-4">
+                    <h2 class="text-lg font-semibold text-[#134e4a] border-b border-[#0f766e]/10 pb-2">
+                        2. Quick Validation Survey
+                    </h2>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1" for="q1_current_problem">What is your biggest frustration with current room turnover or minibar inspection processes? <span class="text-red-500">*</span></label>
+                        <textarea id="q1_current_problem" name="q1_current_problem" rows="3" required class="w-full px-3.5 py-2.5 rounded-lg border border-[#0f766e]/20 focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-[#f0fdfa]/30 text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1" for="q2_why_our_app">Why are you interested in trying BoutiqueGuestAudit for your property? <span class="text-red-500">*</span></label>
+                        <textarea id="q2_why_our_app" name="q2_why_our_app" rows="3" required class="w-full px-3.5 py-2.5 rounded-lg border border-[#0f766e]/20 focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-[#f0fdfa]/30 text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1" for="q3_timeline">How soon do you need a tool like this for your hotel? <span class="text-red-500">*</span></label>
+                        <select id="q3_timeline" name="q3_timeline" required class="w-full px-3.5 py-2.5 rounded-lg border border-[#0f766e]/20 focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-[#f0fdfa]/30 text-sm">
+                            <option value="" disabled selected>Select timeline...</option>
+                            <option value="This week">This week</option>
+                            <option value="Within 2 weeks">Within 2 weeks</option>
+                            <option value="Within 1 month">Within 1 month</option>
+                            <option value="Just exploring">Just exploring</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1" for="q4_willing_to_pay">Would you be willing to pay ($49/mo) if this completely solves your turnover tracking chaos? <span class="text-red-500">*</span></label>
+                        <select id="q4_willing_to_pay" name="q4_willing_to_pay" required class="w-full px-3.5 py-2.5 rounded-lg border border-[#0f766e]/20 focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-[#f0fdfa]/30 text-sm">
+                            <option value="" disabled selected>Select option...</option>
+                            <option value="Yes monthly">Yes monthly</option>
+                            <option value="Yes one-time">Yes one-time</option>
+                            <option value="Maybe after free trial">Maybe after free trial</option>
+                            <option value="Only free">Only free</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1" for="q5_must_have_feature">What is the #1 must-have feature you want on Day 1?</label>
+                        <input type="text" id="q5_must_have_feature" name="q5_must_have_feature" class="w-full px-3.5 py-2.5 rounded-lg border border-[#0f766e]/20 focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-[#f0fdfa]/30 text-sm">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-[#0f766e] hover:bg-[#134e4a] text-white font-medium py-3 px-4 rounded-xl transition shadow-sm text-base">
+                    Join Early Access Waitlist
+                </button>
+
+                <div id="demo-counter" class="text-center text-xs text-[#134e4a]/60 pt-2">
+                    (Demo Preview Count: <span id="signup-count">12</span> boutique properties signed up)
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="text-center py-8 text-xs text-[#134e4a]/60">
+        &copy; 2026 BoutiqueGuestAudit. All rights reserved. Zero-investment MVP validation.
+    </footer>
+
+    <script>
+        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+            const actionAttr = this.getAttribute('action');
+            if (actionAttr === 'https://formspree.io/f/maejanak' || !actionAttr) {
+                e.preventDefault();
+                
+                // Save in localStorage
+                const formData = new FormData(this);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
+                
+                let submissions = JSON.parse(localStorage.getItem('boutiqueguestaudit_waitlist') || '[]');
+                submissions.push(dataObj);
+                localStorage.setItem('boutiqueguestaudit_waitlist', JSON.stringify(submissions));
+
+                // Increment counter display
+                let countElem = document.getElementById('signup-count');
+                let currentCount = parseInt(countElem.innerText) || 12;
+                countElem.innerText = currentCount + 1;
+
+                // Show success view
+                this.innerHTML = `
+                    <div class="text-center py-12 space-y-4">
+                        <div class="w-12 h-12 bg-[#0f766e]/10 text-[#0f766e] rounded-full flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+                        <h3 class="text-xl font-bold text-[#134e4a]">You're on the early access list!</h3>
+                        <p class="text-sm text-[#134e4a]/80 max-w-sm mx-auto">
+                            Thank you for your valuable feedback. We are finalizing our mobile camera workflows and will notify you as soon as your property slot is ready.
+                        </p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -28,5 +28,20 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-26T14:55:01.599926+00:00"
+  },
+  {
+    "name": "BoutiqueGuestAudit",
+    "slug": "boutiqueguestaudit",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-26T18:23:59.148650+00:00"
   }
 ]
