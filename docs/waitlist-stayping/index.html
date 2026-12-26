@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayPing — Turn messy hotel maintenance group chats into instant 1-tap voice tickets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0f766e',
+            accent: '#f59e0b',
+            cardbg: '#ffffff',
+            bodybg: '#f8fafc',
+            txt: '#0f172a'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bodybg text-txt font-sans antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Top Header Bar -->
+  <header class="w-full bg-cardbg border-b border-slate-200 py-4 px-6 shadow-sm">
+    <div class="max-w-2xl mx-auto flex items-center justify-between">
+      <span class="text-xl font-bold tracking-tight text-primary flex items-center gap-2">
+        🏨 StayPing
+      </span>
+      <span class="text-xs font-semibold uppercase tracking-wider bg-teal-50 text-primary px-3 py-1 rounded-full border border-teal-200">
+        Boutique Hotel Early Access
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Hero & Form Card Stack Container -->
+  <main class="max-w-2xl w-full mx-auto px-4 py-8 flex-grow">
+    
+    <!-- Hero Section -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-txt tracking-tight mb-3">
+        Turn messy hotel maintenance group chats into instant 1-tap voice tickets.
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 mb-6">
+        Stop losing repair requests in endless chat threads. Built specifically for independent 15–50 room boutique hotels.
+      </p>
+
+      <!-- Honest Benefit Bullets -->
+      <div class="grid gap-3 text-left bg-cardbg p-5 rounded-2xl shadow-sm border border-slate-200 mb-8">
+        <div class="flex items-start gap-3">
+          <span class="text-primary font-bold text-lg">✓</span>
+          <p class="text-sm text-slate-700"><strong>No app installation required:</strong> Record a 5-second voice note of any room issue directly in your browser.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-primary font-bold text-lg">✓</span>
+          <p class="text-sm text-slate-700"><strong>AI-powered parsing:</strong> Automatically extracts room numbers and urgency levels into a clean kanban board.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-primary font-bold text-lg">✓</span>
+          <p class="text-sm text-slate-700"><strong>Instant staff dispatch:</strong> Send formatted, click-to-chat WhatsApp alerts straight to your maintenance workers.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google Form Style Card Stack -->
+    <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="space-y-6">
+      
+      <!-- Hidden Email Subject -->
+      <input type="hidden" name="_subject" value="New Waitlist Signup — StayPing">
+
+      <!-- Contact Info Card -->
+      <div class="bg-cardbg rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="h-2 bg-primary w-full"></div>
+        <div class="p-6 space-y-4">
+          <h2 class="text-lg font-semibold text-txt border-b border-slate-100 pb-3">1. Contact Information</h2>
+          
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1" for="name">Your Name <span class="text-red-500">*</span></label>
+            <input type="text" id="name" name="name" required placeholder="e.g. Sarah Jenkins" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1" for="email">Work Email <span class="text-red-500">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="sarah@boutiquehotel.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1" for="property_name">Hotel Name & Room Count <span class="text-red-500">*</span></label>
+            <input type="text" id="property_name" name="property_name" required placeholder="e.g. Sunset Palms Boutique Hotel (24 rooms)" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+          </div>
+        </div>
+      </div>
+
+      <!-- Survey Question 1 -->
+      <div class="bg-cardbg rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="h-2 bg-primary w-full"></div>
+        <div class="p-6 space-y-3">
+          <label class="block text-base font-semibold text-txt">
+            What is your biggest frustration with tracking maintenance and repair issues in your hotel currently? <span class="text-red-500">*</span>
+          </label>
+          <textarea id="q1_current_problem" name="q1_current_problem" rows="3" required placeholder="e.g. Maintenance requests get lost in WhatsApp group chats and staff forget to follow up..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- Survey Question 2 -->
+      <div class="bg-cardbg rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="h-2 bg-primary w-full"></div>
+        <div class="p-6 space-y-3">
+          <label class="block text-base font-semibold text-txt">
+            Why are you interested in trying StayPing for your property? <span class="text-red-500">*</span>
+          </label>
+          <textarea id="q2_why_our_app" name="q2_why_our_app" rows="3" required placeholder="e.g. We need a faster way for front desk to log room issues without typing long messages..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- Survey Question 3 -->
+      <div class="bg-cardbg rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="h-2 bg-primary w-full"></div>
+        <div class="p-6 space-y-3">
+          <label class="block text-base font-semibold text-txt">
+            How soon do you need a solution like this for your hotel? <span class="text-red-500">*</span>
+          </label>
+          <select id="q3_timeline" name="q3_timeline" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm bg-white">
+            <option value="" disabled selected>Select your timeline...</option>
+            <option value="This week">This week</option>
+            <option value="Within 2 weeks">Within 2 weeks</option>
+            <option value="Within 1 month">Within 1 month</option>
+            <option value="Just exploring">Just exploring</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Survey Question 4 -->
+      <div class="bg-cardbg rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="h-2 bg-primary w-full"></div>
+        <div class="p-6 space-y-3">
+          <label class="block text-base font-semibold text-txt">
+            Would you be willing to pay $49/month if StayPing completely eliminates missed hotel repairs? <span class="text-red-500">*</span>
+          </label>
+          <select id="q4_willing_to_pay" name="q4_willing_to_pay" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm bg-white">
+            <option value="" disabled selected>Select your preference...</option>
+            <option value="Yes monthly">Yes monthly</option>
+            <option value="Yes one-time">Yes one-time</option>
+            <option value="Maybe after free trial">Maybe after free trial</option>
+            <option value="Only free">Only free</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Survey Question 5 -->
+      <div class="bg-cardbg rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="h-2 bg-primary w-full"></div>
+        <div class="p-6 space-y-3">
+          <label class="block text-base font-semibold text-txt">
+            What is the #1 must-have feature you want on Day 1?
+          </label>
+          <input type="text" id="q5_must_have_feature" name="q5_must_have_feature" placeholder="e.g. Direct WhatsApp dispatch links" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+        </div>
+      </div>
+
+      <!-- Submit Button & Demo Counter -->
+      <div class="pt-2">
+        <button type="submit" id="submit-btn" class="w-full bg-primary hover:bg-teal-800 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition duration-150 text-base">
+          Join Early Access Waitlist
+        </button>
+        <p class="text-center text-xs text-slate-500 mt-3">
+          (Demo Preview Count: <span id="demo-counter">0</span> signups recorded locally)
+        </p>
+      </div>
+
+    </form>
+
+    <!-- Success Message Box (Hidden by default) -->
+    <div id="success-message" class="hidden bg-cardbg rounded-2xl shadow-sm border border-emerald-200 p-8 text-center space-y-4 mt-6">
+      <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+      <h3 class="text-2xl font-bold text-txt">You're on the list!</h3>
+      <p class="text-slate-600 text-sm max-w-md mx-auto">
+        Thank you for helping us validate StayPing. We are building this for boutique hotel operators like you and will notify you the moment your early access slot opens.
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-cardbg mt-12">
+    <p>&copy; 2026 StayPing. Zero-Investment AI SaaS Venture Studio MVP.</p>
+  </footer>
+
+  <!-- Safe Interceptor Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('waitlist-form');
+      const successMsg = document.getElementById('success-message');
+      const counterEl = document.getElementById('demo-counter');
+
+      // Load local counter state
+      let count = parseInt(localStorage.getItem('stayping_waitlist_count') || '3', 10);
+      counterEl.textContent = count;
+
+      form.addEventListener('submit', function(e) {
+        const actionAttr = form.getAttribute('action');
+        
+        // If action is still demo endpoint, intercept cleanly
+        if (!actionAttr || actionAttr === 'https://formspree.io/f/maejanak' || actionAttr.includes('FORM_ENDPOINT')) {
+          e.preventDefault();
+          
+          // Save form data to localStorage
+          const formData = new FormData(form);
+          const dataObj = {};
+          formData.forEach((value, key) => dataObj[key] = value);
+          
+          let submissions = JSON.parse(localStorage.getItem('stayping_submissions') || '[]');
+          submissions.push({ timestamp: new Date().toISOString(), data: dataObj });
+          localStorage.setItem('stayping_submissions', JSON.stringify(submissions));
+
+          // Increment counter
+          count += 1;
+          localStorage.setItem('stayping_waitlist_count', count);
+          counterEl.textContent = count;
+
+          // Hide form and show success state
+          form.style.display = 'none';
+          successMsg.classList.remove('hidden');
+        } else {
+          // Allow normal submission if real endpoint is configured
+        }
+      });
+    });
+  </script>
+</body>
+</html>

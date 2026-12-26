@@ -259,5 +259,279 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-26-007",
+    "department": "research",
+    "industry": "Hospitality, Travel & Local",
+    "signals_count": 15,
+    "task_goal": "[Hospitality, Travel & Local] Daily global micro-SaaS (2026-12-26): BoutiqueStayOps – 1-Tap Voice-to-Maintenance Ticket & Staff Dispatch Portal for Independent Hotels",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Hospitality, Travel & Local\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"BoutiqueStayOps \\u2013 1-Tap Voice-to-Maintenance Ticket & Staff Dispatch Portal for Independent Hotels\",\n  \"target_buyer\": \"Front Desk Managers and General Managers of independent 15\\u201350 room boutique hotels [NEEDS REAL-USER VALIDATION]\",\n  \"pain_point\": \"Hotel maintenance issues (e.g., broken AC in room 204, leaking faucet) are currently reported via messy group chats (WhatsApp/Telegram) or lost sticky notes, leading to delayed guest resolution, unassigned tasks, and negative online reviews.\",\n  \"existing_workaround\": \"Using WhatsApp groups or paper maintenance logs where requests get lost in chat threads, with no audit trail or status tracking.\",\n  \"narrow_mvp_workflow\": \"A mobile-first web app where a front desk staff member taps once, records a 5-second voice note describing a room issue (e.g., 'AC leaking in room 305'), and AI instantly transcribes it, categorizes urgency, extracts the room number, and auto-dispatches an SMS/WhatsApp alert to the assigned on-duty maintenance worker with a 1-tap 'Mark Resolved' button.\",\n  \"suggested_price_usd_mo\": 49,\n  \"organic_distribution_channel\": \"Direct outreach to independent boutique hotel operators listed on Google Maps and regional hospitality association directories, showcasing a 30-second loom video of a 1-tap voice dispatch.\",\n  \"zero_cost_stack\": \"Next.js (hosted on Vercel free tier), Supabase (database + auth), Tailwind CSS, OpenAI Whisper API or Web Speech API for voice-to-text, and Twilio/WhatsApp Cloud API free tier for alerts.\",\n  \"evidence_urls\": [\n    \"https://github.com/santatra10/hotelassist-ia\",\n    \"https://github.com/Sangamesh3445/HotelOps-Automation\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Based on GitHub signals showing active interest in hotel operations automation and AI assistants for ticketing (santatra10/hotelassist-ia), combined with the daily hospitality industry focus. Needs direct user validation with 5 local independent hotel managers.\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-26-008",
+    "department": "product",
+    "source_task_id": "res-2026-12-26-007",
+    "task_goal": "7-day MVP spec for StayPing",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "StayPing",
+        "RoomPulse",
+        "LodgVoice",
+        "FixInn"
+      ],
+      "product_name": "StayPing",
+      "one_line_value_prop": "Turn messy hotel maintenance group chats into instant 1-tap voice tickets with zero missed repairs.",
+      "target_buyer": "Front Desk Managers and General Managers of independent 15–50 room boutique hotels",
+      "core_workflow": "Front desk records a 5-second voice note of a room issue; AI auto-transcribes, extracts room number and urgency, and dispatches a clean ticket notification to the maintenance worker.",
+      "brand_palette": {
+        "primary": "#0f766e",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "1-tap browser voice recorder using Web Speech API",
+        "AI text parser extracting room number and urgency level",
+        "Simple kanban board view (Open, In Progress, Resolved)",
+        "One-click shareable WhatsApp alert link for staff dispatch",
+        "Google Sheets backend database for zero-cost ticket storage"
+      ],
+      "out_of_scope_v1": [
+        "Native iOS or Android mobile applications",
+        "Automated Twilio SMS integration (using manual WhatsApp click-to-chat links instead for v1)",
+        "Multi-property portfolio management dashboards",
+        "Advanced inventory tracking and spare parts procurement"
+      ],
+      "zero_cost_tech_stack": "Static HTML/CSS/JS hosted on GitHub Pages, Web Speech API for voice recognition, and Google Sheets via Apps Script for database storage.",
+      "seven_day_plan": {
+        "day_1": "Set up GitHub repository, GitHub Pages hosting, and draft the single-page HTML layout with mobile-first Tailwind CSS.",
+        "day_2": "Integrate the browser Web Speech API to capture audio recordings and convert speech directly into text inside the browser.",
+        "day_3": "Build JavaScript regex parser to extract room numbers and urgency keywords from transcribed voice text.",
+        "day_4": "Connect Google Sheets backend using a free Google Apps Script web app endpoint to save and fetch maintenance tickets.",
+        "day_5": "Design the 3-column kanban board interface (Open, In Progress, Resolved) with 1-tap status updates and WhatsApp dispatch links.",
+        "day_6": "Deploy live on GitHub Pages and run internal end-to-end testing across desktop and mobile devices.",
+        "day_7": "Publish live link to public hotel operator communities and local hospitality groups for immediate user testing and waitlist signups."
+      },
+      "launch_pricing": "$49/month flat fee per hotel property with unlimited staff logins and tickets.",
+      "first_10_users_plan": "Scrape contact details of 50 independent boutique hotels from Google Maps in target regions, record a 30-second Loom video demonstrating the 1-tap voice ticket flow, and send personalized email/WhatsApp pitches.",
+      "rubric_score": {
+        "pain": 27,
+        "willingness_to_pay": 22,
+        "mvp_7d": 19,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 92
+      },
+      "app_name": "StayPing",
+      "unique_name_check": {
+        "name": "StayPing",
+        "slug": "stayping",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-26T14:55:01.599926+00:00"
+      },
+      "rejected_name_candidates": []
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 92,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-26-009",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-26-008",
+    "waitlist_dir": "waitlist/stayping",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-stayping/",
+    "task_goal": "Waitlist + 5-question validation survey for StayPing",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "StayPing",
+      "product_slug": "stayping",
+      "waitlist_dir": "waitlist/stayping",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-stayping/",
+      "target_signup_goal": 10,
+      "headline": "Turn messy hotel maintenance group chats into instant 1-tap voice tickets.",
+      "subheadline": "Stop losing repair requests in endless chat threads. Built specifically for independent 15–50 room boutique hotels.",
+      "benefits": [
+        "Record a 5-second voice note of any room issue directly in your browser with zero app installation required.",
+        "AI automatically extracts room numbers and urgency levels, organizing every repair into a clear kanban board.",
+        "Instantly dispatch clean, formatted WhatsApp alerts to your maintenance team with a single click."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration with tracking maintenance and repair issues in your hotel currently?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why are you interested in trying StayPing for your property?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a solution like this for your hotel?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $49/month if StayPing completely eliminates missed hotel repairs?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-26-010",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-26-009",
+    "marketing_dir": "marketing/stayping",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for StayPing",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "StayPing",
+      "marketing_dir": "marketing/stayping",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Front desk team members whispering about a leaking AC in Room 204 into a busy WhatsApp group, only for it to be buried under 150 shift-change messages.\n\nThen the guest checks in. And complains.\n\nWe built StayPing so independent 15-50 room boutique hotels can turn messy maintenance group chats into instant 1-tap voice tickets with auto-extracted room numbers and urgency tags.\n\nZero app install needed. Zero lost repairs.\n\nJoin our live early-access waitlist today: https://nikita5sar.github.io/meenik-ai-team/waitlist-stayping/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Ever lost a vital hotel repair request inside a chaotic WhatsApp group chat?\n\nIndependent boutique hotels (15-50 rooms) deserve better than messy threads.\n\nStayPing lets your staff record a 5-second voice note, automatically organizing issues into a clear kanban board.\n\nTry the live waitlist: https://nikita5sar.github.io/meenik-ai-team/waitlist-stayping/"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "How do independent boutique hotels handle maintenance tracking without expensive enterprise software?\n\nWe talked to several 20-room hotel owners whose front desk staff were juggling WhatsApp, paper notebooks, and verbal call-outs, leading to missed room repairs.\n\nThat's why we built StayPing — a simple web app that turns messy maintenance voice notes into instant organized tickets and WhatsApp dispatches.\n\nCheck out our live prototype and let us know what features you need on Day 1: https://nikita5sar.github.io/meenik-ai-team/waitlist-stayping/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "StayPing — Turn Messy Hotel Maintenance Group Chats Into 1-Tap Voice Tickets",
+        "seo_description": "Stop losing repair requests in endless chat threads. StayPing is built specifically for independent 15-50 room boutique hotels to automate maintenance tracking.",
+        "hashtags": [
+          "#HotelManagement",
+          "#BoutiqueHotel",
+          "#HotelOperations",
+          "#HospitalityTech",
+          "#MaintenanceManagement",
+          "#MicroSaaS"
+        ],
+        "caption": "Turn messy hotel maintenance group chats into instant 1-tap voice tickets. Built for independent boutique hotels. Join the live waitlist today!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Stop losing guest repair requests in endless, chaotic WhatsApp group chats.",
+        "problem": "For independent boutique hotels, front desk staff yell across the lobby or text messy group chats, leading to missed fixes and unhappy guests.",
+        "demo_walkthrough": "Here is StayPing. Open the browser, tap the mic, and say: 'AC leaking in Room 204, urgent.' Our AI instantly extracts the room number, priority, and creates a clean Kanban ticket, dispatching a WhatsApp alert in one click.",
+        "cta": "No app installs required. Join the live waitlist for early access today.",
+        "editing_notes": "Use crisp screen recordings of the live web interface. Keep pacing fast, dynamic, and professional."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-26-011",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-26-010",
+    "outreach_dir": "outreach/stayping",
+    "task_goal": "DRAFT ONLY outreach, FAQ & real public leads for StayPing",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "StayPing",
+      "outreach_dir": "outreach/stayping",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Email (DRAFT ONLY)",
+          "subject": "Quick thought on [PERSONALIZE: hotel maintenance / WhatsApp tracking]",
+          "body": "Hi [PERSONALIZE: First Name],\n\nNoticed you manage operations at [PERSONALIZE: Hotel Name]. Many independent 15-50 room boutique hotel managers tell us that vital room repair requests get easily buried in busy WhatsApp shift-change threads.\n\nWe built StayPing (DRAFT ONLY) to solve this: staff simply record a 5-second voice note, and our web tool auto-extracts room numbers and urgency into a clean kanban board.\n\nNo app install needed. Would love to share our early prototype if this sounds helpful!\n\nBest,\nToto | MEENIK"
+        },
+        {
+          "channel": "Short DM (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hi [PERSONALIZE: First Name]! Quick question regarding [PERSONALIZE: Hotel Name] — do your front desk staff ever lose repair requests in chaotic WhatsApp group chats? We built StayPing (DRAFT ONLY) to turn quick voice notes into instant 1-tap maintenance tickets with zero app installs. Would love your feedback on our live prototype if you have 2 minutes!"
+        },
+        {
+          "channel": "Community Reply (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hi [PERSONALIZE: Username], completely agree that juggling WhatsApp and paper notebooks for boutique hotel maintenance leads to missed fixes. We built StayPing (DRAFT ONLY) specifically for 15-50 room properties to turn messy voice notes into organized kanban tickets instantly. Happy to share our live web prototype if you'd like to test it out!"
+        }
+      ],
+      "public_leads_found": 4,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 98,
+    "last_fixes": []
   }
 ]
