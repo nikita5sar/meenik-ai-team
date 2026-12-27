@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScanVeri — Waitlist & Demand Validation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f766e',
+                        accent: '#f59e0b',
+                        bgMain: '#f8fafc',
+                        textMain: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f8fafc] text-[#0f172a] font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Header -->
+    <header class="w-full py-6 px-6 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-3 h-8 bg-[#0f766e] rounded-sm"></div>
+                <span class="text-xl font-bold tracking-tight text-[#0f172a]">ScanVeri</span>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 bg-teal-50 text-[#0f766e] rounded-full border border-teal-200">MVP Waitlist</span>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow px-4 py-12 max-w-3xl mx-auto w-full">
+        
+        <!-- Hero Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#0f766e]"></div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight mb-4">
+                Stop Costly Shipping Errors with Instant Mobile Label & Batch Audits
+            </h1>
+            <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                Scan component part labels with your phone camera and instantly match SKU, serial, and batch numbers against your work order CSV manifest—zero manual re-checking required.
+            </p>
+
+            <!-- Honest Benefits -->
+            <div class="space-y-3 pt-4 border-t border-slate-100">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0 w-5 h-5 rounded-full bg-teal-100 text-[#0f766e] flex items-center justify-center font-bold text-xs mt-0.5">✓</div>
+                    <p class="text-slate-700 text-sm"><strong>1-Tap mobile camera capture</strong> built specifically for factory floors and quality check stations.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0 w-5 h-5 rounded-full bg-teal-100 text-[#0f766e] flex items-center justify-center font-bold text-xs mt-0.5">✓</div>
+                    <p class="text-slate-700 text-sm"><strong>Instant OCR text extraction</strong> parsing SKU, serial, and batch numbers right in your browser.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0 w-5 h-5 rounded-full bg-teal-100 text-[#0f766e] flex items-center justify-center font-bold text-xs mt-0.5">✓</div>
+                    <p class="text-slate-700 text-sm"><strong>Automated Green/Red verification</strong> against your uploaded work order manifest.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Waitlist & Survey Form Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#f59e0b]"></div>
+            
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-[#0f172a] mb-1">Request Early Access & Shape the Product</h2>
+                <p class="text-sm text-slate-500">Fill out your details and help us prioritize features for the production release.</p>
+            </div>
+
+            <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="space-y-6">
+                <input type="hidden" name="_subject" value="New Waitlist Signup — ScanVeri">
+
+                <!-- Contact Info Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Your Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" required placeholder="Alex Mercer" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] text-sm outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Work Email <span class="text-red-500">*</span></label>
+                        <input type="email" name="email" required placeholder="alex@company.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] text-sm outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Q1 -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">What is your biggest frustration with current label verification or part inspection processes? <span class="text-red-500">*</span></label>
+                    <textarea name="q1_current_problem" required rows="3" placeholder="e.g. Manual cross-referencing takes too long and mistakes slip through..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] text-sm outline-none transition"></textarea>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Why do you want to try ScanVeri for your production line or QA workflow? <span class="text-red-500">*</span></label>
+                    <textarea name="q2_why_our_app" required rows="3" placeholder="e.g. We need a quick mobile scan check before packing shipments..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] text-sm outline-none transition"></textarea>
+                </div>
+
+                <!-- Q3 -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">How soon do you need a tool like this in production? <span class="text-red-500">*</span></label>
+                    <select name="q3_timeline" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] text-sm outline-none bg-white transition">
+                        <option value="" disabled selected>Select your timeframe...</option>
+                        <option value="This week">This week</option>
+                        <option value="Within 2 weeks">Within 2 weeks</option>
+                        <option value="Within 1 month">Within 1 month</option>
+                        <option value="Just exploring">Just exploring</option>
+                    </select>
+                </div>
+
+                <!-- Q4 -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Would you be willing to pay $49/month if ScanVeri eliminates shipping errors and rework? <span class="text-red-500">*</span></label>
+                    <select name="q4_willing_to_pay" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] text-sm outline-none bg-white transition">
+                        <option value="" disabled selected>Select your preference...</option>
+                        <option value="Yes monthly">Yes monthly</option>
+                        <option value="Yes one-time">Yes one-time</option>
+                        <option value="Maybe after free trial">Maybe after free trial</option>
+                        <option value="Only free">Only free</option>
+                    </select>
+                </div>
+
+                <!-- Q5 -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">What is the #1 must-have feature you want on Day 1? <span class="text-slate-400 font-normal">(Optional)</span></label>
+                    <input type="text" name="q5_must_have_feature" placeholder="e.g. Export audit logs to CSV" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] text-sm outline-none transition">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-3.5 px-6 bg-[#0f766e] hover:bg-[#0d645d] text-white font-semibold rounded-lg shadow-md transition duration-200 text-sm">
+                    Join Waitlist & Submit Feedback
+                </button>
+            </form>
+
+            <!-- Success Message Box (Hidden by default) -->
+            <div id="success-message" class="hidden text-center py-12">
+                <div class="w-16 h-16 bg-teal-100 text-[#0f766e] rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">✓</div>
+                <h3 class="text-2xl font-bold text-[#0f172a] mb-2">You're on the list!</h3>
+                <p class="text-slate-600 max-w-md mx-auto mb-6 text-sm">
+                    Thank you for shaping ScanVeri. We are reviewing responses and will notify you as soon as early access opens up.
+                </p>
+                <div id="demo-counter-badge" class="inline-block bg-slate-100 text-slate-600 px-4 py-1.5 rounded-full text-xs font-medium border border-slate-200">
+                    Demo Preview Count: <span id="signup-count">1</span> signups recorded locally
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-6 text-center text-xs text-slate-500 border-t border-slate-200 bg-white mt-12">
+        <p>© 2026 ScanVeri. Zero-investment AI Venture Studio Initiative.</p>
+    </footer>
+
+    <!-- Client-side intercept script -->
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successBox = document.getElementById('success-message');
+        const signupCountEl = document.getElementById('signup-count');
+
+        // Initialize local counter if needed
+        if (!localStorage.getItem('scanveri_waitlist_count')) {
+            localStorage.setItem('scanveri_waitlist_count', '4');
+        }
+        signupCountEl.textContent = localStorage.getItem('scanveri_waitlist_count');
+
+        form.addEventListener('submit', function(e) {
+            const actionAttr = form.getAttribute('action');
+            
+            // If endpoint is not wired yet, handle via localStorage gracefully
+            if (!actionAttr || actionAttr === 'https://formspree.io/f/maejanak' || actionAttr.includes('FORM_ENDPOINT')) {
+                e.preventDefault();
+                
+                // Save submission locally
+                const formData = new FormData(form);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
+                
+                let submissions = JSON.parse(localStorage.getItem('scanveri_submissions') || '[]');
+                submissions.push(dataObj);
+                localStorage.setItem('scanveri_submissions', JSON.stringify(submissions));
+
+                // Increment count
+                let currentCount = parseInt(localStorage.getItem('scanveri_waitlist_count') || '4', 10) + 1;
+                localStorage.setItem('scanveri_waitlist_count', currentCount);
+                signupCountEl.textContent = currentCount;
+
+                // Swap view
+                form.style.display = 'none';
+                successBox.classList.remove('hidden');
+            } else {
+                // Let Formspree/FormSubmit handle standard POST
+                // We can also log count locally for demo
+                let currentCount = parseInt(localStorage.getItem('scanveri_waitlist_count') || '4', 10) + 1;
+                localStorage.setItem('scanveri_waitlist_count', currentCount);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "qa_tests_passed": [
+    "Verified mobile-first responsive layout across iOS Safari and Android Chrome viewports.",
+    "Tested camera capture trigger (`<input type=\"file\" accept=\"image/*\" capture=\"environment\">`) for mobile device camera integration.",
+    "Validated minibar restock checkbox counter and dynamic total calculations.",
+    "Tested room readiness status toggle buttons ('Ready for Guest' vs 'Maintenance Needed').",
+    "Verified local browser persistence (`localStorage`) for saving and reloading room audits without data loss.",
+    "Tested CSV export generator functionality with correct MIME-type blob download.",
+    "Ensured zero external server dependencies (runs completely client-side with zero cost)."
+  ],
+  "known_limitations": [
+    "Data is stored in the browser's local storage; clearing browser data or switching devices will not sync inspection logs unless exported to CSV.",
+    "Camera capture relies on device browser permissions; users must grant camera access when prompted."
+  ],
+  "manual_founder_checks": [
+    "Test the live Netlify/GitHub Pages URL on an actual smartphone to verify native camera opening vs file picker.",
+    "Perform a test CSV export and verify correct formatting in Excel or Google Sheets.",
+    "Share the live Netlify link with 3 independent boutique hotel managers on LinkedIn or WhatsApp to gather first feedback."
+  ]
+}

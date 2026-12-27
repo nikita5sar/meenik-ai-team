@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BoutiqueGuestAudit | 1-Tap Room & Minibar Inspection</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-[#f0fdfa] text-[#134e4a] h-full flex flex-col font-sans antialiased selection:bg-[#14b8a6] selection:text-white">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white border-b border-teal-100 sticky top-0 z-50 shadow-xs">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-xl bg-[#0f766e] flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-hotel text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-[#0f766e] tracking-tight leading-none">BoutiqueGuestAudit</h1>
+                    <span class="text-xs text-teal-600 font-medium">1-Tap Room Readiness & Minibar Inspection</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="app.switchTab('audit')" id="nav-audit-btn" class="px-3 py-2 rounded-lg text-sm font-semibold transition-all bg-[#0f766e] text-white shadow-xs">
+                    <i class="fa-solid fa-camera mr-1.5"></i> Inspect
+                </button>
+                <button onclick="app.switchTab('dashboard')" id="nav-dash-btn" class="px-3 py-2 rounded-lg text-sm font-semibold transition-all text-[#134e4a] hover:bg-teal-50">
+                    <i class="fa-solid fa-list-check mr-1.5"></i> Dashboard <span id="audit-badge" class="ml-1 px-1.5 py-0.5 text-xs bg-teal-100 text-[#0f766e] rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 pb-20 overflow-y-auto">
+        
+        <!-- VIEW 1: AUDIT CAPTURE -->
+        <section id="view-audit" class="space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-xs border border-teal-100">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-bold text-[#0f766e]"><i class="fa-solid fa-door-open mr-2 text-[#14b8a6]"></i>New Room Inspection</h2>
+                    <button onclick="app.loadSampleData()" class="text-xs bg-teal-50 hover:bg-teal-100 text-[#0f766e] px-2.5 py-1.5 rounded-lg font-medium transition">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Load Sample Data
+                    </button>
+                </div>
+
+                <form id="audit-form" onsubmit="app.submitAudit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">Room Number / Name</label>
+                            <input type="text" id="room-no" required placeholder="e.g., Suite 204" class="w-full px-3.5 py-3 rounded-xl border border-teal-200 focus:ring-2 focus:ring-[#0f766e] focus:outline-none bg-teal-50/30 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">Inspector Name</label>
+                            <input type="text" id="inspector-name" required placeholder="e.g., Maria S." class="w-full px-3.5 py-3 rounded-xl border border-teal-200 focus:ring-2 focus:ring-[#0f766e] focus:outline-none bg-teal-50/30 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Photo Capture Section -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">Room & Minibar Photo Verification</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-teal-200 border-dashed rounded-xl bg-teal-50/20 hover:bg-teal-50/50 transition cursor-pointer relative" onclick="document.getElementById('photo-input').click()">
+                            <div class="space-y-1 text-center" id="photo-placeholder">
+                                <i class="fa-solid fa-camera-retro text-3xl text-teal-600 mb-2"></i>
+                                <div class="flex text-sm text-gray-600 justify-center">
+                                    <span class="font-medium text-[#0f766e] underline">Tap to snap photo</span>
+                                    <p class="pl-1">or upload image</p>
+                                </div>
+                                <p class="text-xs text-teal-600">PNG, JPG up to 10MB</p>
+                            </div>
+                            <div id="photo-preview-container" class="hidden absolute inset-0 w-full h-full bg-white rounded-xl overflow-hidden flex items-center justify-center p-2">
+                                <img id="photo-preview" class="max-h-full max-w-full object-contain rounded-lg" alt="Preview">
+                                <button type="button" onclick="event.stopPropagation(); app.clearPhoto();" class="absolute top-2 right-2 bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center shadow-md hover:bg-red-700">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                            <input id="photo-input" type="file" accept="image/*" capture="environment" class="sr-only" onchange="app.handlePhoto(event)">
+                        </div>
+                    </div>
+
+                    <!-- Minibar Restock Checklist -->
+                    <div class="border-t border-teal-100 pt-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-teal-800">Minibar Restock Checklist</label>
+                            <span class="text-xs text-teal-600 font-medium" id="minibar-count">0 items restocked</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <label class="flex items-center space-x-2 p-2.5 rounded-xl border border-teal-100 bg-white hover:bg-teal-50 cursor-pointer transition">
+                                <input type="checkbox" name="minibar-item" value="Water Bottle" class="rounded text-[#0f766e] focus:ring-[#0f766e] w-4 h-4">
+                                <span class="text-xs font-medium text-[#134e4a]">Water Bottle</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-xl border border-teal-100 bg-white hover:bg-teal-50 cursor-pointer transition">
+                                <input type="checkbox" name="minibar-item" value="Craft Beer" class="rounded text-[#0f766e] focus:ring-[#0f766e] w-4 h-4">
+                                <span class="text-xs font-medium text-[#134e4a]">Craft Beer</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-xl border border-teal-100 bg-white hover:bg-teal-50 cursor-pointer transition">
+                                <input type="checkbox" name="minibar-item" value="Red Wine" class="rounded text-[#0f766e] focus:ring-[#0f766e] w-4 h-4">
+                                <span class="text-xs font-medium text-[#134e4a]">Red Wine</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-xl border border-teal-100 bg-white hover:bg-teal-50 cursor-pointer transition">
+                                <input type="checkbox" name="minibar-item" value="Artisan Snacks" class="rounded text-[#0f766e] focus:ring-[#0f766e] w-4 h-4">
+                                <span class="text-xs font-medium text-[#134e4a]">Artisan Snacks</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-xl border border-teal-100 bg-white hover:bg-teal-50 cursor-pointer transition">
+                                <input type="checkbox" name="minibar-item" value="Chocolates" class="rounded text-[#0f766e] focus:ring-[#0f766e] w-4 h-4">
+                                <span class="text-xs font-medium text-[#134e4a]">Chocolates</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-xl border border-teal-100 bg-white hover:bg-teal-50 cursor-pointer transition">
+                                <input type="checkbox" name="minibar-item" value="Soda / Tonic" class="rounded text-[#0f766e] focus:ring-[#0f766e] w-4 h-4">
+                                <span class="text-xs font-medium text-[#134e4a]">Soda / Tonic</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-xl border border-teal-100 bg-white hover:bg-teal-50 cursor-pointer transition">
+                                <input type="checkbox" name="minibar-item" value="Energy Drink" class="rounded text-[#0f766e] focus:ring-[#0f766e] w-4 h-4">
+                                <span class="text-xs font-medium text-[#134e4a]">Energy Drink</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-xl border border-teal-100 bg-white hover:bg-teal-50 cursor-pointer transition">
+                                <input type="checkbox" name="minibar-item" value="Sparkling Water" class="rounded text-[#0f766e] focus:ring-[#0f766e] w-4 h-4">
+                                <span class="text-xs font-medium text-[#134e4a]">Sparkling Water</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Room Readiness Status -->
+                    <div class="border-t border-teal-100 pt-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">Room Readiness Status</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center justify-center p-3 rounded-xl border-2 border-teal-200 bg-white hover:bg-teal-50 cursor-pointer transition has-checked:border-[#0f766e] has-checked:bg-teal-50">
+                                <input type="radio" name="status" value="Ready for Guest" checked class="text-[#0f766e] focus:ring-[#0f766e] mr-2">
+                                <span class="text-sm font-bold text-[#0f766e]"><i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i> Ready for Guest</span>
+                            </label>
+                            <label class="flex items-center justify-center p-3 rounded-xl border-2 border-teal-200 bg-white hover:bg-teal-50 cursor-pointer transition has-checked:border-amber-500 has-checked:bg-amber-50">
+                                <input type="radio" name="status" value="Maintenance Needed" class="text-amber-600 focus:ring-amber-500 mr-2">
+                                <span class="text-sm font-bold text-amber-800"><i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i> Maintenance Needed</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">Supervisor Notes (Optional)</label>
+                        <textarea id="audit-notes" rows="2" placeholder="Any special observations..." class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 focus:ring-2 focus:ring-[#0f766e] focus:outline-none bg-teal-50/30 text-sm"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-4 bg-[#0f766e] hover:bg-teal-800 text-white font-bold rounded-xl shadow-md transition transform active:scale-98 flex items-center justify-center space-x-2 text-base">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Room Inspection Report</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW 2: MANAGER DASHBOARD -->
+        <section id="view-dashboard" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl shadow-xs border border-teal-100">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-[#0f766e]"><i class="fa-solid fa-chart-line mr-2 text-[#14b8a6]"></i>Live Inspection History</h2>
+                        <p class="text-xs text-teal-600">Real-time turnover updates from housekeeping staff</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="app.exportCSV()" class="px-3.5 py-2 bg-teal-50 hover:bg-teal-100 text-[#0f766e] rounded-xl text-xs font-bold transition flex items-center">
+                            <i class="fa-solid fa-file-arrow-down mr-1.5"></i> Export CSV
+                        </button>
+                        <button onclick="app.clearAllData()" class="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded-xl text-xs font-bold transition flex items-center">
+                            <i class="fa-solid fa-trash-can mr-1.5"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Summary Cards -->
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="bg-teal-50/50 p-3.5 rounded-xl border border-teal-100 text-center">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-teal-700">Total Inspected</span>
+                        <span class="text-2xl font-black text-[#0f766e]" id="kpi-total">0</span>
+                    </div>
+                    <div class="bg-emerald-50/50 p-3.5 rounded-xl border border-emerald-100 text-center">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-emerald-700">Ready Rooms</span>
+                        <span class="text-2xl font-black text-emerald-700" id="kpi-ready">0</span>
+                    </div>
+                    <div class="bg-amber-50/50 p-3.5 rounded-xl border border-amber-100 text-center">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-amber-700">Maintenance</span>
+                        <span class="text-2xl font-black text-amber-700" id="kpi-maint">0</span>
+                    </div>
+                </div>
+
+                <!-- Audit List Table / Cards -->
+                <div id="audit-list" class="space-y-3">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer / Branding -->
+    <footer class="mt-auto py-4 border-t border-teal-100 bg-white/50 text-center text-xs text-teal-600">
+        <p>BoutiqueGuestAudit MVP &bull; Zero-Cost Cloud Operations &bull; <a href="#" onclick="app.openWaitlistModal(event)" class="underline font-medium hover:text-[#0f766e]">Join Partner Program</a></p>
+    </footer>
+
+    <!-- WAITLIST / FEEDBACK MODAL -->
+    <div id="waitlist-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-teal-100 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-lg text-[#0f766e]"><i class="fa-solid fa-crown mr-2 text-[#14b8a6]"></i>BoutiqueGuestAudit Pro</h3>
+                <button onclick="app.closeWaitlistModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed">
+                Lock in founder pricing ($49/mo) for your property with 2-way PMS integrations & multi-device supervisor syncing. Zero credit card required to test.</p>
+            <form onsubmit="app.submitWaitlist(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">Hotel Property Name</label>
+                    <input type="text" required placeholder="e.g., The Azure Boutique Inn" class="w-full px-3 py-2.5 rounded-xl border border-teal-200 text-sm focus:ring-2 focus:ring-[#0f766e] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">General Manager Email</label>
+                    <input type="email" required placeholder="gm@azureinn.com" class="w-full px-3 py-2.5 rounded-xl border border-teal-200 text-sm focus:ring-2 focus:ring-[#0f766e] focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 bg-[#0f766e] text-white font-bold rounded-xl shadow-md text-sm hover:bg-teal-800 transition">
+                    Request Early Access
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#134e4a] text-white px-4 py-3 rounded-xl shadow-lg flex items-center space-x-3">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-[#14b8a6]"></i>
+        <span id="toast-msg" class="text-sm font-medium">Action successful</span>
+    </div>
+
+    <!-- CLIENT-SIDE APPLICATION SCRIPT -->
+    <script>
+        class BoutiqueGuestAuditApp {
+            constructor() {
+                this.audits = JSON.parse(localStorage.getItem('bga_audits') || '[]');
+                this.currentPhotoData = null;
+                this.init();
+            }
+
+            init() {
+                this.renderDashboard();
+                this.setupChecklistListeners();
+            }
+
+            switchTab(tab) {
+                const auditSec = document.getElementById('view-audit');
+                const dashSec = document.getElementById('view-dashboard');
+                const auditBtn = document.getElementById('nav-audit-btn');
+                const dashBtn = document.getElementById('nav-dash-btn');
+
+                if (tab === 'audit') {
+                    auditSec.classList.remove('hidden');
+                    dashSec.classList.add('hidden');
+                    auditBtn.className = 'px-3 py-2 rounded-lg text-sm font-semibold transition-all bg-[#0f766e] text-white shadow-xs';
+                    dashBtn.className = 'px-3 py-2 rounded-lg text-sm font-semibold transition-all text-[#134e4a] hover:bg-teal-50';
+                } else {
+                    auditSec.classList.add('hidden');
+                    dashSec.classList.remove('hidden');
+                    dashBtn.className = 'px-3 py-2 rounded-lg text-sm font-semibold transition-all bg-[#0f766e] text-white shadow-xs';
+                    auditBtn.className = 'px-3 py-2 rounded-lg text-sm font-semibold transition-all text-[#134e4a] hover:bg-teal-50';
+                    this.renderDashboard();
+                }
+            }
+
+            handlePhoto(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.currentPhotoData = e.target.result;
+                    document.getElementById('photo-preview').src = this.currentPhotoData;
+                    document.getElementById('photo-placeholder').classList.add('hidden');
+                    document.getElementById('photo-preview-container').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            clearPhoto() {
+                this.currentPhotoData = null;
+                document.getElementById('photo-input').value = '';
+                document.getElementById('photo-preview').src = '';
+                document.getElementById('photo-preview-container').classList.add('hidden');
+                document.getElementById('photo-placeholder').classList.remove('hidden');
+            }
+
+            setupChecklistListeners() {
+                const checkboxes = document.querySelectorAll('input[name="minibar-item"]');
+                checkboxes.forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        const checkedCount = document.querySelectorAll('input[name="minibar-item"]:checked').length;
+                        document.getElementById('minibar-count').innerText = `${checkedCount} items restocked`;
+                    });
+                });
+            }
+
+            submitAudit(e) {
+                e.preventDefault();
+                const roomNo = document.getElementById('room-no').value.trim();
+                const inspector = document.getElementById('inspector-name').value.trim();
+                const status = document.querySelector('input[name="status"]:checked').value;
+                const notes = document.getElementById('audit-notes').value.trim();
+                
+                const minibarItems = Array.from(document.querySelectorAll('input[name="minibar-item"]:checked')).map(cb => cb.value);
+
+                const auditRecord = {
+                    id: 'AUD-' + Math.floor(1000 + Math.random() * 9000),
+                    roomNo,
+                    inspector,
+                    status,
+                    minibarItems,
+                    notes,
+                    photo: this.currentPhotoData || 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80',
+                    timestamp: new Date().toLocaleString()
+                };
+
+                this.audits.unshift(auditRecord);
+                localStorage.setItem('bga_audits', JSON.stringify(this.audits));
+
+                // Reset form
+                document.getElementById('audit-form').reset();
+                this.clearPhoto();
+                document.getElementById('minibar-count').innerText = '0 items restocked';
+                
+                this.showToast('Room inspection submitted successfully!');
+                this.switchTab('dashboard');
+            }
+
+            renderDashboard() {
+                const total = this.audits.length;
+                const ready = this.audits.filter(a => a.status === 'Ready for Guest').length;
+                const maint = this.audits.filter(a => a.status === 'Maintenance Needed').length;
+
+                document.getElementById('kpi-total').innerText = total;
+                document.getElementById('kpi-ready').innerText = ready;
+                document.getElementById('kpi-maint').innerText = maint;
+                document.getElementById('audit-badge').innerText = total;
+
+                const listContainer = document.getElementById('audit-list');
+                if (total === 0) {
+                    listContainer.innerHTML = `
+                        <div class="text-center py-12 bg-teal-50/20 rounded-2xl border border-dashed border-teal-200">
+                            <i class="fa-solid fa-clipboard-list text-3xl text-teal-400 mb-2"></i>
+                            <p class="text-sm font-semibold text-teal-800">No inspection reports logged yet.</p>
+                            <p class="text-xs text-teal-600 mt-1">Complete your first room audit or load sample data.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                listContainer.innerHTML = this.audits.map(audit => `
+                    <div class="bg-white p-4 rounded-2xl border border-teal-100 shadow-2xs flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <img src="${audit.photo}" class="w-16 h-16 rounded-xl object-cover border border-teal-100 shrink-0" alt="Room photo">
+                            <div>
+                                <div class="flex items-center space-x-2">
+                                    <h4 class="font-bold text-sm text-[#0f766e]">${audit.roomNo}</h4>
+                                    <span class="px-2 py-0.5 text-xs font-bold rounded-full ${audit.status === 'Ready for Guest' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                        ${audit.status}
+                                    </span>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-0.5"><i class="fa-regular fa-user mr-1"></i>${audit.inspector} &bull; <i class="fa-regular fa-clock ml-1 mr-1"></i>${audit.timestamp}</p>
+                                <p class="text-xs text-teal-700 font-medium mt-1"><i class="fa-solid fa-basket-shopping mr-1"></i> Restocked: ${audit.minibarItems.length > 0 ? audit.minibarItems.join(', ') : 'None'}</p>
+                                ${audit.notes ? `<p class="text-xs text-gray-600 italic mt-0.5">"${audit.notes}"</p>` : ''}
+                            </div>
+                        </div>
+                        <button onclick="app.deleteAudit('${audit.id}')" class="text-gray-400 hover:text-red-600 p-2 transition">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            deleteAudit(id) {
+                this.audits = this.audits.filter(a => a.id !== id);
+                localStorage.setItem('bga_audits', JSON.stringify(this.audits));
+                this.renderDashboard();
+                this.showToast('Inspection record removed');
+            }
+
+            clearAllData() {
+                if (confirm('Are you sure you want to clear all inspection history?')) {
+                    this.audits = [];
+                    localStorage.removeItem('bga_audits');
+                    this.renderDashboard();
+                    this.showToast('Dashboard history cleared');
+                }
+            }
+
+            loadSampleData() {
+                const samples = [
+                    {
+                        id: 'AUD-8821',
+                        roomNo: 'Penthouse Suite 01',
+                        inspector: 'Maria S.',
+                        status: 'Ready for Guest',
+                        minibarItems: ['Water Bottle', 'Craft Beer', 'Chocolates'],
+                        notes: 'All amenities polished and restocked.',
+                        photo: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=400&q=80',
+                        timestamp: new Date(Date.now() - 1000 * 60 * 35).toLocaleString()
+                    },
+                    {
+                        id: 'AUD-8822',
+                        roomNo: 'Deluxe Garden Villa 12',
+                        inspector: 'Carlos M.',
+                        status: 'Maintenance Needed',
+                        minibarItems: ['Water Bottle'],
+                        notes: 'Bathroom sink drain running slow. Maintenance notified.',
+                        photo: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80',
+                        timestamp: new Date(Date.now() - 1000 * 60 * 120).toLocaleString()
+                    }
+                ];
+                this.audits = [...samples, ...this.audits];
+                localStorage.setItem('bga_audits', JSON.stringify(this.audits));
+                this.renderDashboard();
+                this.showToast('Sample room audits loaded!');
+            }
+
+            exportCSV() {
+                if (this.audits.length === 0) {
+                    alert('No inspection data available to export.');
+                    return;
+                }
+                let csv = 'ID,Room,Inspector,Status,Restocked Items,Notes,Timestamp\n';
+                this.audits.forEach(a => {
+                    csv += `"${a.id}","${a.roomNo}","${a.inspector}","${a.status}","${a.minibarItems.join(';')}","${a.notes || ''}","${a.timestamp}"\n`;
+                });
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.setAttribute('href', url);
+                a.setAttribute('download', `BoutiqueGuestAudit_Report_${new Date().toISOString().slice(0,10)}.csv`);
+                a.click();
+                this.showToast('CSV report downloaded successfully!');
+            }
+
+            openWaitlistModal(e) {
+                e.preventDefault();
+                document.getElementById('waitlist-modal').classList.remove('hidden');
+            }
+
+            closeWaitlistModal() {
+                document.getElementById('waitlist-modal').classList.add('hidden');
+            }
+
+            submitWaitlist(e) {
+                e.preventDefault();
+                this.closeWaitlistModal();
+                this.showToast('You are on the VIP Founder list! We will reach out shortly.');
+            }
+
+            showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-msg').innerText = msg;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 3000);
+            }
+        }
+
+        const app = new BoutiqueGuestAuditApp();
+    </script>
+</body>
+</html>

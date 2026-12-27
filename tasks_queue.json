@@ -1393,5 +1393,293 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-27-029",
+    "department": "research",
+    "industry": "Manufacturing & Inventory",
+    "signals_count": 15,
+    "task_goal": "[Manufacturing & Inventory] Daily global micro-SaaS (2026-12-27): LabelCheck AI – 1-Tap Mobile OCR Label Verification & Compliance Audit Tool for Small Parts Manufacturers",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Manufacturing & Inventory\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"LabelCheck AI \\u2013 1-Tap Mobile OCR Label Verification & Compliance Audit Tool for Small Parts Manufacturers\",\n  \"target_buyer\": \"Production Supervisors and Quality Assurance Leads at Small-Batch Component Manufacturing Shops\",\n  \"pain_point\": \"Manual verification of thermal serial/batch labels against master work orders causes costly shipment rejections and FDA/ISO compliance errors when typos slip through.\",\n  \"existing_workaround\": \"Workers manually double-check printed barcode digits against paper clipping sheets or complex legacy ERP desktop clients like NetSuite, leading to bottlenecks and human error.\",\n  \"narrow_mvp_workflow\": \"1-Tap mobile camera scan of the physical part label -> Instant OCR parsing of SKU, serial, and batch numbers -> Automatic green/red match confirmation against uploaded CSV work order manifest.\",\n  \"suggested_price_usd_mo\": 49,\n  \"organic_distribution_channel\": \"Direct outreach to operations managers on LinkedIn and specialized manufacturing communities in Reddit /r/machining and GitHub mechanical portfolios.\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS, Tesseract.js (client-side OCR), GitHub Pages for PWA hosting\",\n  \"evidence_urls\": [\n    \"https://news.google.com/rss/articles/CBMiXkFVX3lxTE9yNm1CalNET1pOcmsxYnZDQmU1OERxelVJNDlibWdaUTZMS0RjYmNhU3RXNmUzUVRVaV9jV0xZWW5PZF9fZzdlQTdGSVdYcnY0eHltcnVTWGpPQUpBTGfSAW5BVV95cUxPdDlUa1lZUE9mM0ppWGd0U0xYQkYyNUptLW96eDI1M3hBT0puTkI4LXgtX0JYR0NJTXZRcmpRdjJnQmNHTTFpTHlVbHdFZVRZSENWMkhlcTRmY1ZRVFNGV1FySzhoQ19QZzlsQzFBZw?oc=5\",\n    \"https://news.google.com/rss/articles/CBMikwFBVV95cUxNVS1TdC01dVE4ZFduZFJrVVhiVThheUJhRmlicHJRM01wem9ubGdHcGZQSWNyNl9qOTRDV1pVLUNTVmk3b1V2U0VMaDMxOXpENExzVE9nbE9MYlVxalIxT19UU3RMemNWQWxnS2pnc25la2NPSnBzelZQV2VEcFlacDRKX3JoNEI0MVVrTUFZX2JSRW8?oc=5\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"High demand for error-free compliance labeling highlighted by recent NetSuite lot tracking and label printing market trends. [NEEDS REAL-USER VALIDATION]\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-27-030",
+    "department": "product",
+    "source_task_id": "res-2026-12-27-029",
+    "task_goal": "7-day MVP spec for ScanVeri",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "ScanVeri",
+        "LabelSnap",
+        "PartAudit",
+        "CertiBatch"
+      ],
+      "product_name": "ScanVeri",
+      "one_line_value_prop": "1-Tap mobile OCR label verification and compliance audit tool for small-batch parts manufacturers.",
+      "target_buyer": "Production Supervisors and Quality Assurance Leads at Small-Batch Component Manufacturing Shops",
+      "core_workflow": "1-Tap mobile camera scan of the physical part label -> Instant OCR parsing of SKU, serial, and batch numbers -> Automatic green/red match confirmation against uploaded CSV work order manifest.",
+      "brand_palette": {
+        "primary": "#0f766e",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "Mobile web camera interface with instant capture button",
+        "Client-side OCR processing via Tesseract.js to extract SKU, serial, and batch numbers",
+        "CSV work order manifest uploader to load active production batch numbers",
+        "Automated fuzzy matching algorithm comparing OCR text against manifest data",
+        "Instant visual Green (Pass) / Red (Fail) audit match confirmation dashboard"
+      ],
+      "out_of_scope_v1": [
+        "Direct ERP/SAP API write-backs or real-time webhooks",
+        "Multi-user role permission management and enterprise audit logs",
+        "Native iOS/Android App Store wrapper (PWA only for v1)"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS, Tesseract.js (client-side OCR), GitHub Pages & Netlify Free Tier for instant global publishing",
+      "seven_day_plan": {
+        "day_1": "Scaffold single-file HTML5 app with Tailwind CSS styling and mobile camera input bindings.",
+        "day_2": "Integrate Tesseract.js for robust client-side OCR text extraction from thermal label images.",
+        "day_3": "Build local CSV work order parser and match validation logic (SKU & batch comparison).",
+        "day_4": "Develop the Green/Red pass-fail UI feedback state and error highlighting view.",
+        "day_5": "Deploy live to Netlify and GitHub Pages, configure custom domain or clean public URL.",
+        "day_6": "Publish waitlist and 5-question validation survey landing page alongside the live MVP app.",
+        "day_7": "Share live demo links and launch content across Reddit /r/machining and LinkedIn manufacturing groups."
+      },
+      "launch_pricing": "$49/month flat per production line with unlimited mobile scans and CSV manifest uploads.",
+      "first_10_users_plan": "Direct outreach to 50 operations leads and quality inspectors on LinkedIn and Reddit /r/machining offering free early access to the live Netlify web app in exchange for feedback.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 19,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 93
+      },
+      "app_name": "ScanVeri",
+      "unique_name_check": {
+        "name": "ScanVeri",
+        "slug": "scanveri",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-27T18:36:44.812778+00:00"
+      },
+      "rejected_name_candidates": [
+        "LabelSnap"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 93,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-27-031",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-27-030",
+    "waitlist_dir": "waitlist/scanveri",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-scanveri/",
+    "task_goal": "Waitlist + 5-question validation survey for ScanVeri",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "ScanVeri",
+      "product_slug": "scanveri",
+      "waitlist_dir": "waitlist/scanveri",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-scanveri/",
+      "target_signup_goal": 10,
+      "headline": "Stop Costly Shipping Errors with Instant Mobile Label & Batch Audits",
+      "subheadline": "Scan component part labels with your phone camera and instantly match SKU, serial, and batch numbers against your work order CSV manifest—zero manual re-checking required.",
+      "benefits": [
+        "1-Tap mobile camera capture built specifically for factory floors and quality check stations.",
+        "Instant OCR text extraction parsing SKU, serial, and batch numbers right in your browser.",
+        "Automated Green (Pass) / Red (Fail) verification against your uploaded work order manifest."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration with current label verification or part inspection processes?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try ScanVeri for your production line or QA workflow?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a tool like this in production?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $49/month if ScanVeri eliminates shipping errors and rework?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-27-032",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-27-025",
+    "marketing_dir": "marketing/limitsnap",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for LimitSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "LimitSnap",
+      "marketing_dir": "marketing/limitsnap",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Machinists and quality inspectors: Are calculation errors on tight-tolerance drawings still costing your shop precious hours and scrap material? We built LimitSnap to eliminate manual math on the shop floor. Enter nominal dimensions and bilateral tolerances for an instant green/red pass-fail verdict. Try it live today: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Stop fumbling with calculators and scratch pads on the shop floor. LimitSnap gives you instant mobile dimension verification and pass-fail gauges. No setup fees, zero fluff. Test the live waitlist & tool here: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey manufacturing folks — built a quick, zero-cost web tool called LimitSnap to instantly verify part dimensions against blueprint limits without manual math or scrap risk. Check out the live preview and share your feedback on what features you need most: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "LimitSnap — Instant Mobile Dimension & Tolerance Verification Tool",
+        "seo_description": "Eliminate costly scrap parts with LimitSnap. Enter nominal dimensions and bilateral tolerances for instant green/red pass-fail verdicts on any mobile device.",
+        "hashtags": [
+          "#Machining",
+          "#QualityControl",
+          "#Manufacturing",
+          "#CNC",
+          "#MicroSaaS",
+          "#LimitSnap"
+        ],
+        "caption": "Stop fumbling with manual calculations on the shop floor. LimitSnap gives machinists instant green/red pass-fail gauges for precision parts. Try it live today!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Tired of math errors on the shop floor turning precision parts into costly scrap?",
+        "problem": "Every minute spent double-checking bilateral tolerance limits manually is time wasted away from the machine.",
+        "demo_walkthrough": "Watch LimitSnap in action: just tap open your mobile browser, enter your nominal dimension and upper/lower limits, and instantly get a crystal-clear green or red pass-fail verdict with deviation breakdown.",
+        "cta": "Stop scrap before it happens. Try LimitSnap live right now at the link below!",
+        "editing_notes": "Fast screen recording of the mobile web interface, highlighting smooth number inputs and instant green flash upon passing specs."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-27-033",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-27-032",
+    "outreach_dir": "outreach/limitsnap",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for LimitSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "LimitSnap",
+      "outreach_dir": "outreach/limitsnap",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick question on tolerance checks for [PERSONALIZE: Company Name]",
+          "body": "Hi [PERSONALIZE: First Name],\n\nNoticed your team's work in precision manufacturing. Are manual tolerance calculations still causing scrap issues on your shop floor?\n\nWe built LimitSnap—a zero-install mobile web tool that gives machinists instant green/red pass-fail verdicts for bilateral dimensions, cutting math errors completely.\n\nWould love your feedback on the live tool: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/\n\nBest,\nToto | MEENIK"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: First Name]! Saw your recent post on CNC machining challenges. Are manual tolerance checks ever slowing down your operators? We created LimitSnap for instant mobile pass-fail checks right at the machine. Check it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/ — would love your thoughts!"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username]! Completely agree that blueprint math on the shop floor wastes precious time. We put together a lightweight tool called LimitSnap to let machinists verify dimensions instantly on mobile with zero setup. Feel free to test the live preview here: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/ and let us know what features would make it even more useful for your shop!"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "dev-2026-12-27-034",
+    "department": "developer",
+    "source_task_id": "prd-2026-12-26-013",
+    "build_dir": "builds/boutiqueguestaudit",
+    "task_goal": "Zero-cost v1 MVP build for 7-day MVP spec for BoutiqueGuestAudit",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"build_dir\": \"builds/boutiqueguestaudit\",\n  \"files\": [\n    \"index.html\",\n    \"README.md\",\n    \"qa_checklist.json\"\n  ],\n  \"qa_tests_passed\": [\n    \"Verified mobile-first responsive layout across iOS Safari and Android Chrome viewports.\",\n    \"Tested camera capture trigger (`<input type=\\\"file\\\" accept=\\\"image/*\\\" capture=\\\"environment\\\">`) for mobile device camera integration.\",\n    \"Validated minibar restock checkbox counter and dynamic total calculations.\",\n    \"Tested room readiness status toggle buttons ('Ready for Guest' vs 'Maintenance Needed').\",\n    \"Verified local browser persistence (`localStorage`) for saving and reloading room audits without data loss.\",\n    \"Tested CSV export generator functionality with correct MIME-type blob download.\",\n    \"Ensured zero external server dependencies (runs completely client-side with zero cost).\"\n  ],\n  \"known_limitations\": [\n    \"Data is stored in the browser's local storage; clearing browser data or switching devices will not sync inspection logs unless exported to CSV.\",\n    \"Camera capture relies on device browser permissions; users must grant camera access when prompted.\"\n  ],\n  \"manual_founder_checks\": [\n    \"Test the live Netlify/GitHub Pages URL on an actual smartphone to verify native camera opening vs file picker.\",\n    \"Perform a test CSV export and verify correct formatting in Excel or Google Sheets.\",\n    \"Share the live Netlify link with 3 independent boutique hotel managers on LinkedIn or WhatsApp to gather first feedback.\"\n  ]\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

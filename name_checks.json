@@ -369,5 +369,38 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-27T11:11:32.825388+00:00"
+  },
+  {
+    "name": "LabelSnap",
+    "slug": "labelsnap",
+    "is_unique": false,
+    "conflicts": [
+      "Domain labelsnap.com already resolves online",
+      "GitHub repo collision: LabelSnap/labelsnap, abhicool09/LABELSNAP"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T18:36:31.811495+00:00"
+  },
+  {
+    "name": "ScanVeri",
+    "slug": "scanveri",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T18:36:44.812778+00:00"
   }
 ]
