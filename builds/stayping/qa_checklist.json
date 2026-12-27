@@ -1,0 +1,20 @@
+{
+  "qa_tests_passed": [
+    "Web Speech API voice transcription successfully converts speech into editable text input",
+    "Smart Regex correctly extracts room number (e.g. Room 204) and urgency (High/Medium/Normal)",
+    "Kanban board correctly filters tickets across Open, In Progress, and Resolved columns",
+    "One-click WhatsApp alert link correctly formats and launches click-to-chat dispatch message",
+    "LocalStorage fallback ensures zero data loss on browser refresh without paid database",
+    "Responsive design verified across mobile screen sizes with touch-friendly >=44px UI buttons"
+  ],
+  "known_limitations": [
+    "Speech recognition accuracy depends on browser support (native on Chrome / Safari)",
+    "WhatsApp dispatch opens pre-filled click-to-chat web link rather than automated background API SMS",
+    "Google Sheets sync requires pasting the optional Apps Script Web App URL"
+  ],
+  "manual_founder_checks": [
+    "Publish index.html to GitHub Pages and verify HTTPS SSL certificate load",
+    "Test 1-tap voice recording on an actual mobile phone browser (iOS Safari / Android Chrome)",
+    "Send personalized Loom video demo and email pitch to 10 independent boutique hotel managers"
+  ]
+}

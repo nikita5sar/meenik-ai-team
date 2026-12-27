@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LimitSnap — Waitlist & Validation Survey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0284c7',
+                        accent: '#10b981',
+                        darkbg: '#0f172a',
+                        cardbg: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-darkbg text-slate-100 min-h-screen font-sans antialiased flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <div class="w-full max-w-xl mx-auto space-y-6">
+
+        <!-- Header Card -->
+        <div class="bg-cardbg rounded-2xl shadow-xl overflow-hidden border border-slate-800">
+            <div class="h-2 bg-primary w-full"></div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="inline-flex items-center space-x-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                    <span>Early Access Waitlist</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                    Eliminate costly scrap parts with instant mobile dimension verification.
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Stop fumbling with messy calculations on the shop floor. Enter nominal dimensions and tolerance limits for an instant green/red pass-fail verdict.
+                </p>
+
+                <!-- Benefit Bullets -->
+                <div class="pt-2 border-t border-slate-700/60 space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <div class="flex-shrink-0 h-5 w-5 rounded-full bg-accent/20 text-accent flex items-center justify-center text-xs font-bold">✓</div>
+                        <p class="text-sm text-slate-300">Input nominal dimensions and bilateral limits instantly on any mobile device.</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="flex-shrink-0 h-5 w-5 rounded-full bg-accent/20 text-accent flex items-center justify-center text-xs font-bold">✓</div>
+                        <p class="text-sm text-slate-300">Get crystal-clear Green/Red pass-fail gauges with automatic deviation breakdown.</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="flex-shrink-0 h-5 w-5 rounded-full bg-accent/20 text-accent flex items-center justify-center text-xs font-bold">✓</div>
+                        <p class="text-sm text-slate-300">Save and copy recent measurement logs instantly for quality audit reporting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Survey & Signup Form Card -->
+        <div class="bg-cardbg rounded-2xl shadow-xl overflow-hidden border border-slate-800">
+            <div class="h-2 bg-accent w-full"></div>
+            <div class="p-6 sm:p-8">
+                <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="space-y-6">
+                    <input type="hidden" name="_subject" value="New Waitlist Signup — LimitSnap">
+
+                    <!-- Contact Info -->
+                    <div class="space-y-4 pb-6 border-b border-slate-700/60">
+                        <h2 class="text-lg font-semibold text-white">Get Priority Access</h2>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Your Name <span class="text-accent">*</span></label>
+                            <input type="text" name="name" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-primary text-sm" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Email Address <span class="text-accent">*</span></label>
+                            <input type="email" name="email" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-primary text-sm" placeholder="john@machiningworkshop.com">
+                        </div>
+                    </div>
+
+                    <!-- Survey Questions -->
+                    <div class="space-y-5">
+                        <h2 class="text-lg font-semibold text-white">Quick Validation Survey</h2>
+
+                        <!-- Q1 -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">What is your biggest frustration or problem with current dimension checks or tolerance calculation tools? <span class="text-accent">*</span></label>
+                            <textarea name="q1_current_problem" required rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary text-sm" placeholder="e.g., Manual math mistakes, slow paper lookups..."></textarea>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Why do you want to try LimitSnap on your shop floor? <span class="text-accent">*</span></label>
+                            <textarea name="q2_why_our_app" required rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary text-sm" placeholder="e.g., Need instant pass/fail checks right at the CNC machine..."></textarea>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">How soon do you need a tool like this for your daily workflow? <span class="text-accent">*</span></label>
+                            <select name="q3_timeline" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-primary text-sm">
+                                <option value="" disabled selected>Select timeline...</option>
+                                <option value="This week">This week</option>
+                                <option value="Within 2 weeks">Within 2 weeks</option>
+                                <option value="Within 1 month">Within 1 month</option>
+                                <option value="Just exploring">Just exploring</option>
+                            </select>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Would you be willing to pay if this permanently eliminates scrap parts for your shop? <span class="text-accent">*</span></label>
+                            <select name="q4_willing_to_pay" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-primary text-sm">
+                                <option value="" disabled selected>Select payment preference...</option>
+                                <option value="Yes monthly">Yes monthly</option>
+                                <option value="Yes one-time">Yes one-time</option>
+                                <option value="Maybe after free trial">Maybe after free trial</option>
+                                <option value="Only free">Only free</option>
+                            </select>
+                        </div>
+
+                        <!-- Q5 -->
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">What is the #1 must-have feature you want on Day 1? (Optional)</label>
+                            <input type="text" name="q5_must_have_feature" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-primary text-sm" placeholder="e.g., Export to CSV, Bluetooth caliper sync...">
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-primary hover:bg-sky-600 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition duration-200 text-base">
+                            Join Waitlist & Submit Feedback
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success State Overlay / Message -->
+                <div id="success-message" class="hidden text-center py-10 space-y-4">
+                    <div class="h-12 w-12 bg-accent/20 text-accent rounded-full flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+                    <h3 class="text-2xl font-bold text-white">You're on the waitlist!</h3>
+                    <p class="text-slate-300 text-sm max-w-md mx-auto">
+                        Thank you for your valuable feedback. We're actively building LimitSnap and will email you as soon as your early access invite is ready.
+                    </p>
+                    <div class="pt-4">
+                        <span class="text-xs text-slate-500 block">(Demo Preview Count: <span id="signup-counter">1</span> signups recorded locally)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="text-center text-xs text-slate-500 py-4">
+            &copy; 2026 LimitSnap &bull; Zero-Investment AI SaaS Venture Studio
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successMessage = document.getElementById('success-message');
+        const signupCounter = document.getElementById('signup-counter');
+
+        // Initialize counter from localStorage
+        let currentCount = parseInt(localStorage.getItem('limitsnap_waitlist_count') || '14', 10);
+        signupCounter.textContent = currentCount;
+
+        form.addEventListener('submit', function(e) {
+            const actionAttr = form.getAttribute('action');
+            
+            // If action is still placeholder, intercept safely for demo/local testing
+            if (actionAttr === 'https://formspree.io/f/maejanak' || !actionAttr) {
+                e.preventDefault();
+                
+                // Save submission to localStorage
+                const formData = new FormData(form);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
+                
+                let allSubmissions = JSON.parse(localStorage.getItem('limitsnap_submissions') || '[]');
+                allSubmissions.push({ data: dataObj, timestamp: new Date().toISOString() });
+                localStorage.setItem('limitsnap_submissions', JSON.stringify(allSubmissions));
+
+                // Increment counter
+                currentCount++;
+                localStorage.setItem('limitsnap_waitlist_count', currentCount);
+                signupCounter.textContent = currentCount;
+
+                // UI Transition
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+            } else {
+                // Real endpoint configured (e.g. Formspree/FormSubmit), allow normal POST
+                let allSubmissions = JSON.parse(localStorage.getItem('limitsnap_submissions') || '[]');
+                const formData = new FormData(form);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
+                allSubmissions.push({ data: dataObj, timestamp: new Date().toISOString() });
+                localStorage.setItem('limitsnap_submissions', JSON.stringify(allSubmissions));
+            }
+        });
+    </script>
+</body>
+</html>

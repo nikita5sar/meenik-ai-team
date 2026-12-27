@@ -320,5 +320,54 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-27T09:27:26.462701+00:00"
+  },
+  {
+    "name": "TolVibe",
+    "slug": "tolvibe",
+    "is_unique": false,
+    "conflicts": [
+      "Domain tolvibe.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T11:11:31.648414+00:00"
+  },
+  {
+    "name": "TolVibe",
+    "slug": "tolvibe",
+    "is_unique": false,
+    "conflicts": [
+      "Domain tolvibe.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T11:11:32.190060+00:00"
+  },
+  {
+    "name": "LimitSnap",
+    "slug": "limitsnap",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T11:11:32.825388+00:00"
   }
 ]

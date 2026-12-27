@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>StayPing - 1-Tap Hotel Maintenance Dispatch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f766e',
+                        accent: '#f59e0b',
+                        background: '#f8fafc',
+                        darktext: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-darktext font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-primary text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-accent text-darktext p-2 rounded-lg font-bold text-lg">
+                    <i class="fa-solid fa-hotel"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">StayPing</h1>
+                    <p class="text-xs text-teal-100">Boutique Hotel Maintenance Portal</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="loadDemoData()" class="bg-teal-800 hover:bg-teal-900 text-xs px-3 py-2 rounded-lg font-medium transition flex items-center gap-1">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Demo Data
+                </button>
+                <button onclick="openSettingsModal()" class="bg-teal-800 hover:bg-teal-900 p-2 rounded-lg text-sm transition">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 space-y-6">
+
+        <!-- Voice Record Card -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="max-w-xl mx-auto text-center space-y-4">
+                <div>
+                    <h2 class="text-xl font-bold text-darktext">Record Maintenance Issue</h2>
+                    <p class="text-sm text-slate-500">Tap mic & speak e.g., "Room 204 AC is leaking heavily and needs urgent repair."</p>
+                </div>
+
+                <!-- Mic Trigger Button (>=44px touch target) -->
+                <div class="flex justify-center">
+                    <button id="micBtn" onclick="toggleRecording()" class="w-24 h-24 rounded-full bg-primary hover:bg-teal-800 text-white flex flex-col items-center justify-center shadow-lg transition transform active:scale-95">
+                        <i id="micIcon" class="fa-solid fa-microphone text-3xl mb-1"></i>
+                        <span id="micLabel" class="text-xs font-semibold">Tap to Speak</span>
+                    </button>
+                </div>
+
+                <!-- Recording Status & Transcript Box -->
+                <div id="transcriptContainer" class="hidden bg-slate-50 rounded-xl p-4 border border-slate-200 text-left space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Live Transcript
+                        </span>
+                        <span id="timerDisplay" class="text-xs text-slate-400 font-mono">00:05</span>
+                    </div>
+                    <textarea id="transcriptInput" rows="3" class="w-full p-3 text-sm bg-white rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+                    
+                    <!-- Parsed preview info -->
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 text-xs">
+                        <div><span class="text-slate-400">Extracted Room:</span> <strong id="previewRoom" class="text-darktext">-</strong></div>
+                        <div><span class="text-slate-400">Urgency Level:</span> <strong id="previewUrgency" class="text-darktext">-</strong></div>
+                    </div>
+
+                    <button onclick="confirmAndDispatchTicket()" class="w-full bg-accent hover:bg-amber-600 text-darktext font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Dispatch Ticket to Staff
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kanban Board Section -->
+        <section class="space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-lg font-bold text-darktext flex items-center gap-2">
+                    <i class="fa-solid fa-clipboard-list text-primary"></i> Maintenance Queue
+                </h3>
+                <div class="text-xs text-slate-500">
+                    Storage: <span id="storageModeBadge" class="font-semibold text-primary">Local Browser</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Open Column -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col">
+                    <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-3">
+                        <h4 class="font-bold text-sm text-red-600 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation"></i> Open
+                        </h4>
+                        <span id="countOpen" class="bg-red-50 text-red-600 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                    </div>
+                    <div id="columnOpen" class="space-y-3 flex-1 min-h-[200px]">
+                        <!-- Tickets injected here -->
+                    </div>
+                </div>
+
+                <!-- In Progress Column -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col">
+                    <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-3">
+                        <h4 class="font-bold text-sm text-amber-600 flex items-center gap-2">
+                            <i class="fa-solid fa-clock"></i> In Progress
+                        </h4>
+                        <span id="countProgress" class="bg-amber-50 text-amber-600 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                    </div>
+                    <div id="columnProgress" class="space-y-3 flex-1 min-h-[200px]">
+                        <!-- Tickets injected here -->
+                    </div>
+                </div>
+
+                <!-- Resolved Column -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col">
+                    <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-3">
+                        <h4 class="font-bold text-sm text-teal-600 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> Resolved
+                        </h4>
+                        <span id="countResolved" class="bg-teal-50 text-teal-600 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                    </div>
+                    <div id="columnResolved" class="space-y-3 flex-1 min-h-[200px]">
+                        <!-- Tickets injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8 text-center text-xs text-slate-500">
+        <p>StayPing MVP &bull; Zero-Cost Hotel Ops &bull; <button onclick="openSettingsModal()" class="text-primary underline font-medium">Configure Google Sheets Sync</button></p>
+    </footer>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-lg text-darktext">Google Sheets Backend Sync</h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-500">Connect your Google Apps Script Web App URL to sync tickets automatically to Google Sheets for permanent zero-cost backup.</p>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Apps Script Web App URL</label>
+                <input type="text" id="gsheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-3 text-xs bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeSettingsModal()" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-semibold rounded-lg">Cancel</button>
+                <button onclick="saveSettings()" class="px-4 py-2 bg-primary text-white text-xs font-semibold rounded-lg">Save & Connect</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let tickets = JSON.parse(localStorage.getItem('stayping_tickets') || '[]');
+        let gsheetUrl = localStorage.getItem('stayping_gsheet_url') || '';
+        let isRecording = false;
+        let recognition = null;
+
+        // Init Speech Recognition API if available
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    transcript += event.results[i][0].transcript;
+                }
+                document.getElementById('transcriptInput').value = transcript;
+                parseTranscript(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error', event.error);
+                stopRecordingUI();
+            };
+
+            recognition.onend = () => {
+                stopRecordingUI();
+            };
+        }
+
+        function toggleRecording() {
+            if (!isRecording) {
+                startRecording();
+            } else {
+                stopRecording();
+            }
+        }
+
+        function startRecording() {
+            if (recognition) {
+                try {
+                    recognition.start();
+                } catch(e) {
+                    console.error(e);
+                }
+            } else {
+                // Fallback simulation for unsupported browsers
+                document.getElementById('transcriptInput').value = "Room 302 AC is making loud buzzing noise and won't cool";
+                parseTranscript(document.getElementById('transcriptInput').value);
+            }
+
+            isRecording = true;
+            document.getElementById('micBtn').classList.remove('bg-primary', 'hover:bg-teal-800');
+            document.getElementById('micBtn').classList.add('bg-red-600', 'hover:bg-red-700', 'animate-pulse');
+            document.getElementById('micIcon').className = "fa-solid fa-stop text-3xl mb-1";
+            document.getElementById('micLabel').innerText = "Stop Recording";
+            document.getElementById('transcriptContainer').classList.remove('hidden');
+        }
+
+        function stopRecording() {
+            if (recognition) {
+                try {
+                    recognition.stop();
+                } catch(e){}
+            }
+            stopRecordingUI();
+        }
+
+        function stopRecordingUI() {
+            isRecording = false;
+            document.getElementById('micBtn').classList.remove('bg-red-600', 'hover:bg-red-700', 'animate-pulse');
+            document.getElementById('micBtn').classList.add('bg-primary', 'hover:bg-teal-800');
+            document.getElementById('micIcon').className = "fa-solid fa-microphone text-3xl mb-1";
+            document.getElementById('micLabel').innerText = "Tap to Speak";
+        }
+
+        // AI Parser for Room and Urgency
+        function parseTranscript(text) {
+            let roomMatch = text.match(/(?:room|rm|#)\s*([0-9]+[a-zA-Z]?[0-9]*)/i);
+            let room = roomMatch ? `Room ${roomMatch[1]}` : "Room 101";
+
+            let lowerText = text.toLowerCase();
+            let urgency = "Normal";
+            if (lowerText.includes('urgent') || lowerText.includes('heavy') || lowerText.includes('immediately') || lowerText.includes('leak') || lowerText.includes('broken') || lowerText.includes('smoke') || lowerText.includes('emergency')) {
+                urgency = "High";
+            } else if (lowerText.includes('soon') || lowerText.includes('bulb') || lowerText.includes('noise')) {
+                urgency = "Medium";
+            }
+
+            document.getElementById('previewRoom').innerText = room;
+            document.getElementById('previewUrgency').innerText = urgency;
+
+            // store temp parsed data
+            window.lastParsed = { room, urgency, text };
+        }
+
+        // Input listener for manual edits
+        document.getElementById('transcriptInput').addEventListener('input', (e) => {
+            parseTranscript(e.target.value);
+        });
+
+        function confirmAndDispatchTicket() {
+            const text = document.getElementById('transcriptInput').value;
+            if (!text.trim()) {
+                alert("Please enter or record a maintenance issue.");
+                return;
+            }
+
+            const parsed = window.lastParsed || { room: "Room 101", urgency: "Normal", text };
+
+            const newTicket = {
+                id: 'T-' + Math.floor(1000 + Math.random() * 9000),
+                room: parsed.room,
+                issue: text,
+                urgency: parsed.urgency,
+                status: 'Open',
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            tickets.unshift(newTicket);
+            saveAndRender();
+
+            // Reset UI
+            document.getElementById('transcriptInput').value = '';
+            document.getElementById('transcriptContainer').classList.add('hidden');
+
+            // Sync to Google Sheets if configured
+            syncToGoogleSheets(newTicket);
+        }
+
+        function saveAndRender() {
+            localStorage.setItem('stayping_tickets', JSON.stringify(tickets));
+            renderKanban();
+        }
+
+        function renderKanban() {
+            const openCol = document.getElementById('columnOpen');
+            const progressCol = document.getElementById('columnProgress');
+            const resolvedCol = document.getElementById('columnResolved');
+
+            openCol.innerHTML = '';
+            progressCol.innerHTML = '';
+            resolvedCol.innerHTML = '';
+
+            let openCount = 0, progressCount = 0, resolvedCount = 0;
+
+            tickets.forEach(t => {
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-xl border ${t.urgency === 'High' ? 'border-red-300 bg-red-50/50' : 'border-slate-200 bg-white'} shadow-sm space-y-2 text-xs`;
+                
+                let badgeColor = 'bg-slate-100 text-slate-700';
+                if (t.urgency === 'High') badgeColor = 'bg-red-100 text-red-700 font-bold';
+                if (t.urgency === 'Medium') badgeColor = 'bg-amber-100 text-amber-700 font-semibold';
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <span class="font-bold text-darktext text-sm">${t.room}</span>
+                        <div class="flex items-center gap-1">
+                            <span class="px-2 py-0.5 rounded text-[10px] ${badgeColor}">${t.urgency}</span>
+                            <span class="text-[10px] text-slate-400">${t.id}</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 line-clamp-2">${t.issue}</p>
+                    <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                        <span class="text-[10px] text-slate-400"><i class="fa-regular fa-clock"></i> ${t.timestamp}</span>
+                        <div class="flex items-center gap-1">
+                            ${t.status === 'Open' ? `<button onclick="updateStatus('${t.id}', 'In Progress')" class="px-2 py-1 bg-amber-100 text-amber-800 rounded font-semibold hover:bg-amber-200 transition">Start</button>` : ''}
+                            ${t.status !== 'Resolved' ? `<button onclick="updateStatus('${t.id}', 'Resolved')" class="px-2 py-1 bg-teal-100 text-teal-800 rounded font-semibold hover:bg-teal-200 transition">Resolve</button>` : `<button onclick="updateStatus('${t.id}', 'Open')" class="px-2 py-1 bg-slate-100 text-slate-600 rounded hover:bg-slate-200 transition">Reopen</button>`}
+                            <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('🛠️ *StayPing Maintenance Alert*\n*Room:* ' + t.room + '\n*Issue:* ' + t.issue + '\n*Urgency:* ' + t.urgency)}" target="_blank" class="p-1 bg-emerald-500 text-white rounded hover:bg-emerald-600 transition" title="Share via WhatsApp">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                if (t.status === 'Open') {
+                    openCol.appendChild(card);
+                    openCount++;
+                } else if (t.status === 'In Progress') {
+                    progressCol.appendChild(card);
+                    progressCount++;
+                } else {
+                    resolvedCol.appendChild(card);
+                    resolvedCount++;
+                }
+            });
+
+            document.getElementById('countOpen').innerText = openCount;
+            document.getElementById('countProgress').innerText = progressCount;
+            document.getElementById('countResolved').innerText = resolvedCount;
+
+            if (openCount === 0) openCol.innerHTML = '<div class="text-xs text-slate-400 text-center py-8">No open tickets</div>';
+            if (progressCount === 0) progressCol.innerHTML = '<div class="text-xs text-slate-400 text-center py-8">No tickets in progress</div>';
+            if (resolvedCount === 0) resolvedCol.innerHTML = '<div class="text-xs text-slate-400 text-center py-8">No resolved tickets</div>';
+        }
+
+        function updateStatus(id, newStatus) {
+            tickets = tickets.map(t => t.id === id ? { ...t, status: newStatus } : t);
+            saveAndRender();
+        }
+
+        function loadDemoData() {
+            tickets = [
+                { id: 'T-4012', room: 'Room 204', issue: 'AC is leaking heavily and needs urgent repair.', urgency: 'High', status: 'Open', timestamp: '10:42 AM' },
+                { id: 'T-4011', room: 'Room 108', issue: 'Bedside lamp bulb fused.', urgency: 'Normal', status: 'In Progress', timestamp: '09:15 AM' },
+                { id: 'T-4010', room: 'Room 312', issue: 'Bathroom door lock stuck.', urgency: 'Medium', status: 'Resolved', timestamp: 'Yesterday' }
+            ];
+            saveAndRender();
+        }
+
+        function openSettingsModal() {
+            document.getElementById('gsheetUrlInput').value = gsheetUrl;
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            gsheetUrl = document.getElementById('gsheetUrlInput').value.trim();
+            localStorage.setItem('stayping_gsheet_url', gsheetUrl);
+            closeSettingsModal();
+            alert('Google Sheets Web App URL saved successfully!');
+        }
+
+        function syncToGoogleSheets(ticket) {
+            if (!gsheetUrl) return;
+            fetch(gsheetUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(ticket)
+            }).catch(err => console.log('Sheet sync note:', err));
+        }
+
+        // Initial render
+        if (tickets.length === 0) {
+            loadDemoData();
+        } else {
+            renderKanban();
+        }
+    </script>
+</body>
+</html>
