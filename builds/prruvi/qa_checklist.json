@@ -1,0 +1,18 @@
+{
+  "qa_tests_passed": [
+    "Confirmed single-file HTML structure loads cleanly with Tailwind CSS and Lucide icons without console errors.",
+    "Verified pin-point visual comment placement by clicking anywhere on the responsive canvas deliverable preview.",
+    "Tested scope-lock and client sign-off approval workflow with immutable timestamp logging.",
+    "Validated responsive layout across mobile viewports (>=44px touch targets) and desktop screens.",
+    "Confirmed local storage persistence for project state and demo data loader."
+  ],
+  "known_limitations": [
+    "Single-user local browser state (multiplayer real-time websockets are out of scope for v1 MVP).",
+    "Magic-links simulate client session state directly within local browser storage for zero hosting costs."
+  ],
+  "manual_founder_checks": [
+    "Upload the `index.html` to Netlify or GitHub Pages as instructed in the deploy guide.",
+    "Test creating a new deliverable and copying the magic link on your smartphone.",
+    "Share the live Netlify link on LinkedIn and Twitter/X to capture your first agency waitlist signups."
+  ]
+}

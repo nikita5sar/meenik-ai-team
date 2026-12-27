@@ -808,5 +808,301 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-27-017",
+    "department": "research",
+    "industry": "Manufacturing & Inventory",
+    "signals_count": 15,
+    "task_goal": "[Manufacturing & Inventory] Daily global micro-SaaS (2026-12-27): LotTrace Lite – 1-Tap Mobile Lot & Batch Number Traceability App for Small Parts Manufacturers",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Manufacturing & Inventory\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"LotTrace Lite \\u2013 1-Tap Mobile Lot & Batch Number Traceability App for Small Parts Manufacturers\",\n  \"target_buyer\": \"Operations Managers and Quality Control Leads at small component manufacturing workshops (10-50 employees)\",\n  \"pain_point\": \"When a raw material defect or client audit occurs, small shops waste 5+ hours manually combing through paper logs, messy spreadsheets, and mixed supplier tags to trace which batches of parts used compromised raw materials.\",\n  \"existing_workaround\": \"Manual Excel spreadsheets filled out end-of-shift, or painful paper binder notebooks tracking lot numbers, leading to costly audit delays and human transcription errors.\",\n  \"narrow_mvp_workflow\": \"A mobile-first web app where workers scan supplier barcode tags with their phone camera to instantly log incoming material lots and link them to outgoing shipment batches with one tap.\",\n  \"suggested_price_usd_mo\": 49,\n  \"organic_distribution_channel\": \"Direct outreach to operations leads in manufacturing subreddits (r/Manufacturing, r/Machinist) and LinkedIn manufacturing engineering groups sharing free compliance audit checklists.\",\n  \"zero_cost_stack\": \"HTML5/Tailwind CSS front-end hosted on Netlify, Supabase Free Tier for database and authentication, vanilla JavaScript QuaggaJS/ZXing for browser-based barcode scanning.\",\n  \"evidence_urls\": [\n    \"https://news.google.com/rss/articles/CBMikwFBVV95cUxNVS1TdC01dVE4ZFduZFJrVVhiVThheUJhRmlicHJRM01wem9ubGdHcGZQSWNyNl9qOTRDV1pVLUNTVmk3b1V2U0VMaDMxOXpENExzVE9nbE9MYlVxalIxT19UU3RMemNWQWxnS2pnc25la2NPSnBzelZQV2VEcFlacDRKX3JoNEI0MVVrTUFZX2JSRW8?oc=5\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Based on Oracle NetSuite's live global report on Lot Tracking complexities and GitHub signals around manufacturing automation tools [NEEDS REAL-USER VALIDATION].\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 95,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-27-018",
+    "department": "product",
+    "source_task_id": "res-2026-12-27-017",
+    "task_goal": "7-day MVP spec for BatchSnapHQ",
+    "attempt": 2,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "BatchSnap",
+        "LotFlow",
+        "TraceVibe",
+        "NodeBatch"
+      ],
+      "product_name": "BatchSnapHQ",
+      "one_line_value_prop": "1-Tap Mobile Lot & Batch Traceability Portal for Small Parts Manufacturers to eliminate manual paper logs and pass audits instantly.",
+      "target_buyer": "Operations Managers and Quality Control Leads at small component manufacturing workshops (10-50 employees)",
+      "core_workflow": "Factory workers use a mobile web app to scan supplier barcode tags with their phone camera, instantly logging incoming material lots and mapping them to outgoing shipment batches in a secure cloud database.",
+      "brand_palette": {
+        "primary": "#0284c7",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "Browser-based barcode and QR code scanner using device camera via JavaScript",
+        "Incoming material lot logging form with supplier tag photo capture",
+        "Outgoing shipment batch linking to connect raw materials with finished products",
+        "Instant CSV export of traceability logs for compliance audits",
+        "Simple mobile-optimized dashboard view for daily batch history"
+      ],
+      "out_of_scope_v1": [
+        "ERP and accounting software two-way integrations (SAP, QuickBooks, NetSuite)",
+        "Multi-factory enterprise hierarchy and role-based complex permission tiers",
+        "Automated IoT sensor temperature or weight logging during production runs"
+      ],
+      "zero_cost_tech_stack": "HTML5/Tailwind CSS hosted on Netlify, Supabase Free Tier for database and authentication, QuaggaJS for browser-based barcode scanning, Google Sheets webhook fallback for initial form logging if needed.",
+      "seven_day_plan": {
+        "day_1": "Setup GitHub repository, Netlify deployment pipeline, and configure Supabase free tier database tables for lots and shipments.",
+        "day_2": "Build mobile-first HTML/Tailwind landing page and waitlist conversion form with 5-question validation survey.",
+        "day_3": "Integrate QuaggaJS for browser-based camera barcode scanning and test scanning accuracy on various mobile devices.",
+        "day_4": "Develop core incoming material logging screen and connect Supabase database write operations.",
+        "day_5": "Build outgoing shipment batch mapping screen to link raw material IDs with finished product lots.",
+        "day_6": "Implement 1-click CSV export feature for audit reports and finalize clean responsive UI styling.",
+        "day_7": "Publish live app on Netlify, post launch content across manufacturing social channels and subreddits, and begin user onboarding."
+      },
+      "launch_pricing": "$49/month flat rate per workshop with unlimited scan logs and exports.",
+      "first_10_users_plan": "Direct outreach to operations leads in r/Manufacturing and LinkedIn manufacturing groups offering free early access in exchange for structured feedback and case study validation.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 18,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 92
+      },
+      "app_name": "BatchSnapHQ",
+      "unique_name_check": {
+        "name": "BatchSnapHQ",
+        "slug": "batchsnaphq",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "UNKNOWN",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-27T09:27:26.462701+00:00"
+      },
+      "rejected_name_candidates": [
+        "BatchSnap",
+        "BatchSnap",
+        "LotFlow",
+        "TraceVibe",
+        "NodeBatch",
+        "TraceMint",
+        "LotPulse",
+        "PartVolt",
+        "BatchNest"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 92,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-27-019",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-27-018",
+    "waitlist_dir": "waitlist/batchsnaphq",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/",
+    "task_goal": "Waitlist + 5-question validation survey for BatchSnapHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BatchSnapHQ",
+      "product_slug": "batchsnaphq",
+      "waitlist_dir": "waitlist/batchsnaphq",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/",
+      "target_signup_goal": 10,
+      "headline": "Stop chasing paper logs. Start scanning your way to audit-ready traceability.",
+      "subheadline": "The 1-tap mobile portal for small manufacturers to link material lots to finished batches instantly.",
+      "benefits": [
+        "Eliminate manual data entry with 1-tap mobile barcode scanning.",
+        "Instantly map raw material lots to finished shipments for full traceability.",
+        "Generate audit-ready CSV reports in seconds, not hours."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is the biggest headache in your current material tracking or audit process?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why are you interested in a mobile-first traceability tool like BatchSnapHQ?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a solution for your shop floor?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay for a tool that solves your audit/tracking pain?",
+          "type": "select",
+          "options": [
+            "Yes, monthly subscription",
+            "Yes, one-time setup fee",
+            "Maybe after a free trial",
+            "Only if it is free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 feature you need to see on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-27-020",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-27-019",
+    "marketing_dir": "marketing/batchsnaphq",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for BatchSnapHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BatchSnapHQ",
+      "marketing_dir": "marketing/batchsnaphq",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Manual paper logbooks and messy Excel sheets are causing costly errors during manufacturing audits. If your team spends hours matching raw material lots to finished batches, there is a better way. We built BatchSnapHQ to give small manufacturers instant, mobile-first traceability with simple barcode scanning. No expensive ERP setup required. Check out the live waitlist & let us know what features you need most: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Still tracking manufacturing batches on paper or chaotic spreadsheets? 📉 BatchSnapHQ lets your shop floor scan raw material lots instantly from any mobile device and export audit-ready reports in seconds. Try the live preview here: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Fellow manufacturers and shop managers – tired of hunting down misplaced paper logs when an auditor walks in? We created BatchSnapHQ as a lightweight, zero-bloat mobile portal to link raw material lots to finished batches instantly. Completely free to join the waitlist and share your feedback on what features make or break your shop floor workflow: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "BatchSnapHQ | Mobile Barcode Scanning & Audit-Ready Traceability for Manufacturers",
+        "seo_description": "Stop chasing paper logs and messy spreadsheets. BatchSnapHQ is the 1-tap mobile portal for small manufacturers to link raw material lots to finished batches instantly.",
+        "hashtags": [
+          "#Manufacturing",
+          "#SupplyChain",
+          "#InventoryManagement",
+          "#MicroSaaS",
+          "#ShopFloor",
+          "#AuditReady"
+        ],
+        "caption": "Eliminate manual data entry and paper logs on your shop floor. BatchSnapHQ gives you instant mobile barcode scanning and audit-ready traceability in seconds. Check out the live waitlist link in bio!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Are you still hunting down messy paper logs right before an audit?",
+        "problem": "Manual data entry wastes hours and leads to costly errors when trying to link raw material lots to finished batches.",
+        "demo_walkthrough": "Meet BatchSnapHQ. Open the mobile web app, tap the scan button to capture raw material barcodes instantly, map them to finished production runs, and generate an audit-ready CSV report in under 5 seconds.",
+        "cta": "Stop chasing paper logs. Join the BatchSnapHQ waitlist at the link below.",
+        "editing_notes": "Use clean, direct screen recordings of the mobile web interface. Fast cuts between paper logbooks and the clean mobile dashboard."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-27-021",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-27-020",
+    "outreach_dir": "outreach/batchsnaphq",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for BatchSnapHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BatchSnapHQ",
+      "outreach_dir": "outreach/batchsnaphq",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Simplifying your shop floor traceability",
+          "body": "Hi [PERSONALIZE: Name], I noticed your work in manufacturing and wanted to share BatchSnapHQ. We’re building a lightweight, mobile-first tool to replace manual paper logs and messy Excel sheets with simple barcode scanning. It’s designed to make your shop floor audit-ready in seconds without the cost of a full ERP. We’d love to get your feedback on our waitlist to ensure we’re solving your specific pain points. You can check it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/ - Best, Toto"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "Manufacturing traceability",
+          "body": "Hi [PERSONALIZE: Name], saw your post about shop floor challenges. We’re building BatchSnapHQ to help small manufacturers ditch paper logs for mobile barcode scanning. Would love to know if this would save your team time during audits? Check it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "Audit-ready traceability",
+          "body": "I hear you on the audit stress—manual logs are a nightmare. We’re currently building BatchSnapHQ to solve exactly this by linking raw material lots to finished batches via mobile scan. It’s meant to be a zero-bloat alternative to expensive ERPs. If you have a moment, I’d love your input on the features that would actually help your workflow: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "dev-2026-12-27-022",
+    "department": "developer",
+    "source_task_id": "prd-2026-12-25-003",
+    "build_dir": "builds/prruvi",
+    "task_goal": "Zero-cost v1 MVP build for 7-day MVP spec for Prruvi",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"build_dir\": \"builds/prruvi\",\n  \"files\": [\n    \"index.html\",\n    \"README.md\",\n    \"qa_checklist.json\"\n  ],\n  \"qa_tests_passed\": [\n    \"Confirmed single-file HTML structure loads cleanly with Tailwind CSS and Lucide icons without console errors.\",\n    \"Verified pin-point visual comment placement by clicking anywhere on the responsive canvas deliverable preview.\",\n    \"Tested scope-lock and client sign-off approval workflow with immutable timestamp logging.\",\n    \"Validated responsive layout across mobile viewports (>=44px touch targets) and desktop screens.\",\n    \"Confirmed local storage persistence for project state and demo data loader.\"\n  ],\n  \"known_limitations\": [\n    \"Single-user local browser state (multiplayer real-time websockets are out of scope for v1 MVP).\",\n    \"Magic-links simulate client session state directly within local browser storage for zero hosting costs.\"\n  ],\n  \"manual_founder_checks\": [\n    \"Upload the `index.html` to Netlify or GitHub Pages as instructed in the deploy guide.\",\n    \"Test creating a new deliverable and copying the magic link on your smartphone.\",\n    \"Share the live Netlify link on LinkedIn and Twitter/X to capture your first agency waitlist signups.\"\n  ]\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

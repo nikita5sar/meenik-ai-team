@@ -43,5 +43,282 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-26T18:23:59.148650+00:00"
+  },
+  {
+    "name": "BatchSnap",
+    "slug": "batchsnap",
+    "is_unique": false,
+    "conflicts": [
+      "Domain batchsnap.com already resolves online",
+      "GitHub repo collision: leehj825/BatchSnap, moeketsi200/BatchSnap"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:26:43.127273+00:00"
+  },
+  {
+    "name": "BatchSnap",
+    "slug": "batchsnap",
+    "is_unique": false,
+    "conflicts": [
+      "Domain batchsnap.com already resolves online",
+      "GitHub repo collision: leehj825/BatchSnap, moeketsi200/BatchSnap"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:26:44.075304+00:00"
+  },
+  {
+    "name": "LotFlow",
+    "slug": "lotflow",
+    "is_unique": false,
+    "conflicts": [
+      "Domain lotflow.com already resolves online",
+      "GitHub repo collision: Ajay-2005/LotFlow, haanes1412-oss/LotFlow"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:26:45.277614+00:00"
+  },
+  {
+    "name": "TraceVibe",
+    "slug": "tracevibe",
+    "is_unique": false,
+    "conflicts": [
+      "Domain tracevibe.com already resolves online",
+      "GitHub repo collision: techcorp/tracevibe, raghurammutya/TraceVibe"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:26:47.094360+00:00"
+  },
+  {
+    "name": "NodeBatch",
+    "slug": "nodebatch",
+    "is_unique": false,
+    "conflicts": [
+      "GitHub repo collision: Vansh-sama/nodebatch, NishadTarannum1321/nodebatch"
+    ],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:26:48.662510+00:00"
+  },
+  {
+    "name": "Milo here",
+    "slug": "milo-here",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:26:50.655190+00:00"
+  },
+  {
+    "name": "BatchSnap",
+    "slug": "batchsnap",
+    "is_unique": false,
+    "conflicts": [
+      "Domain batchsnap.com already resolves online",
+      "GitHub repo collision: leehj825/BatchSnap, moeketsi200/BatchSnap"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:17.183382+00:00"
+  },
+  {
+    "name": "BatchSnap",
+    "slug": "batchsnap",
+    "is_unique": false,
+    "conflicts": [
+      "Domain batchsnap.com already resolves online",
+      "GitHub repo collision: leehj825/BatchSnap, moeketsi200/BatchSnap"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:17.924582+00:00"
+  },
+  {
+    "name": "LotFlow",
+    "slug": "lotflow",
+    "is_unique": false,
+    "conflicts": [
+      "Domain lotflow.com already resolves online",
+      "GitHub repo collision: Ajay-2005/LotFlow, haanes1412-oss/LotFlow"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:18.859089+00:00"
+  },
+  {
+    "name": "TraceVibe",
+    "slug": "tracevibe",
+    "is_unique": false,
+    "conflicts": [
+      "Domain tracevibe.com already resolves online",
+      "GitHub repo collision: techcorp/tracevibe, raghurammutya/TraceVibe"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:19.756272+00:00"
+  },
+  {
+    "name": "NodeBatch",
+    "slug": "nodebatch",
+    "is_unique": false,
+    "conflicts": [
+      "GitHub repo collision: Vansh-sama/nodebatch, NishadTarannum1321/nodebatch"
+    ],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:21.018363+00:00"
+  },
+  {
+    "name": "TraceMint",
+    "slug": "tracemint",
+    "is_unique": false,
+    "conflicts": [
+      "Domain tracemint.com already resolves online",
+      "GitHub repo collision: FENGJIA666/TraceMint, Akifali-1/tracemint"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:22.550218+00:00"
+  },
+  {
+    "name": "LotPulse",
+    "slug": "lotpulse",
+    "is_unique": false,
+    "conflicts": [
+      "Domain lotpulse.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "UNKNOWN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:23.721016+00:00"
+  },
+  {
+    "name": "PartVolt",
+    "slug": "partvolt",
+    "is_unique": false,
+    "conflicts": [
+      "Domain partvolt.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "UNKNOWN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:24.614767+00:00"
+  },
+  {
+    "name": "BatchNest",
+    "slug": "batchnest",
+    "is_unique": false,
+    "conflicts": [
+      "Domain batchnest.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "UNKNOWN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:25.701452+00:00"
+  },
+  {
+    "name": "BatchSnapHQ",
+    "slug": "batchsnaphq",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "UNKNOWN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-27T09:27:26.462701+00:00"
   }
 ]

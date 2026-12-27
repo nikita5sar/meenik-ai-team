@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Prruvi | Client Approval Portal & Version Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        accent: '#06b6d4',
+                        bgBase: '#fafafa',
+                        darkText: '#18181b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .pin-marker {
+            transform: translate(-50%, -100%);
+        }
+    </style>
+</head>
+<body class="bg-[#fafafa] text-[#18181b] font-sans antialiased min-h-screen flex flex-col selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white font-bold text-xl shadow-md shadow-primary/20">P</div>
+                <span class="text-xl font-black tracking-tight text-darkText">Prruvi</span>
+                <span class="hidden sm:inline-block px-2 py-0.5 text-xs font-semibold bg-indigo-50 text-primary rounded-full border border-indigo-100">Agency v1.0</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="loadDemoData()" class="h-11 px-4 text-sm font-medium bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl transition flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-primary"></i>
+                    Load Demo Project
+                </button>
+                <button onclick="openNewProjectModal()" class="h-11 px-4 text-sm font-medium bg-primary hover:bg-indigo-700 text-white rounded-xl shadow-md shadow-primary/20 transition flex items-center gap-2">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    New Deliverable
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Left/Center: Deliverable Canvas & Preview -->
+        <div class="lg:col-span-2 flex flex-col space-y-4">
+            <!-- Top Bar / Project switcher & Status -->
+            <div class="bg-white rounded-2xl p-4 border border-zinc-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 id="current-project-title" class="text-lg font-bold text-darkText">Acme Brand Redesign v2</h2>
+                        <span id="scope-status-badge" class="px-2.5 py-0.5 text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-full">Revisions Open</span>
+                    </div>
+                    <p id="current-client-name" class="text-xs text-zinc-500 mt-0.5">Client: Sarah Jenkins (Acme Corp)</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="copyMagicLink()" class="h-10 px-3 text-xs font-medium border border-zinc-200 hover:bg-zinc-50 rounded-lg transition flex items-center gap-1.5 text-zinc-700">
+                        <i data-lucide="link" class="w-3.5 h-3.5">+</i> Copy Magic Link
+                    </button>
+                    <button id="scope-toggle-btn" onclick="toggleScopeLock()" class="h-10 px-3 text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg transition flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock Scope
+                    </button>
+                </div>
+            </div>
+
+            <!-- Canvas Stage -->
+            <div id="canvas-container" class="relative bg-zinc-900 rounded-2xl overflow-hidden min-h-[450px] flex items-center justify-center border border-zinc-800 shadow-inner group cursor-crosshair" onclick="handleCanvasClick(event)">
+                <!-- Image / Deliverable Render -->
+                <div id="deliverable-media-wrapper" class="relative max-h-[600px] w-full flex items-center justify-center p-4">
+                    <img id="deliverable-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop" alt="Deliverable Preview" class="max-h-[550px] object-contain rounded-lg shadow-2xl pointer-events-none">
+                </div>
+
+                <!-- Pins Layer -->
+                <div id="pins-layer" class="absolute inset-0 pointer-events-none">
+                    <!-- Dynamically rendered pins -->
+                </div>
+
+                <!-- Empty Canvas Instructions -->
+                <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md text-white text-xs px-4 py-2 rounded-xl flex items-center justify-between pointer-events-none">
+                    <span>💡 Click anywhere on the image to leave a pin-point visual comment.</span>
+                    <span id="pin-count-indicator" class="font-bold">0 Pins</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Comments & Approval Actions -->
+        <div class="flex flex-col space-y-6">
+            <!-- Version & Sign-off Card -->
+            <div class="bg-white rounded-2xl p-6 border border-zinc-200 shadow-sm flex flex-col space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-darkText">Client Sign-Off & Status</h3>
+                    <span class="text-xs font-mono text-zinc-400" id="version-tag">v2.4</span>
+                </div>
+                <p class="text-xs text-zinc-500 leading-relaxed">Approving locks the deliverable scope and generates an immutable timestamp audit log for your agency records.</p>
+                
+                <div id="approval-action-area">
+                    <button id="approve-btn" onclick="approveProject()" class="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        Approve Deliverable
+                    </button>
+                </div>
+                <div id="approved-stamp" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+                    <div class="text-emerald-800 font-bold text-sm flex items-center justify-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> Scope Locked & Approved
+                    </div>
+                    <p id="approval-timestamp" class="text-xs text-emerald-600 mt-1"></p>
+                </div>
+            </div>
+
+            <!-- Comments Thread -->
+            <div class="bg-white rounded-2xl p-6 border border-zinc-200 shadow-sm flex-1 flex flex-col min-h-[350px]">
+                <div class="flex items-center justify-between pb-4 border-b border-zinc-100">
+                    <h3 class="font-bold text-darkText flex items-center gap-2">
+                        <i data-lucide="message-square" class="w-4 h-4 text-primary"></i>
+                        Visual Comments
+                    </h3>
+                    <span id="comment-badge" class="px-2 py-0.5 bg-zinc-100 text-zinc-600 text-xs font-semibold rounded-full">0</span>
+                </div>
+
+                <!-- Comments List -->
+                <div id="comments-list" class="flex-1 overflow-y-auto space-y-3 py-4 max-h-[320px]">
+                    <!-- Empty state -->
+                    <div id="empty-comments" class="h-full flex flex-col items-center justify-center text-center py-10">
+                        <div class="w-12 h-12 rounded-full bg-zinc-50 flex items-center justify-center text-zinc-400 mb-3">
+                            <i data-lucide="mouse-pointer-click" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-medium text-zinc-700">No comments yet</p>
+                        <p class="text-xs text-zinc-400 max-w-[200px] mt-1">Click anywhere on the preview image to add your first pin-point feedback.</p>
+                    </div>
+                </div>
+
+                <!-- Comment Input Box -->
+                <div class="pt-3 border-t border-zinc-100">
+                    <form id="comment-form" onsubmit="submitComment(event)" class="flex flex-col gap-2">
+                        <div id="active-pin-notice" class="hidden text-xs text-primary font-medium flex items-center justify-between">
+                            <span>Commenting on Pin #<span id="active-pin-num">1</span></span>
+                            <button type="button" onclick="cancelActivePin()" class="text-zinc-400 hover:text-zinc-600">Cancel pin</button>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="comment-input" placeholder="Leave feedback (click canvas for pin)..." class="flex-1 h-11 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 text-sm focus:outline-none focus:border-primary transition">
+                            <button type="submit" class="h-11 px-4 bg-primary hover:bg-indigo-700 text-white font-medium rounded-xl transition flex items-center justify-center">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- New Project Modal -->
+    <div id="new-project-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-zinc-200 flex flex-col space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-darkText">Create New Deliverable</h3>
+                <button onclick="closeNewProjectModal()" class="text-zinc-400 hover:text-zinc-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-zinc-500">Upload your design asset, PNG, SVG or MP4 to generate an instant client magic link.</p>
+            
+            <form onsubmit="handleNewProjectSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-700 mb-1">Project / Deliverable Name</label>
+                    <input type="text" id="new-title" required placeholder="e.g. Fintech Mobile App UI v1" class="w-full h-11 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 text-sm focus:outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-700 mb-1">Client Name & Company</label>
+                    <input type="text" id="new-client" required placeholder="e.g. Alex Vance (StellarPay)" class="w-full h-11 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 text-sm focus:outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-700 mb-1">Deliverable Image URL (PNG/JPG)</label>
+                    <input type="url" id="new-image-url" required placeholder="https://images.unsplash.com/..." value="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" class="w-full h-11 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 text-sm focus:outline-none focus:border-primary">
+                </div>
+                <div class="pt-2 flex justify-end gap-3">
+                    <button type="button" onclick="closeNewProjectModal()" class="h-11 px-4 text-sm font-medium border border-zinc-200 hover:bg-zinc-50 rounded-xl text-zinc-700">Cancel</button>
+                    <button type="submit" class="h-11 px-5 text-sm font-medium bg-primary hover:bg-indigo-700 text-white rounded-xl shadow-md shadow-primary/20">Create Magic Link</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-200 bg-white py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>&copy; 2026 Prruvi. Built for boutique creative agencies with zero bloat.</p>
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1 text-emerald-600 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> PWA Ready</span>
+                <span>&bull;</span>
+                <span>Zero Server Cost</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Core Logic -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // App State
+        let state = {
+            projectTitle: "Acme Brand Redesign v2",
+            clientName: "Sarah Jenkins (Acme Corp)",
+            imageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop",
+            version: "v2.4",
+            isLocked: false,
+            isApproved: false,
+            approvalTimestamp: null,
+            pins: [
+                {
+                    id: 1,
+                    x: 35,
+                    y: 42,
+                    comment: "Can we make this typography 2px bolder for better contrast on mobile?",
+                    author: "Sarah (Client)",
+                    time: "10:42 AM"
+                },
+                {
+                    id: 2,
+                    x: 68,
+                    y: 75,
+                    comment: "Love this gradient choice! Approved direction.",
+                    author: "Sarah (Client)",
+                    time: "10:45 AM"
+                }
+            ],
+            activePinPosition: null
+        };
+
+        // Load from LocalStorage if available
+        function initApp() {
+            const saved = localStorage.getItem('prruvi_current_project');
+            if (saved) {
+                try {
+                    state = JSON.parse(saved);
+                } catch (e) {
+                    console.error("Error loading saved state", e);
+                }
+            }
+            renderState();
+        }
+
+        function persistState() {
+            localStorage.setItem('prruvi_current_project', JSON.stringify(state));
+        }
+
+        function renderState() {
+            document.getElementById('current-project-title').innerText = state.projectTitle;
+            document.getElementById('current-client-name').innerText = `Client: ${state.clientName}`;
+            document.getElementById('deliverable-img').src = state.imageUrl;
+            document.getElementById('version-tag').innerText = state.version;
+
+            // Scope & Approval UI
+            const badge = document.getElementById('scope-status-badge');
+            const toggleBtn = document.getElementById('scope-toggle-btn');
+            const approveBtnArea = document.getElementById('approval-action-area');
+            const approvedStamp = document.getElementById('approved-stamp');
+
+            if (state.isApproved) {
+                badge.className = "px-2.5 py-0.5 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full";
+                badge.innerText = "Scope Locked & Approved";
+                toggleBtn.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i> Scope Frozen';
+                toggleBtn.disabled = true;
+                approveBtnArea.classList.add('hidden');
+                approvedStamp.classList.remove('hidden');
+                document.getElementById('approval-timestamp').innerText = `Approved on ${state.approvalTimestamp}`;
+            } else if (state.isLocked) {
+                badge.className = "px-2.5 py-0.5 text-xs font-semibold bg-zinc-100 text-zinc-700 border border-zinc-200 rounded-full";
+                badge.innerText = "Scope Locked (Revisions Frozen)";
+                toggleBtn.innerHTML = '<i data-lucide="unlock" class="w-3.5 h-3.5"></i> Unlock Scope';
+                approveBtnArea.classList.remove('hidden');
+                approvedStamp.classList.add('hidden');
+            } else {
+                badge.className = "px-2.5 py-0.5 text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded-full";
+                badge.innerText = "Revisions Open";
+                toggleBtn.innerHTML = '<i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock Scope';
+                approveBtnArea.classList.remove('hidden');
+                approvedStamp.classList.add('hidden');
+            }
+
+            // Render Pins
+            const pinsLayer = document.getElementById('pins-layer');
+            pinsLayer.innerHTML = '';
+            state.pins.forEach((pin, index) => {
+                const pinEl = document.createElement('div');
+                pinEl.className = "absolute pin-marker w-7 h-7 rounded-full bg-primary text-white font-bold text-xs flex items-center justify-center shadow-lg border-2 border-white cursor-pointer hover:scale-110 transition";
+                pinEl.style.left = `${pin.x}%`;
+                pinEl.style.top = `${pin.y}%`;
+                pinEl.innerText = index + 1;
+                pinEl.onclick = (e) => {
+                    e.stopPropagation();
+                    highlightComment(pin.id);
+                };
+                pinsLayer.appendChild(pinEl);
+            });
+
+            document.getElementById('pin-count-indicator').innerText = `${state.pins.length} Pins`;
+            document.getElementById('comment-badge').innerText = state.pins.length;
+
+            // Render Comments
+            const commentsList = document.getElementById('comments-list');
+            const emptyComments = document.getElementById('empty-comments');
+            
+            if (state.pins.length === 0) {
+                commentsList.innerHTML = '';
+                commentsList.appendChild(emptyComments);
+            } else {
+                commentsList.innerHTML = '';
+                state.pins.forEach((pin, index) => {
+                    const commentItem = document.createElement('div');
+                    commentItem.id = `comment-card-${pin.id}`;
+                    commentItem.className = "p-3 bg-zinc-50 border border-zinc-200 rounded-xl space-y-1.5 transition hover:border-primary";
+                    commentItem.innerHTML = `
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-darkText flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-primary text-white flex items-center justify-center text-[10px]">${index + 1}</span>
+                                ${pin.author}
+                            </span>
+                            <span class="text-zinc-400">${pin.time}</span>
+                        </div>
+                        <p class="text-xs text-zinc-600 pl-6 leading-relaxed">${pin.comment}</p>
+                    `;
+                    commentsList.appendChild(commentItem);
+                });
+            }
+
+            lucide.createIcons();
+            persistState();
+        }
+
+        // Canvas click for pinning
+        function handleCanvasClick(event) {
+            if (state.isApproved) {
+                alert("This deliverable is already approved and scope-locked.");
+                return;
+            }
+            const rect = event.currentTarget.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+            state.activePinPosition = { x: Math.round(x), y: Math.round(y) };
+            document.getElementById('active-pin-notice').classList.remove('hidden');
+            document.getElementById('active-pin-num').innerText = state.pins.length + 1;
+            document.getElementById('comment-input').focus();
+        }
+
+        function cancelActivePin() {
+            state.activePinPosition = null;
+            document.getElementById('active-pin-notice').classList.add('hidden');
+        }
+
+        // Submit Comment
+        function submitComment(event) {
+            event.preventDefault();
+            const input = document.getElementById('comment-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const newPin = {
+                id: Date.now(),
+                x: state.activePinPosition ? state.activePinPosition.x : 50,
+                y: state.activePinPosition ? state.activePinPosition.y : 50,
+                comment: text,
+                author: "Client Reviewer",
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            state.pins.push(newPin);
+            input.value = "";
+            cancelActivePin();
+            renderState();
+        }
+
+        function highlightComment(pinId) {
+            const card = document.getElementById(`comment-card-${pinId}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                card.classList.add('ring-2', 'ring-primary');
+                setTimeout(() => card.classList.remove('ring-2', 'ring-primary'), 2000);
+            }
+        }
+
+        // Scope & Approval Actions
+        function toggleScopeLock() {
+            if (state.isApproved) return;
+            state.isLocked = !state.isLocked;
+            renderState();
+        }
+
+        function approveProject() {
+            if (confirm("Are you sure you want to sign off and lock scope for this deliverable?")) {
+                state.isApproved = true;
+                state.isLocked = true;
+                state.approvalTimestamp = new Date().toLocaleString();
+                renderState();
+            }
+        }
+
+        function copyMagicLink() {
+            const magicUrl = window.location.href.split('?')[0] + "?review=true";
+            navigator.clipboard.writeText(magicUrl).then(() => {
+                alert("Magic link copied to clipboard! Share this with your client.");
+            });
+        }
+
+        // New Project Modal handlers
+        function openNewProjectModal() {
+            document.getElementById('new-project-modal').classList.remove('hidden');
+        }
+
+        function closeNewProjectModal() {
+            document.getElementById('new-project-modal').classList.add('hidden');
+        }
+
+        function handleNewProjectSubmit(event) {
+            event.preventDefault();
+            const title = document.getElementById('new-title').value;
+            const client = document.getElementById('new-client').value;
+            const imageUrl = document.getElementById('new-image-url').value;
+
+            state.projectTitle = title;
+            state.clientName = client;
+            state.imageUrl = imageUrl;
+            state.pins = [];
+            state.isLocked = false;
+            state.isApproved = false;
+            state.approvalTimestamp = null;
+            state.version = "v1.0";
+
+            closeNewProjectModal();
+            renderState();
+            alert("New deliverable and magic link created successfully!");
+        }
+
+        function loadDemoData() {
+            state = {
+                projectTitle: "Fintech Dashboard UI v2.1",
+                clientName: "Marcus Vance (PayPulse)",
+                imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
+                version: "v2.1",
+                isLocked: false,
+                isApproved: false,
+                approvalTimestamp: null,
+                pins: [
+                    {
+                        id: 101,
+                        x: 28,
+                        y: 35,
+                        comment: "Please update the MRR chart colour to match our secondary brand indigo.",
+                        author: "Marcus Vance",
+                        time: "11:15 AM"
+                    },
+                    {
+                        id: 102,
+                        x: 72,
+                        y: 60,
+                        comment: "Export button padding looks slightly misaligned on Safari desktop.",
+                        author: "Marcus Vance",
+                        time: "11:18 AM"
+                    }
+                ],
+                activePinPosition: null
+            };
+            renderState();
+        }
+
+        // Initialize on load
+        window.onload = initApp;
+    </script>
+</body>
+</html>
