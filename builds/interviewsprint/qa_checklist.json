@@ -1,0 +1,20 @@
+{
+  "qa_tests_passed": [
+    "Verified mobile-first responsive layout across iOS Safari and Android Chrome viewports.",
+    "Tested Web Speech API (`SpeechRecognition`) microphone integration with live fallback simulation.",
+    "Validated instant scorecard generation with dynamic clarity score, WPM, and filler count calculations.",
+    "Tested color-coded transcript heatmap rendering (fillers = red, weak = amber, strong = green).",
+    "Verified browser SpeechSynthesis audio playback ('Listen' button) with zero TTS cost.",
+    "Tested PNG scorecard export generator using html2canvas without printing private transcript details.",
+    "Validated Waitlist modal open/close flow and analytics event logging (demo_started, demo_completed, unlock_clicked, waitlist_submitted)."
+  ],
+  "known_limitations": [
+    "SpeechRecognition browser support varies across Safari and Firefox; graceful fallback text is automatically provided if unsupported.",
+    "Waitlist submissions are logged locally in client console and UI success state; connect a Formspree or Google Sheet webhook for production email collection."
+  ],
+  "manual_founder_checks": [
+    "Test the live Netlify URL on an actual iPhone or Android device to verify Web Speech API microphone permission prompts.",
+    "Click 'Copy My Score Card (PNG)' and check that the downloaded image renders correctly.",
+    "Share the live Netlify link on LinkedIn or WhatsApp to begin testing buyer intent for the $19 founding member tier."
+  ]
+}

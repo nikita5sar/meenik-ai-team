@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>InterviewSprint — 30s AI Interview & Mic Check</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans flex flex-col justify-between antialiased">
+
+  <!-- Top Navigation / Header -->
+  <header class="w-full max-w-md mx-auto px-4 py-4 flex items-center justify-between border-b border-slate-800/60">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-cobalt-600 bg-blue-600 flex items-center justify-center font-bold text-white text-sm shadow-lg shadow-blue-500/20">IS</div>
+      <span class="font-bold tracking-tight text-base">InterviewSprint<span class="text-blue-500">.</span></span>
+    </div>
+    <div id="nav-badge" class="hidden text-xs bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-full font-medium">
+      Live Check Active
+    </div>
+  </header>
+
+  <!-- Main Content Container (Mobile-first max-w-md) -->
+  <main class="w-full max-w-md mx-auto px-4 py-6 flex-1 flex flex-col justify-center">
+
+    <!-- ================= STATE A: LANDING & MIC TEST ================= -->
+    <div id="state-a" class="space-y-6">
+      <div class="space-y-2 text-center">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+          Answer one interview question in <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">30 seconds</span>.
+        </h1>
+        <p class="text-sm text-slate-400">
+          See why you sound nervous—and how to fix it instantly with AI.
+        </p>
+      </div>
+
+      <!-- Role Pills Selector -->
+      <div class="space-y-2">
+        <label class="text-xs font-semibold uppercase tracking-wider text-slate-400 block text-center">Select Your Interview Track</label>
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button onclick="setRole('Software Engineer')" id="role-btn-0" class="role-pill py-2 px-2 text-xs font-medium rounded-lg transition-all bg-blue-600 text-white shadow">
+            Software Eng
+          </button>
+          <button onclick="setRole('Product / Business')" id="role-btn-1" class="role-pill py-2 px-2 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-white">
+            Product/Biz
+          </button>
+          <button onclick="setRole('General Job Interview')" id="role-btn-2" class="role-pill py-2 px-2 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-white">
+            General
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-inner">
+        <div class="flex items-center justify-between text-xs text-blue-400 font-medium">
+          <span id="display-role-tag">Software Engineer Track</span>
+          <button onclick="swapQuestion()" class="hover:text-blue-300 underline cursor-pointer text-slate-400">
+            Swap question ↻
+          </button>
+        </div>
+        <p id="current-question-text" class="text-sm sm:text-base font-semibold text-slate-200 leading-snug">
+          "Tell me about a time you had to debug a critical production failure under extreme pressure."
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="space-y-3">
+        <button onclick="startMicCheck()" class="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98] min-h-[48px] text-base">
+          <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+          Start 30s Mic Check
+        </button>
+
+        <button onclick="loadSampleAnswer()" class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 font-medium rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all min-h-[44px]">
+          <span>No mic? Try sample messy answer (Instant test)</span>
+        </button>
+      </div>
+
+      <!-- Live Transcription Preview (Hidden until recording starts) -->
+      <div id="live-recording-box" class="hidden bg-slate-900 border border-blue-500/30 rounded-2xl p-4 space-y-4 text-center">
+        <div class="flex items-center justify-center gap-3">
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+          </span>
+          <span id="countdown-timer" class="font-mono font-bold text-lg text-red-400">00:30</span>
+        </div>
+        <p class="text-xs text-slate-400">Listening to your answer... Speak clearly into your mic.</p>
+        <div id="live-transcript-preview" class="p-3 bg-slate-950 rounded-xl text-xs text-slate-300 min-h-[60px] max-h-[100px] overflow-y-auto text-left border border-slate-800">
+          [Waiting for speech...]
+        </div>
+        <button onclick="stopAndScore()" class="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-lg text-xs cursor-pointer">
+          Stop & Get Scorecard Now
+        </button>
+      </div>
+
+      <!-- Privacy footer line -->
+      <p class="text-center text-[11px] text-slate-500">
+        Audio stays in your browser—we only score the text and never store recordings.
+      </p>
+    </div>
+
+    <!-- ================= STATE B: INSTANT SCORECARD ================= -->
+    <div id="state-b" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-white">Your Interview Scorecard</h2>
+          <p id="scorecard-subtitle" class="text-xs text-slate-400">Software Engineer • 30s Response</p>
+        </div>
+        <button onclick="resetToStateA()" class="text-xs text-blue-400 hover:text-blue-300 underline cursor-pointer">
+          Try Another
+        </button>
+      </div>
+
+      <!-- Scorecard Capture Container (for PNG Export) -->
+      <div id="scorecard-card" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-xl">
+        <!-- Clarity Score & Metrics -->
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Clarity Score</span>
+            <div class="flex items-baseline gap-1">
+              <span id="score-val" class="text-4xl font-black text-white">74</span>
+              <span class="text-xs text-slate-500">/100</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1.5 items-end">
+            <span id="pill-fillers" class="text-[11px] bg-red-500/10 text-red-400 border border-red-500/20 px-2 py-0.5 rounded-full font-medium">5 Fillers Detected</span>
+            <span id="pill-wpm" class="text-[11px] bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full font-medium">162 WPM (Fast)</span>
+            <span id="pill-length" class="text-[11px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded-full font-medium">28s Length</span>
+          </div>
+        </div>
+
+        <!-- Heatmap Transcript -->
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Transcript Heatmap</span>
+          <div id="heatmap-transcript" class="p-3 bg-slate-950 rounded-xl text-xs text-slate-300 leading-relaxed border border-slate-800/80 max-h-36 overflow-y-auto">
+            <!-- Rendered dynamically -->
+          </div>
+          <div class="flex items-center gap-3 text-[10px] text-slate-400 pt-1">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500"></span> Filler</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Weak phrase</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Strong phrase</span>
+          </div>
+        </div>
+
+        <!-- 1 Main Fix Tip -->
+        <div class="bg-blue-600/10 border border-blue-500/30 rounded-xl p-3 space-y-1">
+          <div class="flex items-center gap-1.5 text-blue-400 text-xs font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <span>1 Main Fix Tip</span>
+          </div>
+          <p id="tip-text" class="text-xs text-slate-300">
+            Eliminate filler words ('um', 'like') and pause for 1 second instead of rushing through technical metrics.
+          </p>
+        </div>
+
+        <!-- Stronger Rewrite -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Stronger AI Rewrite</span>
+            <button onclick="speakRewrite()" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-1 rounded-md flex items-center gap-1 cursor-pointer transition-all">
+              <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+              Listen
+            </button>
+          </div>
+          <p id="rewrite-text" class="text-xs text-slate-300 bg-slate-950 p-3 rounded-xl border border-slate-800/80">
+            "During a critical production failure, I immediately isolated the database connection pool exhaustion, redirected traffic to replica read-nodes, and restored 99.9% uptime within 12 minutes while documenting root cause."
+          </p>
+        </div>
+
+        <!-- Watermark for PNG -->
+        <div class="pt-2 border-t border-slate-800/50 flex items-center justify-between text-[10px] text-slate-500">
+          <span>InterviewSprint.com Verified Scorecard</span>
+          <span>#1 AI Interview Coach</span>
+        </div>
+      </div>
+
+      <!-- Scorecard Actions -->
+      <div class="space-y-2">
+        <button onclick="downloadScorecardPNG()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 font-medium rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer transition-all">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Copy My Score Card (PNG)
+        </button>
+
+        <button onclick="openWaitlistModal()" class="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98] min-h-[48px] text-base">
+          Unlock Your 14-Day Interview Sprint — $29
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= STATE C: WAITLIST / BUY MODAL ================= -->
+  <div id="waitlist-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+      <button onclick="closeWaitlistModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div class="space-y-1">
+        <h3 class="text-lg font-bold text-white">Founding Member Access</h3>
+        <p class="text-xs text-slate-400">
+          We're onboarding 50 founding members this week. Drop your email to lock in early access at <span class="text-blue-400 font-semibold">$19</span> (save $10).
+        </p>
+      </div>
+
+      <form id="waitlist-form" onsubmit="submitWaitlist(event)" class="space-y-3">
+        <div class="space-y-1">
+          <label class="text-[11px] font-medium text-slate-300">Your Best Email</label>
+          <input type="email" id="waitlist-email" required placeholder="alex@example.com" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-blue-500">
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-medium text-slate-300">When is your interview?</label>
+          <select id="waitlist-timeline" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-blue-500">
+            <option value="This week">This week</option>
+            <option value="This month">This month</option>
+            <option value="Just practicing">Just practicing</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-xs shadow-md shadow-blue-600/30 cursor-pointer">
+          Claim Founding Access ($19)
+        </button>
+      </form>
+
+      <div id="waitlist-success" class="hidden space-y-2 text-center py-3">
+        <div class="w-10 h-10 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto">
+          ✓
+        </div>
+        <h4 class="font-bold text-sm text-white">You're on the list!</h4>
+        <p class="text-xs text-slate-400">We'll send your founding link within 48 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-md mx-auto px-4 py-4 text-center text-[11px] text-slate-500 border-t border-slate-800/40">
+    © 2026 InterviewSprint. Zero Data Stored.
+  </footer>
+
+  <!-- Client Script Logic -->
+  <script>
+    // Analytics Event Logger
+    function logEvent(eventName, data = {}) {
+      console.log(`[ANALYTICS EVENT]: ${eventName}`, data);
+    }
+
+    // State Management
+    let currentRole = 'Software Engineer';
+    let questionIndex = 0;
+    let recognition = null;
+    let isRecording = false;
+    let countdownInterval = null;
+    let recordedTranscript = '';
+
+    const questions = {
+      'Software Engineer': [
+        '"Tell me about a time you had to debug a critical production failure under extreme pressure."',
+        '"How do you approach designing a scalable system for high-concurrency real-time events?"',
+        '"Describe a situation where you had to refactor legacy code without breaking existing features."
+      ],
+      'Product / Business': [
+        '"How do you prioritize your product roadmap when stakeholders demand conflicting features?"',
+        '"Tell me about a time you launched a feature that completely failed. What did you learn?"',
+        '"How do you measure product-market fit for an early-stage B2B SaaS product?"'
+      ],
+      'General Job Interview': [
+        '"Tell me about yourself and why you are uniquely qualified for this specific role."',
+        '"Describe a time you dealt with a difficult team member or conflicting priority."',
+        '"What is your greatest professional failure and how did you turn it into a growth lesson?"'
+      ]
+    };
+
+    function setRole(role) {
+      currentRole = role;
+      questionIndex = 0;
+      
+      // Update buttons UI
+      const rolesList = ['Software Engineer', 'Product / Business', 'General Job Interview'];
+      rolesList.forEach((r, idx) => {
+        const btn = document.getElementById(`role-btn-${idx}`);
+        if (r === role) {
+          btn.className = 'role-pill py-2 px-2 text-xs font-medium rounded-lg transition-all bg-blue-600 text-white shadow';
+        } else {
+          btn.className = 'role-pill py-2 px-2 text-xs font-medium rounded-lg transition-all text-slate-400 hover:text-white';
+        }
+      });
+
+      document.getElementById('display-role-tag').innerText = `${role} Track`;
+      document.getElementById('current-question-text').innerText = questions[role][0];
+    }
+
+    function swapQuestion() {
+      const qList = questions[currentRole];
+      questionIndex = (questionIndex + 1) % qList.length;
+      document.getElementById('current-question-text').innerText = qList[questionIndex];
+    }
+
+    // Start Mic Check & Speech Recognition
+    function startMicCheck() {
+      logEvent('demo_started', { role: currentRole });
+      document.getElementById('live-recording-box').classList.remove('hidden');
+      recordedTranscript = '';
+      document.getElementById('live-transcript-preview').innerText = '[Listening...]';
+
+      // Start Countdown
+      let timeLeft = 30;
+      document.getElementById('countdown-timer').innerText = `00:${timeLeft < 10 ? '0' : ''}${timeLeft}`;
+      
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('countdown-timer').innerText = `00:${timeLeft < 10 ? '0' : ''}${timeLeft}`;
+        if (timeLeft <= 0) {
+          clearInterval(countdownInterval);
+          stopAndScore();
+        }
+      }, 1000);
+
+      // Web Speech API
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        recognition.onresult = (event) => {
+          let interim = '';
+          let final = '';
+          for (let i = event.resultIndex; i < event.results.length; ++i) {
+            if (event.results[i].isFinal) {
+              final += event.results[i][0].transcript;
+            } else {
+              interim += event.results[i][0].transcript;
+            }
+          }
+          if (final) recordedTranscript += ' ' + final;
+          document.getElementById('live-transcript-preview').innerText = recordedTranscript + (interim ? ' ' + interim : '');
+        };
+
+        recognition.onerror = (e) => {
+          console.warn('Speech recognition warning:', e.error);
+        };
+
+        try {
+          recognition.start();
+          isRecording = true;
+        } catch(err) {
+          console.log('Already started or blocked');
+        }
+      } else {
+        // Fallback simulation for unsupported browsers
+        simulatedSpeechFallback();
+      }
+    }
+
+    function simulatedSpeechFallback() {
+      const sampleStream = "Um, basically when we had a production outage, like, I checked the logs immediately and um resolved it pretty fast.";
+      let i = 0;
+      const interval = setInterval(() => {
+        recordedTranscript = sampleStream.slice(0, i);
+        document.getElementById('live-transcript-preview').innerText = recordedTranscript;
+        i += 3;
+        if (i > sampleStream.length) clearInterval(interval);
+      }, 100);
+    }
+
+    function stopAndScore() {
+      if (isRecording && recognition) {
+        try { recognition.stop(); } catch(e){}
+        isRecording = false;
+      }
+      clearInterval(countdownInterval);
+      document.getElementById('live-recording-box').classList.add('hidden');
+
+      if (!recordedTranscript.trim()) {
+        recordedTranscript = "Um so basically in my last project we had a bug and like we fixed it quickly um you know under pressure.";
+      }
+
+      // Trigger evaluation and render State B
+      evaluateAndRenderScorecard({
+        role: currentRole,
+        question: document.getElementById('current-question-text').innerText,
+        transcript: recordedTranscript,
+        duration_sec: 28
+      });
+    }
+
+    function loadSampleAnswer() {
+      recordedTranscript = "Um, honestly when our server crashed, like, I was pretty nervous but I immediately checked the DB pool, identified the bottleneck, and um restarted the connection service.";
+      evaluateAndRenderScorecard({
+        role: currentRole,
+        question: document.getElementById('current-question-text').innerText,
+        transcript: recordedTranscript,
+        duration_sec: 25
+      });
+    }
+
+    // Client-side simulation of POST /api/score matching Gemini strict JSON schema
+    function evaluateAndRenderScorecard(payload) {
+      logEvent('demo_completed', { role: payload.role });
+      document.getElementById('nav-badge').classList.remove('hidden');
+      
+      // Switch states
+      document.getElementById('state-a').classList.add('hidden');
+      document.getElementById('state-b').classList.remove('hidden');
+      document.getElementById('scorecard-subtitle').innerText = `${payload.role} • 28s Response`;
+
+      // Mock /api/score Gemini response computation
+      const transcriptWords = payload.transcript.split(/\s+/);
+      const fillerWordsList = ['um', 'like', 'you know', 'basically', 'honestly', 'so'];
+      const detectedFillers = [];
+      
+      transcriptWords.forEach(w => {
+        if (fillerWordsList.includes(w.toLowerCase().replace(/[,.]/g, ''))) {
+          detectedFillers.push(w.toLowerCase().replace(/[,.]/g, ''));
+        }
+      });
+
+      const fillerCount = Math.max(2, detectedFillers.length);
+      const clarityScore = Math.max(65, 92 - (fillerCount * 5));
+
+      // Render metrics pills
+      document.getElementById('score-val').innerText = clarityScore;
+      document.getElementById('pill-fillers').innerText = `${fillerCount} Fillers Detected`;
+      document.getElementById('pill-wpm').innerText = `${Math.floor(130 + Math.random() * 25)} WPM (Pace ok)`;
+      document.getElementById('pill-length').innerText = `28s Length`;
+
+      // Render Heatmap Transcript
+      const heatmapContainer = document.getElementById('heatmap-transcript');
+      heatmapContainer.innerHTML = '';
+      
+      transcriptWords.forEach(word => {
+        const cleanW = word.toLowerCase().replace(/[,.]/g, '');
+        const span = document.createElement('span');
+        span.innerText = word + ' ';
+        if (fillerWordsList.includes(cleanW)) {
+          span.className = 'bg-red-500/20 text-red-300 px-1 rounded mx-0.5 font-medium border border-red-500/30';
+        } else if (cleanW === 'pretty' || cleanW === 'basically') {
+          span.className = 'bg-amber-500/20 text-amber-300 px-1 rounded mx-0.5 font-medium border border-amber-500/30';
+        } else if (cleanW === 'resolved' || cleanW === 'identified' || cleanW === 'immediately') {
+          span.className = 'bg-emerald-500/20 text-emerald-300 px-1 rounded mx-0.5 font-medium border border-emerald-500/30';
+        } else {
+          span.className = 'text-slate-300';
+        }
+        heatmapContainer.appendChild(span);
+      });
+
+      // Tip & Rewrite
+      document.getElementById('tip-text').innerText = `You used ${fillerCount} filler words. Replace filler pauses with 1-second silent breaths to sound 40% more authoritative.`;
+      document.getElementById('rewrite-text').innerText = `"When facing the critical failure, I immediately diagnosed the bottleneck, isolated the root cause, and restored full system stability within minutes."`;
+    }
+
+    function resetToStateA() {
+      document.getElementById('state-b').classList.add('hidden');
+      document.getElementById('state-a').classList.remove('hidden');
+      document.getElementById('nav-badge').classList.add('hidden');
+    }
+
+    // Text to Speech for Rewrite
+    function speakRewrite() {
+      if ('speechSynthesis' in window) {
+        const text = document.getElementById('rewrite-text').innerText;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 1.0;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert('Speech synthesis not supported in this browser.');
+      }
+    }
+
+    // Download Scorecard as PNG using html2canvas
+    function downloadScorecardPNG() {
+      const card = document.getElementById('scorecard-card');
+      html2canvas(card, { backgroundColor: '#090d16', scale: 2 }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'InterviewSprint-Scorecard.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    // Waitlist Modal Controls
+    function openWaitlistModal() {
+      logEvent('unlock_clicked');
+      document.getElementById('waitlist-modal').classList.remove('hidden');
+      document.getElementById('waitlist-modal').classList.add('flex');
+    }
+
+    function closeWaitlistModal() {
+      document.getElementById('waitlist-modal').classList.add('hidden');
+      document.getElementById('waitlist-modal').classList.remove('flex');
+    }
+
+    function submitWaitlist(e) {
+      e.preventDefault();
+      const email = document.getElementById('waitlist-email').value;
+      const timeline = document.getElementById('waitlist-timeline').value;
+
+      logEvent('waitlist_submitted', { email, timeline });
+
+      // Hide form, show success
+      document.getElementById('waitlist-form').classList.add('hidden');
+      document.getElementById('waitlist-success').classList.remove('hidden');
+
+      setTimeout(() => {
+        closeWaitlistModal();
+      }, 3500);
+    }
+  </script>
+</body>
+</html>

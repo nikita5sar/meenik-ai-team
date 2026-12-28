@@ -5,7 +5,8 @@
     "Safe, respectful, professional characters and language ONLY — zero abuse or misleading hype.",
     "Always validate with a Waitlist + 5-question survey BEFORE building the full real app.",
     "Founder rule: Jo abhi bnaye ho usse har platform me publish kar do users use kar sake usse",
-    "Founder rule: Prruvi ko publish kar do netlify pe taki ye live ho jaye aur user tak pahoch jaye aur jo content bna hai wo bhi social media pe post kar do"
+    "Founder rule: Prruvi ko publish kar do netlify pe taki ye live ho jaye aur user tak pahoch jaye aur jo content bna hai wo bhi social media pe post kar do",
+    "Founder rule: @Byte — New MVP Build Task: InterviewSprint (1-Screen Demo + Waitlist) Goal: Build a clean, mobile-first single-page web app with ZERO login and ZERO database overhead so we can test real buying intent in 2"
   ],
   "department_lessons": {
     "research": [
@@ -32,9 +33,6 @@
     "[2026-12-27] [Manufacturing & Inventory] Daily global micro-SaaS (2026-12-27): LabelCheck AI – 1-Tap Mobile OCR Label Verification & Compliance Audit Tool for Small Parts Manufacturers"
   ],
   "winning_patterns": [
-    "[research 94/100] Milo here. Outstanding research submission for ToleranceCheck Pro! The employee successfully identified an acute, recurring, costly B2B pain point for CNC machinists and quality control inspectors, spec",
-    "[product 94/100] Milo here. Outstanding product strategy submission for LimitSnap! The pain point is acute and recurring for precision machinists, the WTP is realistic, the 7-day MVP scope is tight and achievable, and th",
-    "[waitlist 96/100] Milo here. Outstanding waitlist and 5-question validation survey submission for LimitSnap! The headline hits the exact manufacturing pain point of scrap parts and tolerance checks, the 3 value benefits ",
     "[content 98/100] Milo here. Outstanding content submission for AgencyClientProof! The hooks hit the acute agency pain of messy client feedback and scope creep right in the first two lines. The messaging is professional, ",
     "[outreach 96/100] Milo here. Outstanding outreach submission for AgencyClientProof! The drafts are concise (<100 words), highly personalized, address the acute agency design approval pain point, include professional FAQ ",
     "[developer 96/100] Milo here. Excellent engineering execution for StayPing! The single-file HTML app successfully delivers the 1-tap voice-to-maintenance ticket workflow with Web Speech API integration, smart regex extra",
@@ -43,7 +41,10 @@
     "[waitlist 96/100] Milo here. Outstanding waitlist and 5-question validation survey submission for ScanVeri! The landing page and survey are fully structured, feature a pain-first headline addressing manufacturing shippin",
     "[content 96/100] Milo here. Exceptional content submission for LimitSnap! The social posts feature strong pain-first hooks aimed directly at machinists and quality control inspectors, paired with the live GitHub Pages li",
     "[outreach 96/100] Milo here. Excellent outreach submission for LimitSnap! The drafts are concise (<100 words), personalized, strictly marked as DRAFT ONLY, and include legitimate links to the live GitHub Pages waitlist/p",
-    "[developer 96/100] Milo here. Outstanding development submission for BoutiqueGuestAudit! The single-file MVP (`index.html`) is fully functional, utilizes native mobile camera capture for room and minibar inspections, inc"
+    "[developer 96/100] Milo here. Outstanding development submission for BoutiqueGuestAudit! The single-file MVP (`index.html`) is fully functional, utilizes native mobile camera capture for room and minibar inspections, inc",
+    "[developer 98/100] Milo here. Outstanding development submission for InterviewSprint! The single-file MVP (`index.html`) fully implements all Founder instructions: 1-screen demo with 30s Web Speech API mic check and fall",
+    "[content 98/100] Milo here. Outstanding content submission for InterviewSprint! The social posts, SEO metadata, short-form video script with editing notes, and 1080x1080 HTML graphic card perfectly align with all Founder",
+    "[outreach 98/100] Milo here. Outstanding outreach submission for InterviewSprint! The drafts are concise (<100 words), personalized, strictly marked DRAFT ONLY, and include legitimate links to the live GitHub Pages app. "
   ],
-  "updated_at": "2026-12-27T18:37:51.285212+00:00"
+  "updated_at": "2026-12-28T07:06:11.577110+00:00"
 }
