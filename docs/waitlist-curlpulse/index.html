@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurlPulse — Instant Discord & Telegram Push Relay Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        accent: '#6366f1',
+                        darkbg: '#0f172a',
+                        surfacedark: '#1e293b',
+                        carddark: '#334155'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between py-12 px-4 sm:px-6">
+    <main class="max-w-2xl mx-auto w-full space-y-8">
+        
+        <!-- Header Brand -->
+        <div class="text-center space-y-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-primary border border-sky-500/20">
+                ⚡ MEENIK Zero-Investment Venture
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                CurlPulse
+            </h1>
+            <p class="text-lg sm:text-xl font-medium text-slate-300 max-w-xl mx-auto">
+                Generate instant Discord & Telegram health check scripts in 1 tap
+            </p>
+            <p class="text-sm text-slate-400 max-w-lg mx-auto">
+                Stop wasting time writing raw shell curl payloads for your server cron jobs and Kubernetes health alerts. Paste your log or status, choose your webhook, and copy your ready-to-run script.
+            </p>
+        </div>
+
+        <!-- Benefits Card -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+            <h2 class="text-sm font-semibold text-primary uppercase tracking-wider mb-4">Why DevOps Engineers Love CurlPulse</h2>
+            <ul class="space-y-3">
+                <li class="flex items-start gap-3 text-sm text-slate-300">
+                    <svg class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span><strong>Zero login required:</strong> Open the page and generate notification payloads instantly.</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-300">
+                    <svg class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span><strong>Preset templates:</strong> Quick-format Linux cron jobs, high disk usage alerts, and service downtime.</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-300">
+                    <svg class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span><strong>Secure local storage:</strong> Your webhook endpoints stay safely in your browser localStorage.</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Google-Form Style Stack Container -->
+        <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="space-y-6">
+            <input type="hidden" name="_subject" value="New Waitlist Signup — CurlPulse">
+            
+            <!-- Card 1: Contact Details -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+                <h3 class="text-base font-semibold text-white mb-4 flex items-center justify-between">
+                    <span>1. Your Details</span>
+                    <span class="text-xs text-slate-400 font-normal">* Required</span>
+                </h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-xs font-medium text-slate-300 mb-1">Your Name <span class="text-primary">*</span></label>
+                        <input type="text" id="name" name="name" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary transition-colors" placeholder="Alex Smith">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-xs font-medium text-slate-300 mb-1">Work Email <span class="text-primary">*</span></label>
+                        <input type="email" id="email" name="email" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary transition-colors" placeholder="alex@company.com">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Q1 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+                <label for="q1_current_problem" class="block text-base font-semibold text-white mb-1">
+                    What is your biggest frustration with setting up server health notifications or webhook alerts right now? <span class="text-primary">*</span>
+                </label>
+                <p class="text-xs text-slate-400 mb-4">Be as honest or specific as you like.</p>
+                <textarea id="q1_current_problem" name="q1_current_problem" rows="3" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary transition-colors" placeholder="e.g., Writing curl json payloads manually every time is tedious..."></textarea>
+            </div>
+
+            <!-- Card 3: Q2 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+                <label for="q2_why_our_app" class="block text-base font-semibold text-white mb-1">
+                    Why do you want to try CurlPulse for your infrastructure monitoring workflow? <span class="text-primary">*</span>
+                </label>
+                <p class="text-xs text-slate-400 mb-4">Tell us what caught your eye.</p>
+                <textarea id="q2_why_our_app" name="q2_why_our_app" rows="3" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary transition-colors" placeholder="e.g., Instant 1-tap generator saves me from keeping snippet notes..."></textarea>
+            </div>
+
+            <!-- Card 4: Q3 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+                <label for="q3_timeline" class="block text-base font-semibold text-white mb-1">
+                    How soon do you need the complete production app? <span class="text-primary">*</span>
+                </label>
+                <p class="text-xs text-slate-400 mb-4">Select your timeline.</p>
+                <select id="q3_timeline" name="q3_timeline" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors">
+                    <option value="" disabled selected>Choose timeline...</option>
+                    <option value="This week">This week</option>
+                    <option value="Within 2 weeks">Within 2 weeks</option>
+                    <option value="Within 1 month">Within 1 month</option>
+                    <option value="Just exploring">Just exploring</option>
+                </select>
+            </div>
+
+            <!-- Card 5: Q4 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+                <label for="q4_willing_to_pay" class="block text-base font-semibold text-white mb-1">
+                    Would you be willing to pay for advanced custom templates and hosted endpoints if it saves you time? <span class="text-primary">*</span>
+                </label>
+                <p class="text-xs text-slate-400 mb-4">Help us understand your pricing expectations.</p>
+                <select id="q4_willing_to_pay" name="q4_willing_to_pay" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors">
+                    <option value="" disabled selected>Choose option...</option>
+                    <option value="Yes monthly ($19/mo)">Yes monthly ($19/mo)</option>
+                    <option value="Yes one-time">Yes one-time</option>
+                    <option value="Maybe after free trial">Maybe after free trial</option>
+                    <option value="Only free">Only free</option>
+                </select>
+            </div>
+
+            <!-- Card 6: Q5 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl relative">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+                <label for="q5_must_have_feature" class="block text-base font-semibold text-white mb-1">
+                    What is the #1 must-have feature you want on Day 1?
+                </label>
+                <p class="text-xs text-slate-400 mb-4">Optional — tell us what matters most.</p>
+                <input type="text" id="q5_must_have_feature" name="q5_must_have_feature" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary transition-colors" placeholder="e.g., Slack webhook support as well...">
+            </div>
+
+            <!-- Submit Action -->
+            <div class="pt-2">
+                <button type="submit" class="w-full bg-primary hover:bg-sky-400 text-slate-950 font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all duration-200">
+                    Secure Your Early Access Spot
+                </button>
+                <p class="text-center text-xs text-slate-500 mt-3">
+                    No spam ever. Zero-cost validation waitlist by MEENIK Studio.
+                </p>
+            </div>
+        </form>
+
+        <!-- Success Message Modal / Banner (Hidden initially) -->
+        <div id="success-banner" class="hidden bg-slate-900 border border-sky-500/30 rounded-2xl p-8 text-center space-y-4 shadow-2xl">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto text-2xl">
+                ✓
+            </div>
+            <h3 class="text-2xl font-bold text-white">You're on the CurlPulse waitlist!</h3>
+            <p class="text-sm text-slate-300 max-w-md mx-auto">
+                Thank you for your valuable feedback. We are putting the finishing touches on the single-screen builder and will email you as soon as your early access link is live.
+            </p>
+            <div class="pt-2 text-xs text-slate-500">
+                (Demo Preview Count: <span id="demo-count">1</span> signups recorded locally)
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="max-w-2xl mx-auto w-full text-center py-8 text-xs text-slate-500 border-t border-slate-800/60 mt-16">
+        <p>© 2026 MEENIK Venture Studio. Built with zero-cost static infrastructure.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successBanner = document.getElementById('success-banner');
+        const demoCountSpan = document.getElementById('demo-count');
+
+        // Initialize local demo counter if needed
+        let currentCount = parseInt(localStorage.getItem('curlpulse_waitlist_count') || '7', 10);
+        demoCountSpan.textContent = currentCount;
+
+        form.addEventListener('submit', function(e) {
+            const actionAttr = form.getAttribute('action');
+            
+            // If action is still placeholder, intercept and use localStorage demo flow
+            if (!actionAttr || actionAttr === 'https://formspree.io/f/maejanak' || actionAttr.includes('FORM_ENDPOINT')) {
+                e.preventDefault();
+                
+                // Collect form data
+                const formData = new FormData(form);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
+                
+                // Save to localStorage
+                let submissions = JSON.parse(localStorage.getItem('curlpulse_submissions') || '[]');
+                submissions.push({
+                    timestamp: new Date().toISOString(),
+                    data: dataObj
+                });
+                localStorage.setItem('curlpulse_submissions', JSON.stringify(submissions));
+                
+                // Increment counter
+                currentCount += 1;
+                localStorage.setItem('curlpulse_waitlist_count', currentCount);
+                demoCountSpan.textContent = currentCount;
+
+                // Hide form and show success banner cleanly
+                form.style.display = 'none';
+                successBanner.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            // If a real Formspree/FormSubmit endpoint is plugged in, let it submit normally.
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "qa_tests_passed": [
+    "Responsive mobile UI layout verified on 320px, 375px, and 768px viewports.",
+    "Bilateral tolerance pass-fail calculation accurately handles positive and negative deviations.",
+    "Visual gauge bar dynamically computes correct marker percentage relative to tolerance span.",
+    "Local storage history persistence saves up to 20 verified measurements across sessions.",
+    "One-tap copy audit string formats exact inspection data for clipboard sharing.",
+    "Waitlist validation modal correctly captures shop feedback and stores lead locally."
+  ],
+  "known_limitations": [
+    "Does not connect via Bluetooth directly to digital calipers (V1 client-side manual/keyboard input only).",
+    "Local storage data is tied to the specific browser instance and device.",
+    "PDF certificate generation is deferred to V2 enterprise tier."
+  ],
+  "manual_founder_checks": [
+    "Verify Netlify or GitHub Pages custom domain connection if desired.",
+    "Test live PWA installation flow on an physical Android and iOS device.",
+    "Post the live link in target machinist communities and monitor waitlist submissions."
+  ]
+}

@@ -15,6 +15,11 @@
     "url": "https://nikita5sar.github.io/meenik-ai-team/interviewsprint/"
   },
   {
+    "slug": "limitsnap",
+    "title": "Limitsnap",
+    "url": "https://nikita5sar.github.io/meenik-ai-team/limitsnap/"
+  },
+  {
     "slug": "prruvi",
     "title": "Prruvi",
     "url": "https://nikita5sar.github.io/meenik-ai-team/prruvi/"
@@ -33,6 +38,11 @@
     "slug": "waitlist-boutiqueguestaudit",
     "title": "Boutiqueguestaudit (Waitlist)",
     "url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-boutiqueguestaudit/"
+  },
+  {
+    "slug": "waitlist-curlpulse",
+    "title": "Curlpulse (Waitlist)",
+    "url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-curlpulse/"
   },
   {
     "slug": "waitlist-limitsnap",

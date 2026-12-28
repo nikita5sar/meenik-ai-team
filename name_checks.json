@@ -455,5 +455,56 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-28T13:11:36.874441+00:00"
+  },
+  {
+    "name": "Pingsmith",
+    "slug": "pingsmith",
+    "is_unique": false,
+    "conflicts": [
+      "Domain pingsmith.com already resolves online",
+      "GitHub repo collision: aarav-malviya9/pingsmith"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-28T23:31:44.473647+00:00"
+  },
+  {
+    "name": "Pingsmith",
+    "slug": "pingsmith",
+    "is_unique": false,
+    "conflicts": [
+      "Domain pingsmith.com already resolves online",
+      "GitHub repo collision: aarav-malviya9/pingsmith"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-28T23:31:45.261073+00:00"
+  },
+  {
+    "name": "CurlPulse",
+    "slug": "curlpulse",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-28T23:31:46.742265+00:00"
   }
 ]

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>LimitSnap | Precision Tolerance Verification</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#0284c7',
+                            accent: '#10b981',
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            text: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-brand-bg text-brand-text h-full flex flex-col font-sans antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- Header -->
+    <header class="bg-brand-card/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center shadow-lg shadow-sky-500/20">
+                <i class="fa-solid fa-crosshairs text-white text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg leading-tight tracking-tight">LimitSnap</h1>
+                <p class="text-xs text-slate-400">Precision QC & Tolerance Gauge</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <button onclick="openSurveyModal()" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg font-medium border border-slate-700 transition flex items-center space-x-1.5 min-h-[44px]">
+                <i class="fa-solid fa-gift text-brand-accent"></i>
+                <span>Unlock Pro</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 overflow-y-auto px-4 py-5 max-w-lg mx-auto w-full space-y-6 pb-24">
+        
+        <!-- Quick Demo Loader Banner -->
+        <div class="bg-gradient-to-r from-sky-900/40 to-emerald-900/40 border border-sky-500/30 rounded-2xl p-4 flex items-center justify-between">
+            <div>
+                <h2 class="font-semibold text-sm text-sky-200">Shop Floor Demo Mode</h2>
+                <p class="text-xs text-slate-300">Test sample CNC pin gauge tolerance instantly.</p>
+            </div>
+            <button onclick="loadSampleData()" class="bg-brand-primary hover:bg-sky-600 text-white text-xs font-semibold px-3 py-2.5 rounded-xl shadow-md min-h-[44px] flex items-center space-x-1.5 transition">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Load Sample</span>
+            </button>
+        </div>
+
+        <!-- Measurement Input Form -->
+        <section class="bg-brand-card border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-bold text-sm tracking-wide text-slate-300 uppercase">Dimension Parameters</h2>
+                <button onclick="resetForm()" class="text-xs text-slate-400 hover:text-white underline min-h-[44px] flex items-center">Clear</button>
+            </div>
+
+            <form id="toleranceForm" onsubmit="event.preventDefault(); calculateTolerance();" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Nominal Dimension (mm / in)</label>
+                    <input type="number" step="any" id="nominal" required placeholder="e.g., 25.000" 
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary text-lg font-mono">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Upper Limit (+)</label>
+                        <input type="number" step="any" id="upperLimit" required placeholder="+0.025" 
+                            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary text-base font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1">Lower Limit (-)</label>
+                        <input type="number" step="any" id="lowerLimit" required placeholder="-0.025" 
+                            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary text-base font-mono">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Measured Part Reading</label>
+                    <input type="number" step="any" id="measuredValue" required placeholder="e.g., 25.012" 
+                        class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary text-lg font-mono">
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-brand-primary to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-sky-500/25 transition min-h-[48px] flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Verify Dimension</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Live Result Card (Initially Hidden or Default State) -->
+        <section id="resultCard" class="hidden bg-brand-card border rounded-2xl p-5 shadow-xl space-y-4 transition-all duration-300">
+            <div class="flex items-center justify-between">
+                <div id="statusBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5">
+                    <i id="statusIcon" class="fa-solid"></i>
+                    <span id="statusText">PASS</span>
+                </div>
+                <span id="timestampBadge" class="text-xs text-slate-400 font-mono"></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+                <div>
+                    <p class="text-xs text-slate-400">Deviation from Nominal</p>
+                    <p id="resDeviation" class="text-xl font-mono font-bold mt-0.5">+0.012</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">Allowable Band</p>
+                    <p id="resBand" class="text-sm font-mono font-medium mt-1 text-slate-300">24.975 - 25.025</p>
+                </div>
+            </div>
+
+            <!-- Visual Gauge Bar -->
+            <div class="space-y-1.5 pt-1">
+                <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                    <span id="gaugeMin">Lower Limit</span>
+                    <span id="gaugeNom">Nominal</span>
+                    <span id="gaugeMax">Upper Limit</span>
+                </div>
+                <div class="h-3 bg-slate-900 rounded-full relative overflow-hidden border border-slate-700">
+                    <div id="gaugeIndicator" class="absolute top-0 bottom-0 w-2 bg-white rounded-full shadow-md transition-all duration-300" style="left: 50%"></div>
+                </div>
+            </div>
+
+            <div class="pt-2 flex items-center space-x-2">
+                <button onclick="copyAuditResult()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-3 px-3 rounded-xl border border-slate-700 transition min-h-[44px] flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-copy text-brand-primary"></i>
+                    <span id="copyBtnText">Copy QC Audit String</span>
+                </button>
+                <button onclick="saveCurrentMeasurement()" class="bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 text-xs font-semibold py-3 px-4 rounded-xl transition min-h-[44px] flex items-center justify-center space-x-1">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Save</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Recent History Section -->
+        <section class="space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="font-bold text-sm tracking-wide text-slate-400 uppercase">Recent Inspection Log</h2>
+                <button onclick="clearHistory()" class="text-xs text-slate-500 hover:text-slate-300 min-h-[44px] flex items-center">Clear Log</button>
+            </div>
+            <div id="historyList" class="space-y-2">
+                <!-- Dynamically populated or empty state -->
+                <div id="emptyHistory" class="text-center py-6 bg-brand-card/50 border border-slate-800/80 rounded-2xl">
+                    <i class="fa-solid fa-clipboard-list text-slate-600 text-2xl mb-2"></i>
+                    <p class="text-xs text-slate-400">No parts verified yet this shift.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Navigation / Branding -->
+    <footer class="bg-brand-card/90 border-t border-slate-800 py-3 px-4 text-center text-xs text-slate-500 sticky bottom-0 z-30">
+        LimitSnap PWA • Zero-Cost CNC Quality Assurance • <a href="#" onclick="openSurveyModal()" class="text-brand-primary underline">Enterprise Waitlist</a>
+    </footer>
+
+    <!-- Waitlist / Survey Modal -->
+    <div id="surveyModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-brand-card border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeSurveyModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 min-h-[44px] min-w-[44px] flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div>
+                <span class="bg-brand-primary/20 text-brand-primary text-xs font-bold px-2.5 py-1 rounded-full">Founders Special</span>
+                <h3 class="text-xl font-bold mt-2">Join LimitSnap Pro Waitlist</h3>
+                <p class="text-xs text-slate-400 mt-1">Help us shape Bluetooth caliper sync and multi-user shop audit reports.</p>
+            </div>
+
+            <form id="waitlistForm" onsubmit="handleWaitlistSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">1. What is your primary shop role?</label>
+                    <select id="surveyRole" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                        <option value="" disabled selected>Select your role...</option>
+                        <option value="Shop Foreman">Shop Foreman / Manager</option>
+                        <option value="CNC Machinist">CNC Machinist / Operator</option>
+                        <option value="Quality Inspector">QC Inspector</option>
+                        <option value="Shop Owner">Shop Owner</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">2. How many CNC machines in your shop?</label>
+                    <select id="surveyCount" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                        <option value="" disabled selected>Select machine count...</option>
+                        <option value="1-3">1 - 3 machines</option>
+                        <option value="4-10">4 - 10 machines</option>
+                        <option value="11+">11+ machines</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">3. Biggest tolerance pain point?</label>
+                    <input type="text" id="surveyPain" required placeholder="e.g., Manual calc errors, scrap parts..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">4. Work Email for Early Access ($29/mo)</label>
+                    <input type="email" id="surveyEmail" required placeholder="foreman@precisioncnc.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                </div>
+
+                <button type="submit" class="w-full bg-brand-accent hover:bg-emerald-600 text-slate-950 font-bold py-3 px-4 rounded-xl transition min-h-[48px] shadow-lg shadow-emerald-500/20">
+                    Secure Founder Discount
+                </button>
+            </form>
+
+            <div id="surveySuccess" class="hidden text-center py-4 space-y-2">
+                <i class="fa-solid fa-circle-check text-brand-accent text-4xl"></i>
+                <h4 class="font-bold text-base">You're on the VIP List!</h4>
+                <p class="text-xs text-slate-300">We've unlocked priority beta features for your browser session.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Core Logic -->
+    <script>
+        let lastCalculation = null;
+
+        function loadSampleData() {
+            document.getElementById('nominal').value = '25.000';
+            document.getElementById('upperLimit').value = '0.025';
+            document.getElementById('lowerLimit').value = '-0.025';
+            document.getElementById('measuredValue').value = '25.012';
+            calculateTolerance();
+        }
+
+        function resetForm() {
+            document.getElementById('toleranceForm').reset();
+            document.getElementById('resultCard').classList.add('hidden');
+            lastCalculation = null;
+        }
+
+        function calculateTolerance() {
+            const nom = parseFloat(document.getElementById('nominal').value);
+            const upOffset = parseFloat(document.getElementById('upperLimit').value);
+            const lowOffset = parseFloat(document.getElementById('lowerLimit').value);
+            const measured = parseFloat(document.getElementById('measuredValue').value);
+
+            const upperLimitAbs = nom + upOffset;
+            const lowerLimitAbs = nom + lowOffset;
+            const deviation = measured - nom;
+            
+            const isPass = (measured >= lowerLimitAbs && measured <= upperLimitAbs);
+
+            // Render Result Card
+            const card = document.getElementById('resultCard');
+            const badge = document.getElementById('statusBadge');
+            const icon = document.getElementById('statusIcon');
+            const text = document.getElementById('statusText');
+            const devEl = document.getElementById('resDeviation');
+            const bandEl = document.getElementById('resBand');
+            const timeEl = document.getElementById('timestampBadge');
+            
+            card.classList.remove('hidden', 'border-emerald-500/50', 'border-rose-500/50');
+
+            const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            timeEl.textContent = nowStr;
+
+            if (isPass) {
+                card.classList.add('border-emerald-500/50', 'bg-brand-card');
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+                icon.className = 'fa-solid fa-circle-check';
+                text.textContent = 'PASS';
+            } else {
+                card.classList.add('border-rose-500/50', 'bg-brand-card');
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 bg-rose-500/20 text-rose-400 border border-rose-500/30';
+                icon.className = 'fa-solid fa-triangle-exclamation';
+                text.textContent = 'FAIL (OUT OF TOLERANCE)';
+            }
+
+            devEl.textContent = (deviation >= 0 ? '+' : '') + deviation.toFixed(4);
+            devEl.className = `text-xl font-mono font-bold mt-0.5 ${isPass ? 'text-emerald-400' : 'text-rose-400'}`;
+            bandEl.textContent = `${lowerLimitAbs.toFixed(4)} to ${upperLimitAbs.toFixed(4)}`;
+
+            // Visual Gauge Position calculation
+            const totalSpan = upperLimitAbs - lowerLimitAbs;
+            let pct = 50;
+            if (totalSpan > 0) {
+                pct = ((measured - lowerLimitAbs) / totalSpan) * 100;
+                pct = Math.max(0, Math.min(100, pct));
+            }
+            document.getElementById('gaugeIndicator').style.left = `${pct}%`;
+            document.getElementById('gaugeMin').textContent = lowerLimitAbs.toFixed(3);
+            document.getElementById('gaugeNom').textContent = 'Nom: ' + nom.toFixed(3);
+            document.getElementById('gaugeMax').textContent = upperLimitAbs.toFixed(3);
+
+            lastCalculation = {
+                nominal: nom,
+                measured: measured,
+                upper: upperLimitAbs,
+                lower: lowerLimitAbs,
+                deviation: deviation,
+                status: isPass ? 'PASS' : 'FAIL',
+                time: nowStr
+            };
+
+            // Scroll result into view on mobile
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copyAuditResult() {
+            if (!lastCalculation) return;
+            const auditStr = `[LimitSnap QC] Nom: ${lastCalculation.nominal} | Meas: ${lastCalculation.measured} | Dev: ${(lastCalculation.deviation >= 0 ? '+' : '') + lastCalculation.deviation.toFixed(4)} | Limits: [${lastCalculation.lower}, ${lastCalculation.upper}] | Result: ${lastCalculation.status} @ ${lastCalculation.time}`;
+            
+            navigator.clipboard.writeText(auditStr).then(() => {
+                const btnText = document.getElementById('copyBtnText');
+                btnText.textContent = 'Copied to Clipboard!';
+                setTimeout(() => {
+                    btnText.textContent = 'Copy QC Audit String';
+                }, 2000);
+            });
+        }
+
+        function saveCurrentMeasurement() {
+            if (!lastCalculation) return;
+            let history = JSON.parse(localStorage.getItem('limitsnap_history') || '[]');
+            history.unshift(lastCalculation);
+            if (history.length > 20) history = history.slice(0, 20);
+            localStorage.setItem('limitsnap_history', JSON.stringify(history));
+            renderHistory();
+            
+            // Toast notification or feedback
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Saved';
+            setTimeout(() => { btn.innerHTML = originalHTML; }, 1500);
+        }
+
+        function renderHistory() {
+            const history = JSON.parse(localStorage.getItem('limitsnap_history') || '[]');
+            const container = document.getElementById('historyList');
+            
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div id="emptyHistory" class="text-center py-6 bg-brand-card/50 border border-slate-800/80 rounded-2xl">
+                        <i class="fa-solid fa-clipboard-list text-slate-600 text-2xl mb-2"></i>
+                        <p class="text-xs text-slate-400">No parts verified yet this shift.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = history.map(item => `
+                <div class="bg-brand-card border border-slate-800 rounded-xl p-3 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-2.5 h-2.5 rounded-full ${item.status === 'PASS' ? 'bg-brand-accent shadow-sm shadow-emerald-500/50' : 'bg-rose-500 shadow-sm shadow-rose-500/50'}"></div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-mono font-bold text-sm">Meas: ${item.measured}</span>
+                                <span class="text-xs px-1.5 py-0.5 rounded ${item.status === 'PASS' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${item.status}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 font-mono">Nom: ${item.nominal} | Dev: ${(item.deviation >= 0 ? '+' : '') + item.deviation.toFixed(4)}</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] text-slate-500 font-mono">${item.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            localStorage.removeItem('limitsnap_history');
+            renderHistory();
+        }
+
+        function openSurveyModal() {
+            document.getElementById('surveyModal').classList.remove('hidden');
+        }
+
+        function closeSurveyModal() {
+            document.getElementById('surveyModal').classList.add('hidden');
+        }
+
+        function handleWaitlistSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('surveyEmail').value;
+            const role = document.getElementById('surveyRole').value;
+            const count = document.getElementById('surveyCount').value;
+            const pain = document.getElementById('surveyPain').value;
+            
+            // Store locally or send telemetry
+            const lead = { email, role, count, pain, date: new Date().toISOString() };
+            let leads = JSON.parse(localStorage.getItem('limitsnap_leads') || '[]');
+            leads.push(lead);
+            localStorage.setItem('limitsnap_leads', JSON.stringify(leads));
+
+            document.getElementById('waitlistForm').classList.add('hidden');
+            document.getElementById('surveySuccess').classList.remove('hidden');
+
+            setTimeout(() => {
+                closeSurveyModal();
+                document.getElementById('waitlistForm').reset();
+                document.getElementById('waitlistForm').classList.remove('hidden');
+                document.getElementById('surveySuccess').classList.add('hidden');
+            }, 2500);
+        }
+
+        // Init on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHistory();
+        });
+    </script>
+</body>
+</html>
