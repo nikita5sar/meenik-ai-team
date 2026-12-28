@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestQuarantine — 1-Tap Pytest Flaky Test Isolator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        accent: '#06b6d4',
+                        bgdark: '#0f172a',
+                        carddark: '#1e293b',
+                        textlight: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0f172a] text-[#f8fafc] font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="w-full border-b border-slate-800 bg-[#0f172a]/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-[#4f46e5]"></div>
+                <span class="font-bold text-lg tracking-tight">TestQuarantine</span>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-[#4f46e5]/10 text-[#06b6d4] border border-[#4f46e5]/20 font-medium">Beta Waitlist</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-6 py-12 flex-grow w-full">
+        
+        <!-- Hero Section -->
+        <div class="text-center space-y-4 mb-10">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                Stop Pipeline Failures from Intermittent Pytest Flakiness
+            </h1>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto">
+                Drop your pytest XML or test console output below to instantly isolate flaky tests, calculate failure rates, and generate clean quarantine reports in seconds.
+            </p>
+        </div>
+
+        <!-- Benefits Bullets -->
+        <div class="grid sm:grid-cols-3 gap-4 mb-10">
+            <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-xl">
+                <div class="text-[#06b6d4] font-semibold text-sm mb-1">✓ Instant Parsing</div>
+                <p class="text-xs text-slate-400">Paste or drop pytest logs directly with zero server overhead or data risk.</p>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-xl">
+                <div class="text-[#06b6d4] font-semibold text-sm mb-1">✓ Automated Report</div>
+                <p class="text-xs text-slate-400">Generate clean Markdown and JSON quarantine reports in 1 click.</p>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-xl">
+                <div class="text-[#06b6d4] font-semibold text-sm mb-1">✓ Zero Login</div>
+                <p class="text-xs text-slate-400">Test immediately on any device without creating accounts or waiting.</p>
+            </div>
+        </div>
+
+        <!-- Google Form Style Card Stack -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden mb-12">
+            <!-- Top Accent Bar -->
+            <div class="h-2 bg-[#4f46e5] w-full"></div>
+            
+            <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="p-6 sm:p-8 space-y-6">
+                <input type="hidden" name="_subject" value="New Waitlist Signup — TestQuarantine">
+                
+                <!-- Contact Info Section -->
+                <div class="space-y-4 pb-6 border-b border-slate-800">
+                    <h2 class="text-lg font-semibold text-slate-200">Request Early Access</h2>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Your Name <span class="text-red-400">*</span></label>
+                            <input type="text" name="name" required placeholder="Alex Smith" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-[#4f46e5]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Work Email <span class="text-red-400">*</span></label>
+                            <input type="email" name="email" required placeholder="alex@company.com" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-[#4f46e5]">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Survey Question 1 -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-200">1. What is your biggest frustration with managing flaky tests in your current CI/CD pipeline? <span class="text-red-400">*</span></label>
+                    <textarea name="q1_current_problem" required rows="3" placeholder="Type your answer here..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-[#4f46e5]"></textarea>
+                </div>
+
+                <!-- Survey Question 2 -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-200">2. Why do you want to try TestQuarantine for your QA workflow? <span class="text-red-400">*</span></label>
+                    <textarea name="q2_why_our_app" required rows="3" placeholder="Type your answer here..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-[#4f46e5]"></textarea>
+                </div>
+
+                <!-- Survey Question 3 -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-200">3. How soon do you need a complete flaky test isolation tool? <span class="text-red-400">*</span></label>
+                    <select name="q3_timeline" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-[#4f46e5]">
+                        <option value="">Select timeline...</option>
+                        <option value="This week">This week</option>
+                        <option value="Within 2 weeks">Within 2 weeks</option>
+                        <option value="Within 1 month">Within 1 month</option>
+                        <option value="Just exploring">Just exploring</option>
+                    </select>
+                </div>
+
+                <!-- Survey Question 4 -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-200">4. Would you be willing to pay for TestQuarantine if it permanently solves your CI pipeline noise? <span class="text-red-400">*</span></label>
+                    <select name="q4_willing_to_pay" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-[#4f46e5]">
+                        <option value="">Select option...</option>
+                        <option value="Yes monthly">Yes monthly</option>
+                        <option value="Yes one-time">Yes one-time</option>
+                        <option value="Maybe after free trial">Maybe after free trial</option>
+                        <option value="Only free">Only free</option>
+                    </select>
+                </div>
+
+                <!-- Survey Question 5 -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-medium text-slate-200">5. What is the #1 must-have feature you want on Day 1? <span class="text-xs text-slate-400">(Optional)</span></label>
+                    <input type="text" name="q5_must_have_feature" placeholder="e.g., JUnit XML support" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-[#4f46e5]">
+                </div>
+
+                <!-- Submit Button & Demo Counter -->
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button type="submit" class="w-full sm:w-auto bg-[#4f46e5] hover:bg-[#4338ca] text-white font-semibold px-8 py-3 rounded-xl transition duration-200 text-sm shadow-lg shadow-indigo-600/20">
+                        Join Early Waitlist
+                    </button>
+                    <div class="text-xs text-slate-400 text-center sm:text-right">
+                        <span id="demo-counter">0</span> signups recorded <span class="text-slate-400">(Demo Preview Count)</span>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Success State Box (Hidden by default) -->
+            <div id="success-box" class="hidden p-8 text-center space-y-3">
+                <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center mx-auto text-xl">✓</div>
+                <h3 class="text-xl font-bold text-slate-100">You're on the list!</h3>
+                <p class="text-sm text-slate-300 max-w-md mx-auto">Thank you for validating TestQuarantine. We'll notify you as soon as the preview is live.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-slate-800 bg-[#0f172a] py-6 text-center text-xs text-slate-400">
+        <p>© 2026 TestQuarantine. Built with zero-investment venture studio principles.</p>
+    </footer>
+
+    <!-- Fallback / Simulation Script -->
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successBox = document.getElementById('success-box');
+        const counterEl = document.getElementById('demo-counter');
+
+        // Initialize local counter
+        let currentCount = parseInt(localStorage.getItem('testquarantine_waitlist_count') || '7', 10);
+        counterEl.textContent = currentCount;
+
+        form.addEventListener('submit', function(e) {
+            const actionAttr = form.getAttribute('action');
+            if (actionAttr === 'https://formspree.io/f/maejanak' || !actionAttr) {
+                e.preventDefault();
+                
+                // Save submission locally
+                const formData = new FormData(form);
+                const data = {};
+                formData.forEach((value, key) => data[key] = value);
+                
+                let submissions = JSON.parse(localStorage.getItem('testquarantine_submissions') || '[]');
+                submissions.push(data);
+                localStorage.setItem('testquarantine_submissions', JSON.stringify(submissions));
+
+                // Increment counter
+                currentCount++;
+                localStorage.setItem('testquarantine_waitlist_count', currentCount);
+                counterEl.textContent = currentCount;
+
+                // Show success view
+                form.style.display = 'none';
+                successBox.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

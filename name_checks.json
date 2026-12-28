@@ -402,5 +402,58 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-27T18:36:44.812778+00:00"
+  },
+  {
+    "name": "FlakeGuard",
+    "slug": "flakeguard",
+    "is_unique": false,
+    "conflicts": [
+      "Domain flakeguard.com already resolves online",
+      "PyPI package 'flakeguard' already exists",
+      "GitHub repo collision: notzorua/flakeguard, AbhishekTopiwala/FlakeGuard"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "TAKEN",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-28T13:11:34.327200+00:00"
+  },
+  {
+    "name": "Flakify",
+    "slug": "flakify",
+    "is_unique": false,
+    "conflicts": [
+      "Domain flakify.com already resolves online",
+      "npm package 'flakify' already exists",
+      "GitHub repo collision: uOttawa-Nanda-Lab/Flakify, Munksgaard/flakify"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "TAKEN",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-28T13:11:35.997866+00:00"
+  },
+  {
+    "name": "TestQuarantine",
+    "slug": "testquarantine",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-28T13:11:36.874441+00:00"
   }
 ]

@@ -1,0 +1,9 @@
+{
+  "name": "Batchsnaphq",
+  "short_name": "Batchsnaphq",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": []
+}

@@ -1,5 +1,10 @@
 [
   {
+    "slug": "batchsnaphq",
+    "title": "Batchsnaphq",
+    "url": "https://nikita5sar.github.io/meenik-ai-team/batchsnaphq/"
+  },
+  {
     "slug": "boutiqueguestaudit",
     "title": "Boutiqueguestaudit",
     "url": "https://nikita5sar.github.io/meenik-ai-team/boutiqueguestaudit/"
@@ -48,5 +53,10 @@
     "slug": "waitlist-stayping",
     "title": "Stayping (Waitlist)",
     "url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-stayping/"
+  },
+  {
+    "slug": "waitlist-testquarantine",
+    "title": "Testquarantine (Waitlist)",
+    "url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/"
   }
 ]

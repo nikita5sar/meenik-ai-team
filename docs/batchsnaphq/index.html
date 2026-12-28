@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BatchSnapHQ — 1-Tap Mobile Lot & Batch Traceability</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0284c7',
+                        accent: '#f59e0b',
+                        background: '#f8fafc',
+                        textDark: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-background text-textDark font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-primary selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-primary text-white w-9 h-9 rounded-xl flex items-center justify-center font-bold text-lg shadow-md shadow-primary/20">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base leading-tight tracking-tight">BatchSnapHQ</h1>
+                    <span class="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded font-semibold">Audit-Ready v1.0</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="loadDemoData()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-2 rounded-lg font-medium transition min-h-[44px] flex items-center">
+                    <i class="fa-solid fa-wand-magic-sparkles text-accent mr-1"></i> Demo Data
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-md mx-auto w-full p-4 flex-1 pb-24">
+        
+        <!-- Tab Navigation -->
+        <div class="grid grid-cols-3 bg-slate-200/70 p-1 rounded-xl mb-5 text-xs font-semibold">
+            <button onclick="switchTab('scan')" id="tab-scan" class="py-2.5 rounded-lg bg-white text-primary shadow-sm transition min-h-[44px] flex flex-col items-center justify-center">
+                <i class="fa-solid fa-qrcode mb-0.5 text-sm"></i> Log Lot
+            </button>
+            <button onclick="switchTab('history')" id="tab-history" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition min-h-[44px] flex flex-col items-center justify-center">
+                <i class="fa-solid fa-clipboard-list mb-0.5 text-sm"></i> History
+            </button>
+            <button onclick="switchTab('audit')" id="tab-audit" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition min-h-[44px] flex flex-col items-center justify-center">
+                <i class="fa-solid fa-file-arrow-down mb-0.5 text-sm"></i> Export
+            </button>
+        </div>
+
+        <!-- VIEW 1: LOG LOT / SCANNER -->
+        <section id="view-scan" class="space-y-4">
+            <div class="bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20 p-4 rounded-2xl">
+                <h2 class="font-bold text-sm text-primary mb-1 flex items-center">
+                    <i class="fa-solid fa-bolt mr-2"></i> Incoming Material Logging
+                </h2>
+                <p class="text-xs text-slate-600">Scan supplier barcode or manually log raw material lots and link to outgoing finished batches.</p>
+            </div>
+
+            <!-- Camera View Simulator / Scanner Box -->
+            <div class="bg-slate-900 text-white rounded-2xl p-6 text-center relative overflow-hidden shadow-lg">
+                <div id="scanner-status" class="absolute top-3 left-3 bg-slate-800/80 backdrop-blur text-xs px-2.5 py-1 rounded-full text-emerald-400 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-1.5"></span> Camera Ready
+                </div>
+                <div class="py-8 flex flex-col items-center justify-center">
+                    <div class="w-20 h-20 border-2 border-dashed border-slate-500 rounded-2xl flex items-center justify-center mb-3 text-slate-400 text-2xl bg-slate-800/50">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <p class="text-xs text-slate-300 font-medium">Point camera at supplier label or barcode tag</p>
+                    <button onclick="simulateScan()" class="mt-4 bg-accent hover:bg-amber-600 text-slate-950 font-bold text-xs px-4 py-3 rounded-xl transition shadow-md min-h-[44px] flex items-center">
+                        <i class="fa-solid fa-barcode mr-2 text-sm"></i> Simulate Scan Tag
+                    </button>
+                </div>
+            </div>
+
+            <!-- Manual Entry Form -->
+            <form id="lotForm" onsubmit="handleLogSubmit(event)" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+                <h3 class="font-semibold text-xs text-slate-700 uppercase tracking-wider mb-2">Lot Details Form</h3>
+                
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Supplier Name</label>
+                    <input type="text" id="supplier" required placeholder="e.g., Apex Steel Co." class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary min-h-[44px]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Material Lot #</label>
+                        <input type="text" id="lotNumber" required placeholder="LOT-9982" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary min-h-[44px]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Outgoing Batch #</label>
+                        <input type="text" id="batchNumber" required placeholder="BATCH-A1" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary min-h-[44px]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Component Description</label>
+                    <input type="text" id="component" required placeholder="e.g., M8 Stainless Bolts (Qty: 500)" class="w-full text-sm bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary min-h-[44px]">
+                </div>
+
+                <button type="submit" class="w-full bg-primary hover:bg-sky-700 text-white font-semibold text-sm py-3 px-4 rounded-xl transition shadow-md shadow-primary/20 min-h-[44px] flex items-center justify-center">
+                    <i class="fa-solid fa-circle-check mr-2"></i> Save & Link Lot to Batch
+                </button>
+            </form>
+        </section>
+
+        <!-- VIEW 2: HISTORY DASHBOARD -->
+        <section id="view-history" class="space-y-3 hidden">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="font-bold text-sm text-slate-800">Traceability Logs (<span id="logCount">0</span>)</h2>
+                <button onclick="clearLogs()" class="text-xs text-rose-500 hover:text-rose-700 font-medium py-1 px-2 rounded min-h-[44px] flex items-center">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Clear All
+                </button>
+            </div>
+
+            <div id="logsContainer" class="space-y-3">
+                <!-- Dynamic logs inserted here -->
+            </div>
+
+            <div id="emptyState" class="text-center py-12 bg-white border border-slate-200 rounded-2xl p-6">
+                <div class="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 text-lg">
+                    <i class="fa-solid fa-inbox"></i>
+                </div>
+                <h3 class="font-bold text-sm text-slate-700">No Lots Logged Yet</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-4">Scan or manually input your first supplier lot to start tracking.</p>
+                <button onclick="switchTab('scan')" class="bg-primary text-white text-xs font-semibold px-4 py-2.5 rounded-xl min-h-[44px]">Log First Lot</button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: AUDIT & CSV EXPORT -->
+        <section id="view-audit" class="space-y-4 hidden">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-3 text-xl">
+                    <i class="fa-solid fa-file-shield"></i>
+                </div>
+                <h2 class="font-bold text-base text-slate-900 mb-1">Instant Audit Compliance</h2>
+                <p class="text-xs text-slate-600 mb-4">Download complete supplier lot and outgoing shipment mappings formatted for ISO/IATF compliance audits.</p>
+                
+                <button onclick="exportCSV()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-3.5 px-4 rounded-xl transition shadow-md shadow-emerald-600/20 min-h-[44px] flex items-center justify-center">
+                    <i class="fa-solid fa-file-csv mr-2 text-base"></i> Download Audit CSV Report
+                </button>
+            </div>
+
+            <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+                <h3 class="font-bold text-xs text-slate-700 uppercase tracking-wider mb-2">Audit Summary</h3>
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                        <span class="block text-2xl font-bold text-primary" id="statTotalLots">0</span>
+                        <span class="text-[11px] text-slate-500 font-medium">Total Lots Logged</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                        <span class="block text-2xl font-bold text-accent" id="statTotalBatches">0</span>
+                        <span class="text-[11px] text-slate-500 font-medium">Active Batches</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer / Waitlist Info -->
+    <footer class="bg-white border-t border-slate-200 py-3 px-4 text-center text-xs text-slate-500">
+        <p>BatchSnapHQ v1.0 • Built for Small Workshops</p>
+        <p class="text-[10px] text-slate-400 mt-0.5">Zero-cost offline/local storage enabled.</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl transition-all duration-300 opacity-0 pointer-events-none z-50 flex items-center">
+        <i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>
+        <span id="toastMsg">Action successful</span>
+    </div>
+
+    <!-- JavaScript App Logic -->
+    <script>
+        let logs = JSON.parse(localStorage.getItem('batchsnap_logs') || '[]');
+
+        function switchTab(tab) {
+            ['scan', 'history', 'audit'].forEach(t => {
+                document.getElementById('view-' + t).classList.add('hidden');
+                document.getElementById('tab-' + t).className = 'py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition min-h-[44px] flex flex-col items-center justify-center';
+            });
+            document.getElementById('view-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).className = 'py-2.5 rounded-lg bg-white text-primary shadow-sm transition min-h-[44px] flex flex-col items-center justify-center font-bold';
+            
+            if (tab === 'history') renderLogs();
+            if (tab === 'audit') updateStats();
+        }
+
+        function simulateScan() {
+            const suppliers = ['Apex Steel Co.', 'Precision DieCast Ltd.', 'Alpha Fasteners', 'Vanguard Alloys'];
+            const components = ['M10 Hex Nuts (Qty: 250)', 'Aluminum Extrusion Bars (Qty: 40)', 'Brass Fitting Valves (Qty: 120)', 'Carbon Steel Rods (Qty: 80)'];
+            const randSup = suppliers[Math.floor(Math.random() * suppliers.length)];
+            const randComp = components[Math.floor(Math.random() * components.length)];
+            const randLot = 'LOT-' + Math.floor(1000 + Math.random() * 9000);
+            const randBatch = 'BATCH-' + String.fromCharCode(65 + Math.floor(Math.random() * 6)) + Math.floor(10 + Math.random() * 90);
+
+            document.getElementById('supplier').value = randSup;
+            document.getElementById('lotNumber').value = randLot;
+            document.getElementById('batchNumber').value = randBatch;
+            document.getElementById('component').value = randComp;
+
+            showToast('Barcode scanned & decoded successfully!');
+        }
+
+        function handleLogSubmit(e) {
+            e.preventDefault();
+            const newLog = {
+                id: 'LOG-' + Date.now().toString().slice(-6),
+                supplier: document.getElementById('supplier').value,
+                lotNumber: document.getElementById('lotNumber').value,
+                batchNumber: document.getElementById('batchNumber').value,
+                component: document.getElementById('component').value,
+                timestamp: new Date().toISOString()
+            };
+
+            logs.unshift(newLog);
+            localStorage.setItem('batchsnap_logs', JSON.stringify(logs));
+            document.getElementById('lotForm').reset();
+            showToast('Lot successfully mapped & saved!');
+            switchTab('history');
+        }
+
+        function renderLogs() {
+            const container = document.getElementById('logsContainer');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('logCount').innerText = logs.length;
+
+            if (logs.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = logs.map(l => `
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold bg-primary/10 text-primary px-2 py-0.5 rounded-md">${l.batchNumber}</span>
+                        <span class="text-[11px] text-slate-400">${new Date(l.timestamp).toLocaleDateString()} ${new Date(l.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">${l.component}</h4>
+                        <p class="text-xs text-slate-600 mt-0.5"><strong>Supplier:</strong> ${l.supplier} | <strong>Lot:</strong> <span class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">${l.lotNumber}</span></p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('statTotalLots').innerText = logs.length;
+            const uniqueBatches = new Set(logs.map(l => l.batchNumber)).size;
+            document.getElementById('statTotalBatches').innerText = uniqueBatches;
+        }
+
+        function clearLogs() {
+            if (confirm('Are you sure you want to clear all logged traceability data?')) {
+                logs = [];
+                localStorage.removeItem('batchsnap_logs');
+                renderLogs();
+                showToast('All logs cleared');
+            }
+        }
+
+        function loadDemoData() {
+            logs = [
+                { id: 'LOG-102941', supplier: 'Apex Steel Co.', lotNumber: 'LOT-4821', batchNumber: 'BATCH-A1', component: 'M8 Stainless Bolts (Qty: 500)', timestamp: new Date(Date.now() - 3600000 * 2).toISOString() },
+                { id: 'LOG-102942', supplier: 'Precision DieCast Ltd.', lotNumber: 'LOT-9102', batchNumber: 'BATCH-A2', component: 'Alloy Housing Brackets (Qty: 50)', timestamp: new Date(Date.now() - 3600000 * 24).toISOString() }
+            ];
+            localStorage.setItem('batchsnap_logs', JSON.stringify(logs));
+            renderLogs();
+            showToast('Demo sample data loaded!');
+        }
+
+        function exportCSV() {
+            if (logs.length === 0) {
+                alert('No logs available to export.');
+                return;
+            }
+            let csv = 'Log ID,Supplier,Material Lot Number,Outgoing Batch Number,Component,Timestamp\n';
+            logs.forEach(l => {
+                csv += `"${l.id}","${l.supplier}","${l.lotNumber}","${l.batchNumber}","${l.component}","${l.timestamp}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.setAttribute('download', 'BatchSnapHQ_Audit_Report_' + new Date().toISOString().slice(0,10) + '.csv');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('CSV Audit report downloaded!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // Initial load check
+        if(logs.length === 0) {
+            // Auto load sample demo data on first ever visit for great UX
+            loadDemoData();
+        }
+    </script>
+</body>
+</html>

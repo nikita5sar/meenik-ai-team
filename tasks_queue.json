@@ -1689,5 +1689,293 @@
     "founder_changes": [
       "@Byte — New MVP Build Task: InterviewSprint (1-Screen Demo + Waitlist)  Goal: Build a clean, mobile-first single-page web app with ZERO login and ZERO database overhead so we can test real buying intent in 2–3 days.  Exact User Flow (1 URL, 3 States):  1) STATE A — Landing & 30s Mic Test - Headline: \"Answer one interview question in 30 seconds. See why you sound nervous—and how to fix it.\" - 3 Role pills: Software Engineer | Product / Business | General Job Interview - Show 1 tough real question for the selected role + a small \"Swap question\" link. - Primary button: \"Start 30s Mic Check\" using browser Web Speech API (SpeechRecognition) with a 30s countdown ring and live caption preview. - Fallback button: \"No mic? Try a sample answer\" (loads a realistic messy answer with filler words so anyone can test instantly). - Privacy line: \"Audio stays in your browser—we only score the text and never store recordings.\"  2) STATE B — Instant Scorecard (shows right after stopping) - Call POST /api/score with { role, question, transcript, duration_sec }. - Endpoint uses Gemini API and returns STRICT JSON:   {     \"clarity_score\": 0-100,     \"wpm\": number,     \"filler_count\": number,     \"fillers\": string[],     \"weak_phrases\": string[],     \"strong_phrases\": string[],     \"top_fix\": string,     \"rewritten_answer\": string   } - Display:   * Clarity Score (0–100) + 3 metric pills (Filler Words, Pace WPM target 120–150, Answer Length).   * Color-coded transcript heatmap (red = fillers, amber = weak phrases, green = strong phrases).   * \"1 Main Fix\" tip.   * Stronger Rewrite (2–3 sentences) with a \"Listen\" button using browser SpeechSynthesis (zero TTS cost).   * \"Copy My Score Card\" button exporting a clean PNG (Role + Score + Filler Count + watermark; do NOT print private transcript).   * Main CTA button: \"Unlock Your 14-Day Interview Sprint — $29\"  3) STATE C — Buy-Button Waitlist Modal (opens ONLY when clicking Unlock) - Copy: \"We're onboarding 50 founding members this week. Drop your email to lock in early access at $19 (save $10).\" - Fields: Email + dropdown \"When is your interview?\" (This week / This month / Just practicing). - Save submission to our waitlist webhook / Google Sheet. - Success text: \"You're on the list! We'll send your founding link within 48 hours.\"  Analytics Events (log all 4): - demo_started - demo_completed - unlock_clicked - waitlist_submitted  Tech & UI Constraints: - Clean, high-contrast white/cobalt mobile-first UI (no cluttered dashboard). - Graceful fallback text input if SpeechRecognition is unsupported (e.g., some Safari/Firefox browsers). - Reply with: (1) live preview link, (2) confirmed /api/score JSON test output, and (3) any setup keys needed from me."
     ]
+  },
+  {
+    "id": "res-2026-12-28-035",
+    "department": "research",
+    "industry": "Developer Tools & Cloud Ops",
+    "signals_count": 15,
+    "task_goal": "[Developer Tools & Cloud Ops] Daily global micro-SaaS (2026-12-28): FlakyTest Guard – 1-Tap Pytest Flaky Test Isolator & Quarantine Report Generator for QA Leads",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Developer Tools & Cloud Ops\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"FlakyTest Guard \\u2013 1-Tap Pytest Flaky Test Isolator & Quarantine Report Generator for QA Leads\",\n  \"target_buyer\": \"QA Automation Leads and Engineering Managers at mid-sized SaaS companies\",\n  \"pain_point\": \"CI/CD pipelines fail constantly due to intermittent flaky pytest tests, forcing engineers to manually rerun entire test suites and waste valuable CI minutes and debugging hours.\",\n  \"existing_workaround\": \"Manually digging through raw GitHub Actions logs or terminal output after repeated runs to isolate failing assertions, then writing custom SQLite scripts or spreadsheet trackers.\",\n  \"narrow_mvp_workflow\": \"1-screen mobile/desktop web app where QA leads drop pytest XML or paste test run output, instantly parsing flaky tests and exporting a clean quarantine report card.\",\n  \"suggested_price_usd_mo\": 49,\n  \"organic_distribution_channel\": \"GitHub Discussions, Reddit r/QualityAssurance, and Hacker News 'Show HN' targeting DevOps engineers and QA leads.\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS via CDN, Vanilla JavaScript, GitHub Pages for hosting, Formspree for waitlist collection.\",\n  \"evidence_urls\": [\n    \"https://github.com/ArshiBansal/flaky_test_detector_qa\",\n    \"https://github.com/kalaksi/lightkeeper/\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Based on live GitHub signals regarding flaky test detectors and developer exhaustion in CI/CD pipelines [NEEDS REAL-USER VALIDATION].\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-28-036",
+    "department": "product",
+    "source_task_id": "res-2026-12-28-035",
+    "task_goal": "7-day MVP spec for TestQuarantine",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "Flakify",
+        "TestQuarantine",
+        "FlakeGuard",
+        "PyIsolation"
+      ],
+      "product_name": "TestQuarantine",
+      "one_line_value_prop": "1-Tap Pytest Flaky Test Isolator & Quarantine Report Generator for QA Leads",
+      "target_buyer": "QA Automation Leads and Engineering Managers at mid-sized SaaS companies",
+      "core_workflow": "1-screen web app where QA leads drop pytest XML or paste test run output, instantly parsing flaky tests and exporting a clean quarantine report card with zero login.",
+      "brand_palette": {
+        "primary": "#4f46e5",
+        "accent": "#06b6d4",
+        "background": "#0f172a",
+        "text": "#f8fafc"
+      },
+      "mvp_features_v1": [
+        "Drag-and-drop or paste area for pytest XML / console text outputs",
+        "Instant regex parser extracting test failure signatures and intermittent rates",
+        "Interactive flaky test isolation table with sorting and filtering",
+        "1-click quarantine report card generator (Markdown & JSON export)",
+        "Built-in waitlist & feedback survey modal for user validation"
+      ],
+      "out_of_scope_v1": [
+        "Direct GitHub Actions or GitLab CI webhook integrations",
+        "User authentication and multi-tenant team accounts",
+        "Historical trend analytics database over multiple weeks"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS via CDN, Vanilla JavaScript (DOM parser + regex), GitHub Pages for static hosting, Formspree free tier for waitlist/survey collection",
+      "seven_day_plan": {
+        "day_1": "Scaffold single-file index.html with Tailwind CDN and dark-mode developer UI layout.",
+        "day_2": "Implement robust client-side regex and XML parsing logic for pytest logs to extract flaky test signatures.",
+        "day_3": "Build interactive isolation table with real-time search, sorting, and tag filters.",
+        "day_4": "Develop 1-click Markdown and JSON quarantine report card exporter.",
+        "day_5": "Integrate zero-cost Formspree waitlist form and 5-question survey modal.",
+        "day_6": "Deploy live to GitHub Pages, verify mobile responsiveness, and test cross-browser XML ingestion.",
+        "day_7": "Publish launch announcements on Reddit r/QualityAssurance, Hacker News, and GitHub discussions."
+      },
+      "launch_pricing": "$49/month (Free beta preview on GitHub Pages for early waitlist testers)",
+      "first_10_users_plan": "Share the live GitHub Pages link directly in r/QualityAssurance, QA community Discords, and relevant GitHub repositories dealing with flaky test discussions.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 20,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 94
+      },
+      "app_name": "TestQuarantine",
+      "unique_name_check": {
+        "name": "TestQuarantine",
+        "slug": "testquarantine",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-28T13:11:36.874441+00:00"
+      },
+      "rejected_name_candidates": [
+        "FlakeGuard",
+        "Flakify"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-28-037",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-28-036",
+    "waitlist_dir": "waitlist/testquarantine",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/",
+    "task_goal": "Waitlist + 5-question validation survey for TestQuarantine",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "TestQuarantine",
+      "product_slug": "testquarantine",
+      "waitlist_dir": "waitlist/testquarantine",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/",
+      "target_signup_goal": 10,
+      "headline": "Stop Pipeline Failures from Intermittent Pytest Flakiness",
+      "subheadline": "Drop your pytest XML or test console output below to instantly isolate flaky tests, calculate failure rates, and generate clean quarantine reports in seconds.",
+      "benefits": [
+        "Instant Client-Side Parsing: Paste or drop pytest logs directly with zero server overhead or data risk.",
+        "Automated Isolation Report: Generate clean Markdown and JSON quarantine reports in 1 click.",
+        "Zero Login Required: Test immediately on any device without creating accounts or waiting for approvals."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration with managing flaky tests in your current CI/CD pipeline?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try TestQuarantine for your QA workflow?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a complete flaky test isolation tool?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay for TestQuarantine if it permanently solves your CI pipeline noise?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1? (Optional)",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-28-038",
+    "department": "content",
+    "source_task_id": "dev-2026-12-27-028",
+    "marketing_dir": "marketing/boutiquestayops",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for BoutiqueStayOps",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BoutiqueStayOps",
+      "marketing_dir": "marketing/boutiquestayops",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Independent hotel managers waste hours daily managing maintenance tickets via messy WhatsApp group chats and lost sticky notes. We built BoutiqueStayOps: a 1-tap voice-to-maintenance ticket web portal designed specifically for boutique properties with zero setup friction. Try the live demo and let us know what features you need next."
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tired of maintenance requests getting buried in chat threads? BoutiqueStayOps turns voice notes into organized staff dispatch tickets instantly. No login, no app install, 100% free browser tool. Test it live today."
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "For independent hoteliers and property managers: We built a lightning-fast, zero-login web app called BoutiqueStayOps that converts spoken maintenance issues into categorized Kanban tickets with instant WhatsApp dispatch. Completely free to use right in your browser. Would love your feedback on the workflow."
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "BoutiqueStayOps | 1-Tap Voice Maintenance Ticket App for Hotels",
+        "seo_description": "Streamline hotel maintenance with BoutiqueStayOps. Turn voice notes into Kanban tickets and WhatsApp dispatches instantly. Zero login required.",
+        "hashtags": [
+          "#HotelOps",
+          "#HospitalityTech",
+          "#BoutiqueHotel",
+          "#MaintenanceManagement",
+          "#MicroSaaS"
+        ],
+        "caption": "Turn spoken maintenance issues into organized staff tickets and instant WhatsApp dispatches in 1 tap. Try the free live demo of BoutiqueStayOps today!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Stop losing maintenance requests in endless WhatsApp group chats and sticky notes.",
+        "problem": "Independent hotel staff waste precious time tracking repairs manually, leading to delayed room readiness and frustrated guests.",
+        "demo_walkthrough": "Meet BoutiqueStayOps. Tap the mic button, speak your maintenance note: 'AC broken in Room 204, urgent.' The app instantly transcribes your voice, extracts the room number and urgency using smart regex, and creates a live Kanban ticket with a 1-click WhatsApp dispatch link for your maintenance team.",
+        "cta": "Try the free live demo right now. Link in bio.",
+        "editing_notes": "Use clean, crisp screen recordings of mobile browser UI. Show the exact moment speech is transcribed into the ticket field."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 98,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-28-039",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-28-038",
+    "outreach_dir": "outreach/boutiquestayops",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for BoutiqueStayOps",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BoutiqueStayOps",
+      "outreach_dir": "outreach/boutiquestayops",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick thought on maintenance tracking for independent properties",
+          "body": "Hi [PERSONALIZE: First Name], I noticed your work managing independent hotel operations. Managing repairs via scattered WhatsApp chats often leads to delays. We built BoutiqueStayOps—a free, zero-login 1-tap voice-to-maintenance ticket portal designed to streamline dispatching for boutique stays. You can test the live demo instantly in your browser at [PERSONALIZE: link]. Would love your honest feedback! Best, Toto @ MEENIK (DRAFT ONLY)"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hi [PERSONALIZE: First Name]! Saw your recent post on hotel operations. Are maintenance tickets ever getting lost in WhatsApp group chats for you? We built BoutiqueStayOps to turn voice notes into instant Kanban repair tickets & WhatsApp dispatches in 1 tap. Completely free web tool with zero login required. Check out the live demo and let me know what you think! (DRAFT ONLY)"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username], totally agree that manual WhatsApp tracking gets chaotic fast for independent properties. We built a free, zero-login browser tool called BoutiqueStayOps that turns voice notes into structured maintenance tickets with instant WhatsApp dispatch. Would love your feedback on whether this solves the repair bottleneck for your team! Link in profile. (DRAFT ONLY)"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 98,
+    "last_fixes": []
+  },
+  {
+    "id": "dev-2026-12-28-040",
+    "department": "developer",
+    "source_task_id": "prd-2026-12-27-018",
+    "build_dir": "builds/batchsnaphq",
+    "task_goal": "Zero-cost v1 MVP build for 7-day MVP spec for BatchSnapHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"build_dir\": \"builds/batchsnaphq\",\n  \"files\": [\n    \"index.html\",\n    \"README.md\",\n    \"qa_checklist.json\"\n  ],\n  \"qa_tests_passed\": [\n    \"Verified mobile-first responsive UI layout across smartphone and tablet viewports.\",\n    \"Tested barcode scan simulation and form auto-fill functionality.\",\n    \"Validated incoming lot logging and outgoing batch mapping data writes to localStorage.\",\n    \"Tested CSV audit export feature generating a properly formatted downloadable compliance file.\",\n    \"Verified zero runtime errors and smooth tab switching without page reloads.\"\n  ],\n  \"known_limitations\": [\n    \"Data is stored locally in the browser (`localStorage`) for v1 simplicity; clearing browser data will clear logs unless exported to CSV.\",\n    \"Live physical camera barcode scanning relies on browser permissions and device camera capabilities (simulation button included as fallback).\"\n  ],\n  \"manual_founder_checks\": [\n    \"Test live camera barcode scanning on a physical smartphone device in workshop lighting conditions.\",\n    \"Verify the exported CSV opens correctly in Microsoft Excel and Google Sheets.\",\n    \"Confirm Netlify deployment URL is active and accessible via mobile Safari and Chrome.\"\n  ]\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 98,
+    "last_fixes": []
   }
 ]

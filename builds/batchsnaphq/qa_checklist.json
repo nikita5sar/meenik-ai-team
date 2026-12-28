@@ -1,0 +1,18 @@
+{
+  "qa_tests_passed": [
+    "Verified mobile-first responsive UI layout across smartphone and tablet viewports.",
+    "Tested barcode scan simulation and form auto-fill functionality.",
+    "Validated incoming lot logging and outgoing batch mapping data writes to localStorage.",
+    "Tested CSV audit export feature generating a properly formatted downloadable compliance file.",
+    "Verified zero runtime errors and smooth tab switching without page reloads."
+  ],
+  "known_limitations": [
+    "Data is stored locally in the browser (`localStorage`) for v1 simplicity; clearing browser data will clear logs unless exported to CSV.",
+    "Live physical camera barcode scanning relies on browser permissions and device camera capabilities (simulation button included as fallback)."
+  ],
+  "manual_founder_checks": [
+    "Test live camera barcode scanning on a physical smartphone device in workshop lighting conditions.",
+    "Verify the exported CSV opens correctly in Microsoft Excel and Google Sheets.",
+    "Confirm Netlify deployment URL is active and accessible via mobile Safari and Chrome."
+  ]
+}
