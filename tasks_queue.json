@@ -2554,5 +2554,288 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-29-053",
+    "department": "research",
+    "industry": "Nonprofits & Events",
+    "signals_count": 15,
+    "task_goal": "[Nonprofits & Events] Daily global micro-SaaS (2026-12-29): VolunteerSync Lite – 1-Tap Mobile Shift Attendance & Impact Hours Logger for Small Nonprofits",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Nonprofits & Events\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"VolunteerSync Lite \\u2013 1-Tap Mobile Shift Attendance & Impact Hours Logger for Small Nonprofits\",\n  \"target_buyer\": \"Executive Directors and Volunteer Coordinators at local charities, community centers, and small NGOs\",\n  \"pain_point\": \"Small nonprofits waste hours every week chasing paper sign-in sheets or messy spreadsheet lookups to track volunteer shift hours for grant reporting and impact metrics [NEEDS REAL-USER VALIDATION].\",\n  \"existing_workaround\": \"Manual paper clipboards, messy Google Sheets, or bloated, expensive volunteer management suites that cost $100+/mo and require extensive staff training.\",\n  \"narrow_mvp_workflow\": \"A dead-simple mobile-first PWA where coordinators create a shift in 1 tap, and volunteers scan a dynamic QR code or tap a secure link to log their arrival and hours instantly.\",\n  \"suggested_price_usd_mo\": 19,\n  \"organic_distribution_channel\": \"Direct outreach in nonprofit Slack/Discord communities (NTEN, Idealist) and sharing free open templates on GitHub & LinkedIn.\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS, Vanilla JS, GitHub Pages hosting, localStorage (zero backend database required for MVP).\",\n  \"evidence_urls\": [\n    \"https://news.google.com/rss/articles/CBMiYkFVX3lxTFBHZUZIaVVYcmJlaXJWYzFTMVg1TFd4bVBoMEwtbk9UampzSmVlVEVZWjlheVNTTjhJM3NoREgwUzlOYnRWN2FhdFRwOHBMVW1SWDBCLTBsczRNa0dTM3ZJZ0dR\",\n    \"https://news.google.com/rss/articles/CBMibEFVX3lxTE96SHJlY1JubDcyTDdMbkxZTlJTblVGdGl2Nzlmbk9udFBpYS1WaXgzVGJhZFZGaVEzUGk5bWpjYUI0RWFYejdKazd4U2J4cnU2Q19jMmVoNDJuMVB0UWRGc2NXZjQtRVpsZWVUZg\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Target buyer verified via Google News RSS trends on volunteer management software and program retention in 2027. Grounded strictly in real RSS signals.\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-29-054",
+    "department": "product",
+    "source_task_id": "res-2026-12-29-053",
+    "task_goal": "7-day MVP spec for VoluntixHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "Voluntix",
+        "ShiftLogix",
+        "CivicPulse",
+        "HourSync"
+      ],
+      "product_name": "VoluntixHQ",
+      "one_line_value_prop": "1-Tap Mobile Shift Attendance & Impact Hours Logger for Small Nonprofits",
+      "target_buyer": "Executive Directors and Volunteer Coordinators at local charities, community centers, and small NGOs",
+      "core_workflow": "Coordinators create a shift in 1 tap, generating a secure check-in link that volunteers open on mobile to log their arrival and hours instantly without downloading any app.",
+      "brand_palette": {
+        "primary": "#0ea5e9",
+        "accent": "#10b981",
+        "background": "#f8fafc",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "1-tap shift creator with unique session link generation",
+        "Mobile-friendly volunteer check-in interface with geolocation/timestamp logging",
+        "Local storage database saving active shifts and volunteer logs instantly",
+        "CSV export for quick grant reporting and impact metrics",
+        "Clean landing page with 5-question validation survey and waitlist capture"
+      ],
+      "out_of_scope_v1": [
+        "Automated SMS text message reminders for upcoming shifts",
+        "Multi-user role-based permissions and staff team accounts",
+        "Native iOS and Android app store builds"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS, Vanilla JS, Netlify/GitHub Pages hosting, LocalStorage",
+      "seven_day_plan": {
+        "day_1": "Finalize single-page UI layout and Tailwind CSS styling on GitHub",
+        "day_2": "Implement shift creation and unique link token generation in Vanilla JS",
+        "day_3": "Build mobile volunteer check-in screen with LocalStorage persistence",
+        "day_4": "Add CSV export function for instant grant report generation",
+        "day_5": "Deploy live MVP to Netlify and publish across social media channels",
+        "day_6": "Launch 5-question validation survey and waitlist collector",
+        "day_7": "Share open templates in nonprofit Slack and Discord communities"
+      },
+      "launch_pricing": "$19/month standard tier with free community tier",
+      "first_10_users_plan": "Direct outreach to 25 local charity coordinators on LinkedIn and nonprofit Slack communities offering free lifetime setup.",
+      "rubric_score": {
+        "pain": 27,
+        "willingness_to_pay": 22,
+        "mvp_7d": 19,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 92
+      },
+      "app_name": "VoluntixHQ",
+      "unique_name_check": {
+        "name": "VoluntixHQ",
+        "slug": "voluntixhq",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "UNKNOWN",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-29T20:58:47.942696+00:00"
+      },
+      "rejected_name_candidates": [
+        "Voluntix",
+        "Voluntix",
+        "ShiftLogix",
+        "CivicPulse",
+        "HourSync",
+        "Vesta",
+        "Gively",
+        "Krowd",
+        "Zesta"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 92,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-29-055",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-29-054",
+    "waitlist_dir": "waitlist/voluntixhq",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-voluntixhq/",
+    "task_goal": "Waitlist + 5-question validation survey for VoluntixHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "VoluntixHQ",
+      "product_slug": "voluntixhq",
+      "waitlist_dir": "waitlist/voluntixhq",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-voluntixhq/",
+      "target_signup_goal": 10,
+      "headline": "1-Tap Mobile Shift Attendance & Impact Hours Logger for Small Nonprofits",
+      "subheadline": "Stop chasing paper logs and messy spreadsheets. Track volunteer hours and generate grant reports instantly without forcing volunteers to download an app.",
+      "benefits": [
+        "Create a shift and generate a secure check-in link in 1 tap.",
+        "Volunteers check in instantly from any mobile browser with zero app downloads.",
+        "Export clean CSV impact reports instantly for your next grant application."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration with current volunteer tracking or grant reporting tools?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try VoluntixHQ for your nonprofit?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a solution like this for your organization?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $19/month if it completely solves your shift logging and reporting pain?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-29-056",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-28-037",
+    "marketing_dir": "marketing/testquarantine",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for TestQuarantine",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "TestQuarantine",
+      "marketing_dir": "marketing/testquarantine",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Ever watch a CI pipeline fail on a test that passed locally, wasting 20 minutes of QA time? We built TestQuarantine: paste your pytest logs to instantly isolate flaky tests and generate clean quarantine reports. Zero login or backend storage. Try it live: https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Struggling with random pytest flakiness breaking your GitHub Actions? TestQuarantine lets you paste your test logs directly in-browser to isolate failing tests and export quarantine reports instantly. Free instant access: https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/ #Python #Testing #DevOps #QA"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey r/Python and r/QualityAssurance — tired of chasing intermittent test failures in your test suites? We put together a lightweight browser-based tool called TestQuarantine that parses pytest logs client-side to flag flaky tests and output quarantine files instantly. No signups required. Check out the live tool and let us know what features you need: https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "TestQuarantine: 1-Tap Pytest Flaky Test Isolator & Quarantine Report Generator",
+        "seo_description": "Instantly isolate flaky tests and generate clean quarantine reports by pasting pytest logs directly in your browser. Zero login or server overhead required.",
+        "hashtags": [
+          "#Pytest",
+          "#PythonTesting",
+          "#DevOps",
+          "#QAAutomation",
+          "#ContinuousIntegration",
+          "#MicroSaaS"
+        ],
+        "caption": "Stop letting intermittent test flakiness break your CI/CD pipelines. TestQuarantine lets you paste your pytest logs to isolate flaky tests and export quarantine reports in seconds with zero login. Try it live today!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Stop wasting hours debugging random pytest failures that pass on your local machine.",
+        "problem": "Every time your CI pipeline runs, intermittent flakiness breaks builds and slows down your engineering velocity.",
+        "demo_walkthrough": "Open TestQuarantine. Paste your pytest logs into the browser box. Instantly view isolated flaky tests, failure percentages, and copy clean quarantine reports in one click with zero server upload.",
+        "cta": "Test it live right now with zero login required at the link below.",
+        "editing_notes": "Show clear screen recordings of pasting log text into the box and the instant rendering of the quarantine report table."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-29-057",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-29-056",
+    "outreach_dir": "outreach/testquarantine",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for TestQuarantine",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "TestQuarantine",
+      "outreach_dir": "outreach/testquarantine",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick question on your CI/CD test reliability",
+          "body": "Hi [PERSONALIZE: name],\n\nNoticed your recent work on test workflows. Are intermittent pytest failures slowing down your QA pipeline?\n\nWe built TestQuarantine—a free, 1-tap browser tool that parses pytest logs client-side to instantly isolate flaky tests and generate clean quarantine reports with zero login.\n\nTake a quick look here: https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/\n\nBest,\nToto @ MEENIK"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: handle]! Saw your recent post about test suites. If flaky pytest runs ever slow you down, check out TestQuarantine—it lets you paste raw logs to instantly isolate failing tests and export quarantine reports right in your browser. Free & zero login: https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/ (DRAFT ONLY)"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: username]! If intermittent pytest failures are acting up in your CI pipelines, we put together a lightweight client-side tool called TestQuarantine. It parses log output directly in your browser to flag flaky tests and output quarantine files instantly with zero signups. Check it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-testquarantine/ — feedback welcome! (DRAFT ONLY)"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

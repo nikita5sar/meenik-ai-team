@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoluntixHQ — Waitlist & Validation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        accent: '#10b981',
+                        bgBase: '#f8fafc',
+                        textMain: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f8fafc] text-[#0f172a] antialiased min-h-screen flex flex-col justify-between font-sans">
+
+    <!-- Header -->
+    <header class="w-full py-6 px-6 border-b border-slate-200 bg-white shadow-xs">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-3 h-8 bg-[#0ea5e9] rounded-xs"></div>
+                <span class="text-xl font-bold tracking-tight text-[#0f172a]">VoluntixHQ</span>
+            </div>
+            <span class="text-xs font-medium px-3 py-1 bg-sky-50 text-[#0ea5e9] rounded-full border border-sky-100">Early Access Preview</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl w-full mx-auto px-4 py-10 flex-grow">
+        
+        <!-- Hero / Value Prop Card -->
+        <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-8 mb-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-[#0ea5e9]"></div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-3">
+                1-Tap Mobile Shift Attendance & Impact Hours Logger for Small Nonprofits
+            </h1>
+            <p class="text-slate-600 text-base leading-relaxed mb-6">
+                Stop chasing paper logs and messy spreadsheets. Track volunteer hours and generate grant reports instantly without forcing volunteers to download an app.
+            </p>
+            
+            <!-- Benefit Bullets -->
+            <div class="space-y-3 pt-4 border-t border-slate-100">
+                <div class="flex items-start space-x-3">
+                    <div class="w-5 h-5 rounded-full bg-emerald-50 text-[#10b981] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</div>
+                    <p class="text-sm text-slate-700">Create a shift and generate a secure check-in link in 1 tap.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="w-5 h-5 rounded-full bg-emerald-50 text-[#10b981] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</div>
+                    <p class="text-sm text-slate-700">Volunteers check in instantly from any mobile browser with zero app downloads.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="w-5 h-5 rounded-full bg-emerald-50 text-[#10b981] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</div>
+                    <p class="text-sm text-slate-700">Export clean CSV impact reports instantly for your next grant application.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Waitlist & Survey Form Card -->
+        <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-[#10b981]"></div>
+            
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-[#0f172a]">Join the Early Access Waitlist</h2>
+                <p class="text-sm text-slate-500 mt-1">Help us shape VoluntixHQ by answering 5 quick validation questions below.</p>
+            </div>
+
+            <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="space-y-6">
+                <!-- Formspree / FormSubmit Subject override -->
+                <input type="hidden" name="_subject" value="New Waitlist Signup — VoluntixHQ">
+
+                <!-- Contact Section -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Your Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent" placeholder="Sarah Jenkins">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Work Email <span class="text-red-500">*</span></label>
+                        <input type="email" name="email" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent" placeholder="sarah@communitycare.org">
+                    </div>
+                </div>
+
+                <hr class="border-slate-100 my-4">
+
+                <!-- Q1 -->
+                <div>
+                    <label class="block text-sm font-semibold text-[#0f172a] mb-1">1. What is your biggest frustration with current volunteer tracking or grant reporting tools? <span class="text-red-500">*</span></label>
+                    <textarea name="q1_current_problem" required rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent" placeholder="E.g., volunteers forget to sign paper sheets, manual entry takes hours..."></textarea>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                    <label class="block text-sm font-semibold text-[#0f172a] mb-1">2. Why do you want to try VoluntixHQ for your nonprofit? <span class="text-red-500">*</span></label>
+                    <textarea name="q2_why_our_app" required rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent" placeholder="E.g., need instant QR check-ins for our weekly food drives..."></textarea>
+                </div>
+
+                <!-- Q3 -->
+                <div>
+                    <label class="block text-sm font-semibold text-[#0f172a] mb-1">3. How soon do you need a solution like this for your organization? <span class="text-red-500">*</span></label>
+                    <select name="q3_timeline" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent">
+                        <option value="">Select timeline...</option>
+                        <option value="This week">This week</option>
+                        <option value="Within 2 weeks">Within 2 weeks</option>
+                        <option value="Within 1 month">Within 1 month</option>
+                        <option value="Just exploring">Just exploring</option>
+                    </select>
+                </div>
+
+                <!-- Q4 -->
+                <div>
+                    <label class="block text-sm font-semibold text-[#0f172a] mb-1">4. Would you be willing to pay $19/month if it completely solves your shift logging and reporting pain? <span class="text-red-500">*</span></label>
+                    <select name="q4_willing_to_pay" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent">
+                        <option value="">Select payment preference...</option>
+                        <option value="Yes monthly">Yes monthly ($19/mo)</option>
+                        <option value="Yes one-time">Yes one-time</option>
+                        <option value="Maybe after free trial">Maybe after free trial</option>
+                        <option value="Only free">Only free</option>
+                    </select>
+                </div>
+
+                <!-- Q5 -->
+                <div>
+                    <label class="block text-sm font-semibold text-[#0f172a] mb-1">5. What is the #1 must-have feature you want on Day 1?</label>
+                    <input type="text" name="q5_must_have_feature" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] focus:border-transparent" placeholder="E.g., CSV export, geolocation check-in, etc.">
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-3 px-4 bg-[#0ea5e9] hover:bg-sky-600 text-white font-semibold rounded-lg shadow-xs transition duration-200 text-sm">
+                        Secure My Early Access Spot
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success State Box (Hidden by default) -->
+            <div id="success-message" class="hidden text-center py-8">
+                <div class="w-12 h-12 bg-emerald-100 text-[#10b981] rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">✓</div>
+                <h3 class="text-xl font-bold text-[#0f172a] mb-2">You're on the waitlist!</h3>
+                <p class="text-sm text-slate-600 max-w-md mx-auto">
+                    Thank you for your feedback. We're rolling out VoluntixHQ access in cohorts. We'll email your login link as soon as your spot opens up.
+                </p>
+                <div id="demo-counter" class="mt-6 text-xs text-slate-400 font-mono">(Demo Preview Count: 0 signups recorded locally)</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white mt-10">
+        <p>© 2026 VoluntixHQ. Zero-investment MVP initiative built with clean web standards.</p>
+    </footer>
+
+    <!-- Safe Interception Script -->
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successMessage = document.getElementById('success-message');
+        const demoCounter = document.getElementById('demo-counter');
+
+        form.addEventListener('submit', function(e) {
+            const actionAttr = form.getAttribute('action');
+            
+            // If action is still demo placeholder, intercept cleanly
+            if (!actionAttr || actionAttr === 'https://formspree.io/f/maejanak' || actionAttr.includes('FORM_ENDPOINT')) {
+                e.preventDefault();
+                
+                // Collect form data
+                const formData = new FormData(form);
+                const dataObj = {};
+                formData.forEach((value, key) => dataObj[key] = value);
+                dataObj.timestamp = new Date().toISOString();
+
+                // Save to localStorage
+                let submissions = JSON.parse(localStorage.getItem('voluntixhq_waitlist') || '[]');
+                submissions.push(dataObj);
+                localStorage.setItem('voluntixhq_waitlist', JSON.stringify(submissions));
+
+                // Update local counter
+                const count = submissions.length;
+                demoCounter.textContent = `(Demo Preview Count: ${count} signup${count > 1 ? 's' : ''} recorded locally)`;
+
+                // Hide form, show success
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+            }
+            // Otherwise, allows normal form POST (e.g. Formspree/FormSubmit)
+        });
+    </script>
+</body>
+</html>
