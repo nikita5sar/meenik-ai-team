@@ -2,66 +2,66 @@
 **Format:** 9:16 Vertical (YouTube Shorts / Reels) | **Duration:** 45s
 
 ## Concept
-9:16 Vertical Micro-SaaS Demo showcasing instant AI interview scoring with zero login.
+9:16 Vertical Product Walkthrough demonstrating live speech analysis, filler word detection, and instant scorecard generation without login.
 
 ## Full Voiceover Script
-Ever wonder why you sound nervous on high-stakes interview calls? Most candidates lose offers in the first thirty seconds due to filler words and rambling. With InterviewSprint, you can test your answer in thirty seconds with zero login. Just pick your role, speak your answer into your mic, and instantly get a clarity score, color-coded heatmap of your fillers, and a strong professional rewrite. Try it live today.
+Ever feel like you talk too fast during technical interviews? Without instant feedback, it's impossible to fix. That's why we built InterviewSprint. Open the mobile web app, hit start, and speak your answer. It instantly transcribes your voice, flags every filler word in red, and calculates your exact speaking pace. No logins, no database overhead—just pure, instant readiness feedback. Try the live link in our bio today.
 
 ## Character Sheet (Brand-Safe)
 ### Use These Characters:
-- Friendly, realistic, professional software engineer or job seeker in business casual attire
-- Clear, confident speaking tone
-- Direct engagement with mobile phone screen showing live browser UI
+- Friendly, relatable software developer or job seeker in professional casual attire
+- Calm, encouraging, and clear speaking voice
+- Clean, well-lit desktop or mobile workspace background
 ### DO NOT Use:
-- Misleading or exaggerated reactions
-- Fake earnings claims or unrealistic job offer guarantees
-- Aggressive or overly dramatic acting
+- Misleading claims about guaranteed job placement
+- Aggressive sales pressure or fake countdown timers
+- Derogatory or stressful interview portrayals
 
 ## Shot-by-Shot Edit Timeline (Captions, Beats & Sounds)
 
-### 00:00-00:03
-- **Visual:** Split-screen: Frustrated candidate on left, glowing mobile phone UI on right.
-- **Spoken Line:** Ever wonder why you sound nervous on high-stakes interview calls?
-- **Caption On-Screen:** Why you sound nervous on calls
-- **Beat / Transition Cue:** Hard cut on beat 1
-- **SFX / Sound Cue:** Subtle UI pop sound
+### 00:00-00:05
+- **Visual:** Close-up of stressed job seeker looking at screen, then transition to clean mobile UI of InterviewSprint.
+- **Spoken Line:** Ever feel like you talk too fast during technical interviews?
+- **Caption On-Screen:** Struggling with interview filler words?
+- **Beat / Transition Cue:** Snappy cut on beat 1
+- **SFX / Sound Cue:** Subtle UI soft click
 
-### 00:03-00:09
-- **Visual:** Close-up of InterviewSprint role selection pills (Software Engineer | Product | General).
-- **Spoken Line:** Most candidates lose offers in the first thirty seconds due to filler words and rambling.
-- **Caption On-Screen:** Stop rambling in 30s
-- **Beat / Transition Cue:** Quick zoom transition
-- **SFX / Sound Cue:** Whoosh transition
+### 00:05-00:15
+- **Visual:** User tapping 'Start Practice' on the 1-screen mobile web app.
+- **Spoken Line:** Without instant feedback, it's impossible to fix. That's why we built InterviewSprint.
+- **Caption On-Screen:** Meet InterviewSprint (1-Screen Web App)
+- **Beat / Transition Cue:** Smooth slide transition
+- **SFX / Sound Cue:** Clean digital chime
 
-### 00:09-00:20
-- **Visual:** User tapping 'Start 30s Mic Check' with active countdown ring and live speech transcript preview.
-- **Spoken Line:** With InterviewSprint, you can test your answer in thirty seconds with zero login.
-- **Caption On-Screen:** Zero login • 30s Mic Check
-- **Beat / Transition Cue:** Smooth slide right
-- **SFX / Sound Cue:** Microphone click
+### 00:15-00:30
+- **Visual:** Live screen recording of speech recognition transcribing words with red highlights on filler words ('um', 'like').
+- **Spoken Line:** Open the mobile web app, hit start, and speak your answer. It instantly transcribes your voice and flags every filler word.
+- **Caption On-Screen:** Real-time WPM & Filler Word Heatmap
+- **Beat / Transition Cue:** Fast whip pan
+- **SFX / Sound Cue:** Keyboard tap sfx
 
-### 00:20-00:35
-- **Visual:** Instant display of Clarity Score (82/100), WPM pace meter, and color-coded transcript heatmap.
-- **Spoken Line:** Just pick your role, speak your answer into your mic, and instantly get a clarity score, color-coded heatmap of your fillers, and a strong professional rewrite.
-- **Caption On-Screen:** Instant Score & Filler Heatmap
-- **Beat / Transition Cue:** Fast snap cut
-- **SFX / Sound Cue:** Success chime
+### 00:30-00:40
+- **Visual:** Displaying the generated PNG scorecard and tapping 'Export Scorecard'.
+- **Spoken Line:** No logins, no database overhead—just pure, instant readiness feedback.
+- **Caption On-Screen:** Instant PNG Scorecard Export
+- **Beat / Transition Cue:** Zoom in on scorecard
+- **SFX / Sound Cue:** Success bell chime
 
-### 00:35-00:45
-- **Visual:** Clean CTA overlay showing live link and founding member waitlist modal button.
-- **Spoken Line:** Try it live today.
-- **Caption On-Screen:** Try InterviewSprint Live!
-- **Beat / Transition Cue:** Fade to brand slate
-- **SFX / Sound Cue:** Soft ambient synth chord
+### 00:40-00:45
+- **Visual:** Call-to-action screen showing Netlify URL and waitlist signup box.
+- **Spoken Line:** Try the live link in our bio today.
+- **Caption On-Screen:** Try Free on Netlify — No Login Required
+- **Beat / Transition Cue:** Fade to black
+- **SFX / Sound Cue:** Soft ambient outro chord
 
 ## 100% Copyright-Safe Original Audio Blueprint
-- **Tempo:** 110 BPM | **Mood:** Confident, focused, modern tech upbeat ambient
-- **Original Sound Recipe:** Clean lo-fi house beat with soft warm synth pads, gentle rhythmic pluck arpeggio, and zero vocals.
-- **SFX List:** Soft digital tap, Whoosh transition, Gentle success chime, Keyboard typing click
+- **Tempo:** 110 BPM | **Mood:** Confident, focused, optimistic lo-fi electronic beat
+- **Original Sound Recipe:** Warm analog synth pad at 110 BPM with a crisp rhythmic percussion loop and gentle filtered bassline.
+- **SFX List:** Soft digital tap, Success chime, Subtle keyboard keystroke
 - **Source Rule:** 100% original / YouTube Audio Library / CC0 royalty-free ONLY
 
 ## Copyright & Safety Verification
-- [x] 100% original synthesized audio stem recipe
-- [x] Zero copyrighted music or unlicensed samples
-- [x] No watermarked stock video or copyrighted brand logos
-- [x] Strict adherence to professional and respectful brand guidelines
+- [x] No copyrighted music used; 100% original lo-fi synth bed.
+- [x] No unlicensed third-party video clips or stock watermarks.
+- [x] No trademarked logos or brand assets misused.
+- [x] All demonstrations feature genuine live UI of InterviewSprint.

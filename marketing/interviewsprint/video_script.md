@@ -1,11 +1,11 @@
 # Short Video Script (45s) — InterviewSprint
 
-**Hook (0-3s):** Why you sound nervous on calls—and how to fix it in 30 seconds.
+**Hook (0-3s):** Ever rewatch an interview recording and realize half your sentence was filled with 'ums' and rambling?
 
-**Problem:** Stop losing job offers because of hidden filler words, rambling, and poor pacing during tough interview questions.
+**Problem:** Practicing mock interviews without real-time feedback leaves you guessing why you didn't pass the recruiter screen.
 
-**Dashboard / Live Demo Walkthrough:** Watch InterviewSprint in action: tap your role, hit 'Start 30s Mic Check', speak your answer, and instantly get your clarity score, color-coded heatmap, and a polished rewrite.
+**Dashboard / Live Demo Walkthrough:** Meet InterviewSprint. Open the 1-screen web app, hit record, and speak your answer. The built-in speech analyzer instantly calculates your WPM, highlights filler words in red, and generates a clean scorecard you can download instantly.
 
-**CTA:** Test your interview readiness right now with zero login at the link below!
+**CTA:** Test your interview readiness right now on Netlify with zero login required, and join our founding member waitlist!
 
-**Editing Notes:** Fast-paced screen recording showing the 30s countdown ring, live transcript preview, and the instant amber/red heatmap score card generation.
+**Editing Notes:** Show mobile screen recording of the live app. Zoom in on the real-time filler word counter and the color-coded transcript heatmap.

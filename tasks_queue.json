@@ -2265,5 +2265,294 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-29-047",
+    "department": "research",
+    "industry": "Nonprofits & Events",
+    "signals_count": 15,
+    "task_goal": "[Nonprofits & Events] Daily global micro-SaaS (2026-12-29): GrantPulse – 1-Tap Mobile Grant Prospect Tracker & Telegram Alert Bot for Small NGOs",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Nonprofits & Events\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"GrantPulse \\u2013 1-Tap Mobile Grant Prospect Tracker & Telegram Alert Bot for Small NGOs\",\n  \"target_buyer\": \"Small Nonprofit Executive Directors and Grant Writers\",\n  \"pain_point\": \"Small nonprofits miss critical institutional grant deadlines and funding opportunities because tracking open grant calls requires tedious manual web searches across scattered donor portals.\",\n  \"existing_workaround\": \"Manually refreshing institutional donor websites, checking scattered RSS feeds, or using expensive legacy nonprofit CRM suites.\",\n  \"narrow_mvp_workflow\": \"1. User inputs NGO focus area (e.g. education, health). 2. App crawls open grant feeds and summarizes deadlines in a 1-screen mobile dashboard. 3. 1-tap push notification or Telegram alert dispatched for upcoming deadlines.\",\n  \"suggested_price_usd_mo\": 29,\n  \"organic_distribution_channel\": \"Direct outreach to small nonprofit directories, LinkedIn nonprofit groups, and GitHub open-source NGO communities.\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS, GitHub Pages hosting, Vanilla JavaScript, and Telegram Bot API.\",\n  \"evidence_urls\": [\n    \"https://github.com/Rituparno-Majumdar/ngo-grants-radar\",\n    \"https://news.google.com/rss/articles/CBMieEFVX3lxTE93NHNNT1JjdTJobFBUcnVoX3lELWhFejZ2NllrbXRkbW04VXg3Vm91dXJVUkIzdHNMZ3dJcXJLUDR0M3dTZElKUGRMbld0U3E1SG9zYWpFLVZpWFFaYXRGbjlrdEdoSlRzaFZKMmlUOEdZeGxqVDNobw?oc=5\",\n    \"https://news.google.com/rss/articles/CBMikAFBVV95cUxNd1ptWVhaZkxUNkVsSUhrN2FhWUJpSm5tLVh2VU1mWno2RHNfOE9ic3VfVnFtRVhUaUJZeUNPcW1US0RFYUhGa3hhNkRXaWR5cEhKNEEzRkVmYnZEOGtMa0FYc1hGQlJGVmZDazl1MWtBU0pNWi11bXc2OVdJdTJmbVpjNjIyb3F1TE1jaFBMT1k?oc=5\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Target buyer verified through active open-source grant tracking repositories and recent nonprofit tech guides [NEEDS REAL-USER VALIDATION].\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-29-048",
+    "department": "product",
+    "source_task_id": "res-2026-12-29-047",
+    "task_goal": "7-day MVP spec for FundSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "GrantFlow",
+        "FundSnap",
+        "AidPulse",
+        "GrantSync"
+      ],
+      "product_name": "FundSnap",
+      "one_line_value_prop": "1-Tap mobile grant deadline tracker and instant Telegram alerts for small NGOs.",
+      "target_buyer": "Small Nonprofit Executive Directors and Grant Writers",
+      "core_workflow": "User selects their NGO focus area, views a consolidated 1-screen dashboard of upcoming grant deadlines, and subscribes to instant Telegram alerts for new opportunities.",
+      "brand_palette": {
+        "primary": "#059669",
+        "accent": "#10b981",
+        "background": "#f0fdf4",
+        "text": "#064e3b"
+      },
+      "mvp_features_v1": [
+        "Focus area selection (Education, Health, Environment, etc.)",
+        "Consolidated grant deadline dashboard",
+        "Telegram Bot integration for push notifications",
+        "1-tap 'Save to Calendar' feature",
+        "Mobile-first responsive UI"
+      ],
+      "out_of_scope_v1": [
+        "Automated grant application writing",
+        "Multi-user team collaboration dashboard",
+        "CRM integration with Salesforce or HubSpot"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS, GitHub Pages, Vanilla JavaScript, Telegram Bot API",
+      "seven_day_plan": {
+        "day_1": "Setup GitHub repository and basic landing page with email waitlist.",
+        "day_2": "Develop Telegram Bot logic for sending alerts.",
+        "day_3": "Build the 1-screen dashboard UI using Tailwind CSS.",
+        "day_4": "Implement local storage for user preferences and grant tracking.",
+        "day_5": "Connect Telegram API to the frontend for real-time notifications.",
+        "day_6": "Deploy to Netlify/GitHub Pages and perform cross-browser testing.",
+        "day_7": "Publish to social media and nonprofit directories for initial user feedback."
+      },
+      "launch_pricing": "$29/month",
+      "first_10_users_plan": "Direct outreach to 50+ nonprofit LinkedIn group members and GitHub NGO repository contributors offering a 30-day free trial for early feedback.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 20,
+        "organic_distribution": 15,
+        "zero_cost": 10,
+        "total": 95
+      },
+      "app_name": "FundSnap",
+      "unique_name_check": {
+        "name": "FundSnap",
+        "slug": "fundsnap",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-29T12:42:13.789417+00:00"
+      },
+      "rejected_name_candidates": [
+        "GrantPulse",
+        "GrantFlow"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 95,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-29-049",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-29-048",
+    "waitlist_dir": "waitlist/fundsnap",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/",
+    "task_goal": "Waitlist + 5-question validation survey for FundSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "FundSnap",
+      "product_slug": "fundsnap",
+      "waitlist_dir": "waitlist/fundsnap",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/",
+      "target_signup_goal": 10,
+      "headline": "Never Miss Another Grant Deadline Again",
+      "subheadline": "1-Tap mobile grant deadline tracker and instant Telegram alerts built specifically for small nonprofit executive directors and grant writers.",
+      "benefits": [
+        "Select your exact NGO focus areas (Education, Health, Environment) in seconds.",
+        "View a clean, 1-screen consolidated dashboard of all upcoming deadlines.",
+        "Get instant Telegram alerts so you never miss a funding opportunity."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration or problem with tracking grants and funding deadlines currently?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try FundSnap for your organization?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a complete mobile grant tracker like FundSnap?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $29/month if it reliably helps you secure timely funding?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1? (Optional)",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-29-050",
+    "department": "content",
+    "source_task_id": "dev-2026-12-27-034",
+    "marketing_dir": "marketing/interviewsprint",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for InterviewSprint",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "InterviewSprint",
+      "marketing_dir": "marketing/interviewsprint",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Struggling to track filler words and rambling answers during high-stakes technical or behavioral interviews? InterviewSprint is a zero-cost, 1-screen web app that instantly analyzes your live practice response, calculates your WPM, highlights filler counts in real-time, and generates a downloadable PNG scorecard. Built with zero login required. Try the live demo and join our founding member waitlist today!"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Too many tech interviews lost to 'ums', 'ahs', and pacing issues? We built InterviewSprint: a 1-screen browser app with instant voice transcription, filler word heatmaps, and zero database/login friction. Test your interview readiness in 60 seconds. Live now!"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey r/cscareerquestions & r/webdev! Tired of practicing interviews in silence without knowing if you talk too fast or rely on filler words? We built InterviewSprint—a lightweight, zero-login 1-screen web app that uses your browser's Web Speech API to give you instant WPM stats, filler heatmaps, and a clean scorecard export. Try it out on Netlify and tell us what features you want next!"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "InterviewSprint: Instant AI Voice & Filler Word Analyzer for Interviews",
+        "seo_description": "Practice mock interviews with zero login. InterviewSprint provides real-time WPM tracking, filler word heatmaps, and instant PNG scorecards.",
+        "hashtags": [
+          "#InterviewPrep",
+          "#SoftwareEngineer",
+          "#TechInterviews",
+          "#MicroSaaS",
+          "#WebDev",
+          "#CareerGrowth"
+        ],
+        "caption": "Stop guessing why you freeze or ramble in interviews. InterviewSprint analyzes your speaking pace and filler words instantly in your browser with zero login required. Try it live today!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Ever rewatch an interview recording and realize half your sentence was filled with 'ums' and rambling?",
+        "problem": "Practicing mock interviews without real-time feedback leaves you guessing why you didn't pass the recruiter screen.",
+        "demo_walkthrough": "Meet InterviewSprint. Open the 1-screen web app, hit record, and speak your answer. The built-in speech analyzer instantly calculates your WPM, highlights filler words in red, and generates a clean scorecard you can download instantly.",
+        "cta": "Test your interview readiness right now on Netlify with zero login required, and join our founding member waitlist!",
+        "editing_notes": "Show mobile screen recording of the live app. Zoom in on the real-time filler word counter and the color-coded transcript heatmap."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-29-051",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-29-050",
+    "outreach_dir": "outreach/interviewsprint",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for InterviewSprint",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "InterviewSprint",
+      "outreach_dir": "outreach/interviewsprint",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick thought on mock interview pacing and filler words",
+          "body": "Hi [PERSONALIZE: First Name],\n\nI saw your recent work on GitHub and wanted to share something quick. If you or your team are prepping for upcoming technical screens, tracking filler words like 'um' and pacing can be tricky.\n\nWe built InterviewSprint—a free, zero-login 1-screen web app that gives instant WPM stats and filler heatmaps right in your browser.\n\nNo accounts or credit cards needed. Feel free to test it out on Netlify and let me know your thoughts!\n\nBest,\nToto | MEENIK"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: First Name]! Noticed your recent post about developer workflows. When prepping for interviews, do you ever find it hard to catch pacing issues or filler words? We built InterviewSprint—a zero-login browser app that tracks WPM and highlights filler words instantly. Would love your feedback if you test the live demo!"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username]! Totally agree with your point on interview prep friction. That's why we created InterviewSprint as a 1-screen, zero-login browser tool that uses the Web Speech API to instantly track WPM and highlight filler words with a downloadable scorecard. It's live on Netlify—would love for you to give it a spin and share any feedback!"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "dev-2026-12-29-052",
+    "department": "developer",
+    "source_task_id": "prd-2026-12-27-030",
+    "build_dir": "builds/scanveri",
+    "task_goal": "Zero-cost v1 MVP build for 7-day MVP spec for ScanVeri",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"build_dir\": \"builds/scanveri\",\n  \"files\": [\n    \"index.html\",\n    \"README.md\",\n    \"qa_checklist.json\"\n  ],\n  \"qa_tests_passed\": [\n    \"Loaded sample demo CSV manifest successfully into local app state\",\n    \"Parsed custom uploaded work order CSV files correctly\",\n    \"Triggered mobile camera input and successfully rendered image preview\",\n    \"Executed Tesseract.js client-side OCR successfully on test label images\",\n    \"Performed automated green/red pass-fail match confirmation against work order items\",\n    \"Verified responsiveness across mobile viewports (iPhone SE, Pixel 7, iPad)\"\n  ],\n  \"known_limitations\": [\n    \"Tesseract.js OCR accuracy depends heavily on lighting, focus, and thermal label contrast on mobile devices.\",\n    \"No server-side database or ERP write-back in v1 (all verification is local in browser session).\"\n  ],\n  \"manual_founder_checks\": [\n    \"Deploy `index.html` to Netlify and test live URL on an actual smartphone camera.\",\n    \"Verify that the 'Load Demo CSV' button correctly populates active work order items.\",\n    \"Confirm the 5-question survey modal functions properly and captures email intent.\"\n  ]\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

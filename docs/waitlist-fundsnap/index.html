@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FundSnap — Mobile Grant Deadline Tracker & Telegram Alerts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #059669;
+            --accent: #10b981;
+            --bg: #f0fdf4;
+            --text: #064e3b;
+        }
+    </style>
+</head>
+<body class="bg-[#f0fdf4] text-[#064e3b] font-sans antialiased min-h-screen flex flex-col justify-between">
+    <header class="w-full max-w-3xl mx-auto px-4 pt-8 pb-4">
+        <div class="flex items-center justify-between">
+            <span class="text-xl font-bold tracking-tight text-[#059669]">FundSnap</span>
+            <span class="text-xs font-semibold px-2.5 py-1 bg-emerald-100 text-[#059669] rounded-full">Early Access Waitlist</span>
+        </div>
+    </header>
+
+    <main class="w-full max-w-2xl mx-auto px-4 py-6 flex-grow">
+        <!-- Hero Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 mb-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#059669]"></div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 mb-3">
+                Never Miss Another Grant Deadline Again
+            </h1>
+            <p class="text-lg text-gray-600 mb-6">
+                1-Tap mobile grant deadline tracker and instant Telegram alerts built specifically for small nonprofit executive directors and grant writers.
+            </p>
+
+            <!-- Benefits -->
+            <div class="space-y-3 pt-2 border-t border-gray-100">
+                <div class="flex items-start gap-3">
+                    <span class="text-[#059669] font-bold mt-0.5">✓</span>
+                    <p class="text-sm text-gray-700">Select your exact NGO focus areas (Education, Health, Environment) in seconds.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-[#059669] font-bold mt-0.5">✓</span>
+                    <p class="text-sm text-gray-700">View a clean, 1-screen consolidated dashboard of all upcoming deadlines.</p>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="text-[#059669] font-bold mt-0.5">✓</span>
+                    <p class="text-sm text-gray-700">Get instant Telegram alerts so you never miss a funding opportunity.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Survey & Waitlist Form Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#10b981]"></div>
+            <h2 class="text-xl font-bold text-gray-900 mb-2">Join the Early Access Waitlist</h2>
+            <p class="text-sm text-gray-600 mb-6">Help us shape the product by answering 5 quick questions below.</p>
+
+            <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="space-y-6">
+                <input type="hidden" name="_subject" value="New Waitlist Signup — FundSnap">
+
+                <!-- Contact Info -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Your Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" required placeholder="Jane Doe" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#059669] focus:border-[#059669] text-sm outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Email Address <span class="text-red-500">*</span></label>
+                        <input type="email" name="email" required placeholder="jane@nonprofit.org" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#059669] focus:border-[#059669] text-sm outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Q1 -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">1. Biggest problem with current/existing apps or tools? <span class="text-red-500">*</span></label>
+                    <textarea name="q1_current_problem" rows="2" required placeholder="Spreadsheets are hard to update on mobile..." class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#059669] focus:border-[#059669] text-sm outline-none transition"></textarea>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">2. Why do you want to try our app? <span class="text-red-500">*</span></label>
+                    <textarea name="q2_why_our_app" rows="2" required placeholder="We miss deadlines because alerts aren't instant..." class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#059669] focus:border-[#059669] text-sm outline-none transition"></textarea>
+                </div>
+
+                <!-- Q3 -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">3. How soon do you need the complete app? <span class="text-red-500">*</span></label>
+                    <select name="q3_timeline" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#059669] focus:border-[#059669] text-sm outline-none transition bg-white">
+                        <option value="">Select timeline...</option>
+                        <option value="This week">This week</option>
+                        <option value="Within 2 weeks">Within 2 weeks</option>
+                        <option value="Within 1 month">Within 1 month</option>
+                        <option value="Just exploring">Just exploring</option>
+                    </select>
+                </div>
+
+                <!-- Q4 -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">4. Would you be willing to pay if it solves your problem? <span class="text-red-500">*</span></label>
+                    <select name="q4_willing_to_pay" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#059669] focus:border-[#059669] text-sm outline-none transition bg-white">
+                        <option value="">Select pricing option...</option>
+                        <option value="Yes monthly">Yes monthly ($29/mo)</option>
+                        <option value="Yes one-time">Yes one-time</option>
+                        <option value="Maybe after free trial">Maybe after free trial</option>
+                        <option value="Only free">Only free</option>
+                    </select>
+                </div>
+
+                <!-- Q5 -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">5. #1 must-have feature you want on Day 1?</label>
+                    <input type="text" name="q5_must_have_feature" placeholder="Telegram push notification bot" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#059669] focus:border-[#059669] text-sm outline-none transition">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-3 px-6 bg-[#059669] hover:bg-[#047857] text-white font-semibold rounded-xl shadow-md transition duration-200">
+                    Secure My Early Access
+                </button>
+            </form>
+
+            <!-- Success State Container -->
+            <div id="success-message" class="hidden text-center py-8">
+                <div class="w-12 h-12 bg-emerald-100 text-[#059669] rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">✓</div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">You're on the list!</h3>
+                <p class="text-gray-600 mb-4">Thank you for helping us validate FundSnap. We'll email you as soon as early access opens.</p>
+                <p class="text-xs text-emerald-700 font-medium" id="demo-counter">(Demo Preview Count: 1 signup recorded locally)</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full max-w-3xl mx-auto px-4 py-6 text-center text-xs text-gray-500">
+        &copy; 2026 FundSnap. Built with MEENIK AI SaaS Venture Studio.
+    </footer>
+
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successMessage = document.getElementById('success-message');
+        const demoCounter = document.getElementById('demo-counter');
+
+        form.addEventListener('submit', function(e) {
+            const action = form.getAttribute('action');
+            if (action === 'https://formspree.io/f/maejanak' || !action) {
+                e.preventDefault();
+                
+                // Save locally for demo preview
+                const formData = new FormData(form);
+                const data = {};
+                formData.forEach((value, key) => data[key] = value);
+                
+                let signups = JSON.parse(localStorage.getItem('fundsnap_waitlist') || '[]');
+                signups.push(data);
+                localStorage.setItem('fundsnap_waitlist', JSON.stringify(signups));
+                
+                demoCounter.textContent = `(Demo Preview Count: ${signups.length} signup${signups.length > 1 ? 's' : ''} recorded locally)`;
+                
+                form.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

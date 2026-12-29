@@ -506,5 +506,57 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-28T23:31:46.742265+00:00"
+  },
+  {
+    "name": "GrantPulse",
+    "slug": "grantpulse",
+    "is_unique": false,
+    "conflicts": [
+      "Domain grantpulse.com already resolves online",
+      "GitHub repo collision: jamailserio/grantpulse, khushipatil1523/grantpulse"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-29T12:42:11.463063+00:00"
+  },
+  {
+    "name": "GrantFlow",
+    "slug": "grantflow",
+    "is_unique": false,
+    "conflicts": [
+      "Domain grantflow.com already resolves online",
+      "GitHub repo collision: grantflow-ai/grantflow, vikd1000/grantflow",
+      "Show HN mention: Show HN: GrantFlow (FastAPI and LangGraph) for donor-aligned"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "TAKEN"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-29T12:42:13.033702+00:00"
+  },
+  {
+    "name": "FundSnap",
+    "slug": "fundsnap",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-29T12:42:13.789417+00:00"
   }
 ]

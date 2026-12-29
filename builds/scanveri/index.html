@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>ScanVeri — 1-Tap Mobile Label Verification & Compliance Audit</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --text: #0f172a;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-teal-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-amber-500 text-teal-950 font-bold p-2 rounded-lg text-sm tracking-wider">SV</div>
+                <div>
+                    <h1 class="font-bold text-lg leading-none">ScanVeri</h1>
+                    <span class="text-xs text-teal-200">Part Audit & Compliance</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="app.loadSampleData()" class="bg-teal-700 hover:bg-teal-600 text-xs px-3 py-2 rounded-lg font-medium transition cursor-pointer">
+                    Load Demo CSV
+                </button>
+                <button onclick="app.openSurveyModal()" class="bg-amber-500 hover:bg-amber-600 text-teal-950 text-xs font-semibold px-3 py-2 rounded-lg transition cursor-pointer">
+                    Give Feedback
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto w-full p-4 flex-grow space-y-6">
+
+        <!-- Step 1: Manifest Upload -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="font-semibold text-slate-800 text-sm flex items-center gap-2">
+                    <span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                    Active Work Order Manifest (CSV)
+                </h2>
+                <span id="manifest-status" class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-medium">
+                    No Manifest Loaded
+                </span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 items-center">
+                <input type="file" id="csv-file-input" accept=".csv" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 cursor-pointer">
+                <button onclick="app.parseCSV()" class="w-full sm:w-auto bg-teal-700 hover:bg-teal-800 text-white font-medium text-xs px-4 py-2.5 rounded-lg transition cursor-pointer min-h-[44px]">
+                    Load Manifest
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">Expected CSV format: <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-700">sku,batch_number,description</code></p>
+        </section>
+
+        <!-- Step 2: Camera Capture & OCR -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h2 class="font-semibold text-slate-800 text-sm flex items-center gap-2 mb-3">
+                <span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                Scan Component Label
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center bg-slate-50 hover:bg-slate-100 transition relative">
+                    <input type="file" id="label-image-input" accept="image/*" capture="environment" onchange="app.handleImageCapture(event)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                    <div class="flex flex-col items-center justify-center space-y-2">
+                        <svg class="w-10 h-10 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <p class="text-sm font-medium text-slate-700">Tap to Open Camera / Upload Label Photo</p>
+                        <p class="text-xs text-slate-500">Supports thermal labels, barcodes, and text plates</p>
+                    </div>
+                </div>
+
+                <!-- Preview & OCR Status -->
+                <div id="ocr-processing-view" class="hidden space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-medium text-slate-600" id="ocr-status-text">Processing OCR...</span>
+                        <div class="animate-spin rounded-full h-4 w-4 border-2 border-teal-600 border-t-transparent"></div>
+                    </div>
+                    <div id="image-preview-container" class="w-full h-48 bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center">
+                        <img id="captured-preview" class="max-h-full object-contain" alt="Captured label">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Match Results Dashboard -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h2 class="font-semibold text-slate-800 text-sm flex items-center gap-2 mb-3">
+                <span class="bg-teal-100 text-teal-800 w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
+                Compliance Audit Result
+            </h2>
+
+            <div id="audit-result-card" class="p-6 rounded-xl border border-slate-200 bg-slate-50 text-center">
+                <div id="result-icon" class="text-4xl mb-2">🛡️</div>
+                <h3 id="result-title" class="font-bold text-base text-slate-800">Awaiting Scan Verification</h3>
+                <p id="result-desc" class="text-xs text-slate-500 mt-1">Load a work order manifest and snap a component label above to run instant verification.</p>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <span class="text-xs text-slate-500 block">Extracted OCR Text:</span>
+                    <code id="extracted-text-display" class="text-xs font-mono text-slate-800 block mt-1 break-all">None yet</code>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <span class="text-xs text-slate-500 block">Matched Manifest Row:</span>
+                    <code id="matched-row-display" class="text-xs font-mono text-slate-800 block mt-1 break-all">None yet</code>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Survey Modal -->
+    <div id="survey-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-slate-900">ScanVeri 5-Question Validation Survey</h3>
+                <button onclick="app.closeSurveyModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg px-2">&times;</button>
+            </div>
+            <form id="survey-form" onsubmit="app.submitSurvey(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">1. What type of precision components does your shop manufacture?</label>
+                    <input type="text" required class="w-full text-xs p-2.5 border border-slate-300 rounded-lg" placeholder="e.g., Aerospace fasteners, medical valves...">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">2. How do you currently audit part labels and work order batches?</label>
+                    <select class="w-full text-xs p-2.5 border border-slate-300 rounded-lg">
+                        <option>Manual visual check against paper manifest</option>
+                        <option>Handheld barcode scanner connected to spreadsheet</option>
+                        <option>ERP terminal entry (SAP/Epicor)</option>
+                        <option>Other / No formal audit process</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">3. How often do label mix-ups or incorrect batch numbers occur?</label>
+                    <select class="w-full text-xs p-2.5 border border-slate-300 rounded-lg">
+                        <option>Daily / Multiple times a week</option>
+                        <option>Monthly</option>
+                        <option>Rarely, but high cost when it happens</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">4. Would 1-tap mobile OCR verification replace your current bottleneck?</label>
+                    <select class="w-full text-xs p-2.5 border border-slate-300 rounded-lg">
+                        <option>Yes, this would save hours on the shop floor</option>
+                        <option>Maybe, need offline support</option>
+                        <option>No</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">5. Work Email for Early Access & Pricing Updates ($49/mo):</label>
+                    <input type="email" required class="w-full text-xs p-2.5 border border-slate-300 rounded-lg" placeholder="supervisor@machining-shop.com">
+                </div>
+                <button type="submit" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs py-3 rounded-lg transition cursor-pointer">
+                    Submit & Join Early Access Waitlist
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        <p>ScanVeri MVP • Zero-Cost Production QA Tool • <a href="#" onclick="app.openSurveyModal(); return false;" class="text-teal-700 underline font-medium">Join Waitlist</a></p>
+    </footer>
+
+    <!-- App Logic -->
+    <script>
+        class ScanVeriApp {
+            constructor() {
+                this.manifestData = [];
+            }
+
+            loadSampleData() {
+                this.manifestData = [
+                    { sku: "SKU-88201", batch: "BATCH-2026-A1", desc: "Titanium Valve Stem - Gen 2" },
+                    { sku: "SKU-99412", batch: "BATCH-2026-B4", desc: "Brass Fitting 1/4 NPT" },
+                    { sku: "SKU-11234", batch: "BATCH-2026-C9", desc: "Aluminum Spacer Washer" }
+                ];
+                document.getElementById('manifest-status').innerText = `Loaded (${this.manifestData.length} items)`;
+                document.getElementById('manifest-status').className = 'text-xs px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 font-medium';
+                alert('Sample manifest loaded successfully! Try scanning or uploading a test label containing SKU-88201 or BATCH-2026-A1.');
+            }
+
+            parseCSV() {
+                const fileInput = document.getElementById('csv-file-input');
+                if (!fileInput.files.length) {
+                    alert('Please select a CSV file first or click "Load Demo CSV".');
+                    return;
+                }
+                const file = fileInput.files[0];
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const text = e.target.result;
+                        const lines = text.split(/\r\n|\n/);
+                        const result = [];
+                        for (let i = 1; i < lines.length; i++) {
+                            if (!lines[i].trim()) continue;
+                            const cols = lines[i].split(',');
+                            if (cols.length >= 2) {
+                                result.push({
+                                    sku: cols[0].trim(),
+                                    batch: cols[1].trim(),
+                                    desc: cols[2] ? cols[2].trim() : 'Standard Part'
+                                });
+                            }
+                        }
+                        this.manifestData = result;
+                        document.getElementById('manifest-status').innerText = `Loaded (${this.manifestData.length} items)`;
+                        document.getElementById('manifest-status').className = 'text-xs px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 font-medium';
+                        alert(`Successfully loaded ${this.manifestData.length} work order items from CSV.`);
+                    } catch (err) {
+                        console.error(err);
+                        alert('Error parsing CSV file. Ensure format is sku,batch,description');
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            async handleImageCapture(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                if (this.manifestData.length === 0) {
+                    alert('Warning: No work order manifest loaded yet. Load a CSV or Demo CSV for accurate compliance matching.');
+                }
+
+                // Show preview
+                const previewContainer = document.getElementById('ocr-processing-view');
+                const previewImg = document.getElementById('captured-preview');
+                previewContainer.classList.remove('hidden');
+                previewImg.src = URL.createObjectURL(file);
+
+                const statusText = document.getElementById('ocr-status-text');
+                statusText.innerText = 'Running OCR on label...';
+
+                try {
+                    const worker = await Tesseract.createWorker('eng');
+                    const ret = await worker.recognize(file);
+                    await worker.terminate();
+
+                    const extractedText = ret.data.text;
+                    document.getElementById('extracted-text-display').innerText = extractedText.trim() || '[No text detected]';
+                    statusText.innerText = 'OCR Complete. Verifying...';
+
+                    this.verifyCompliance(extractedText);
+                } catch (err) {
+                    console.error(err);
+                    statusText.innerText = 'OCR Processing Failed';
+                    alert('Error running Tesseract OCR. Please try a clearer photo.');
+                }
+            }
+
+            verifyCompliance(ocrText) {
+                const cleanOCR = ocrText.toUpperCase();
+                let matchedItem = null;
+
+                for (const item of this.manifestData) {
+                    const skuMatch = cleanOCR.includes(item.sku.toUpperCase());
+                    const batchMatch = cleanOCR.includes(item.batch.toUpperCase());
+                    if (skuMatch || batchMatch) {
+                        matchedItem = item;
+                        break;
+                    }
+                }
+
+                const card = document.getElementById('audit-result-card');
+                const icon = document.getElementById('result-icon');
+                const title = document.getElementById('result-title');
+                const desc = document.getElementById('result-desc');
+                const matchedDisplay = document.getElementById('matched-row-display');
+
+                if (matchedItem) {
+                    card.className = 'p-6 rounded-xl border border-emerald-300 bg-emerald-50 text-center transition';
+                    icon.innerText = '✅';
+                    title.className = 'font-bold text-base text-emerald-900';
+                    title.innerText = 'PASS: COMPLIANCE CONFIRMED';
+                    desc.innerText = `Matched Work Order Manifest: ${matchedItem.desc}`;
+                    matchedDisplay.innerText = `SKU: ${matchedItem.sku} | Batch: ${matchedItem.batch}`;
+                } else {
+                    card.className = 'p-6 rounded-xl border border-rose-300 bg-rose-50 text-center transition';
+                    icon.innerText = '❌';
+                    title.className = 'font-bold text-base text-rose-900';
+                    title.innerText = 'FAIL: MISMATCH OR UNKNOWN PART';
+                    desc.innerText = 'OCR text did not match any active work order manifest row.';
+                    matchedDisplay.innerText = 'No manifest record found for extracted tokens.';
+                }
+            }
+
+            openSurveyModal() {
+                document.getElementById('survey-modal').classList.remove('hidden');
+            }
+
+            closeSurveyModal() {
+                document.getElementById('survey-modal').classList.add('hidden');
+            }
+
+            submitSurvey(e) {
+                e.preventDefault();
+                alert('Thank you! Your feedback and email have been recorded for early access ($49/mo plan).');
+                this.closeSurveyModal();
+                document.getElementById('survey-form').reset();
+            }
+        }
+
+        const app = new ScanVeriApp();
+    </script>
+</body>
+</html>

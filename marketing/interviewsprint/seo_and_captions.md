@@ -1,9 +1,9 @@
 # Viral SEO & Captions — InterviewSprint
 
-**SEO Title:** InterviewSprint — Instant 30-Second AI Interview Coach & Mic Check
+**SEO Title:** InterviewSprint: Instant AI Voice & Filler Word Analyzer for Interviews
 
-**SEO Description:** Test your interview answers in 30 seconds with zero login. Get instant clarity scores, filler word heatmaps, and professional rewrites.
+**SEO Description:** Practice mock interviews with zero login. InterviewSprint provides real-time WPM tracking, filler word heatmaps, and instant PNG scorecards.
 
-**Caption:** Sound confident instantly. Try the 30s mic check and get your AI clarity score with zero login! #interviewtips #career
+**Caption:** Stop guessing why you freeze or ramble in interviews. InterviewSprint analyzes your speaking pace and filler words instantly in your browser with zero login required. Try it live today!
 
-**Hashtags:** #InterviewTips #Career #JobSearch #InterviewPrep #MicroSaaS #InterviewSprint
+**Hashtags:** #InterviewPrep #SoftwareEngineer #TechInterviews #MicroSaaS #WebDev #CareerGrowth

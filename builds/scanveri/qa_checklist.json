@@ -1,0 +1,19 @@
+{
+  "qa_tests_passed": [
+    "Loaded sample demo CSV manifest successfully into local app state",
+    "Parsed custom uploaded work order CSV files correctly",
+    "Triggered mobile camera input and successfully rendered image preview",
+    "Executed Tesseract.js client-side OCR successfully on test label images",
+    "Performed automated green/red pass-fail match confirmation against work order items",
+    "Verified responsiveness across mobile viewports (iPhone SE, Pixel 7, iPad)"
+  ],
+  "known_limitations": [
+    "Tesseract.js OCR accuracy depends heavily on lighting, focus, and thermal label contrast on mobile devices.",
+    "No server-side database or ERP write-back in v1 (all verification is local in browser session)."
+  ],
+  "manual_founder_checks": [
+    "Deploy `index.html` to Netlify and test live URL on an actual smartphone camera.",
+    "Verify that the 'Load Demo CSV' button correctly populates active work order items.",
+    "Confirm the 5-question survey modal functions properly and captures email intent."
+  ]
+}

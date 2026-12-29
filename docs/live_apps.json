@@ -25,6 +25,11 @@
     "url": "https://nikita5sar.github.io/meenik-ai-team/prruvi/"
   },
   {
+    "slug": "scanveri",
+    "title": "Scanveri",
+    "url": "https://nikita5sar.github.io/meenik-ai-team/scanveri/"
+  },
+  {
     "slug": "stayping",
     "title": "Stayping",
     "url": "https://nikita5sar.github.io/meenik-ai-team/stayping/"
@@ -43,6 +48,11 @@
     "slug": "waitlist-curlpulse",
     "title": "Curlpulse (Waitlist)",
     "url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-curlpulse/"
+  },
+  {
+    "slug": "waitlist-fundsnap",
+    "title": "Fundsnap (Waitlist)",
+    "url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/"
   },
   {
     "slug": "waitlist-limitsnap",
