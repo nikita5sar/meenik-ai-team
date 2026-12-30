@@ -1,180 +1,5 @@
 [
   {
-    "name": "BatchSnap",
-    "slug": "batchsnap",
-    "is_unique": false,
-    "conflicts": [
-      "Domain batchsnap.com already resolves online",
-      "GitHub repo collision: leehj825/BatchSnap, moeketsi200/BatchSnap"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:26:44.075304+00:00"
-  },
-  {
-    "name": "LotFlow",
-    "slug": "lotflow",
-    "is_unique": false,
-    "conflicts": [
-      "Domain lotflow.com already resolves online",
-      "GitHub repo collision: Ajay-2005/LotFlow, haanes1412-oss/LotFlow"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:26:45.277614+00:00"
-  },
-  {
-    "name": "TraceVibe",
-    "slug": "tracevibe",
-    "is_unique": false,
-    "conflicts": [
-      "Domain tracevibe.com already resolves online",
-      "GitHub repo collision: techcorp/tracevibe, raghurammutya/TraceVibe"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:26:47.094360+00:00"
-  },
-  {
-    "name": "NodeBatch",
-    "slug": "nodebatch",
-    "is_unique": false,
-    "conflicts": [
-      "GitHub repo collision: Vansh-sama/nodebatch, NishadTarannum1321/nodebatch"
-    ],
-    "checks": {
-      "dns_com": "CLEAR",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:26:48.662510+00:00"
-  },
-  {
-    "name": "Milo here",
-    "slug": "milo-here",
-    "is_unique": true,
-    "conflicts": [],
-    "checks": {
-      "dns_com": "CLEAR",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "CLEAR",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:26:50.655190+00:00"
-  },
-  {
-    "name": "BatchSnap",
-    "slug": "batchsnap",
-    "is_unique": false,
-    "conflicts": [
-      "Domain batchsnap.com already resolves online",
-      "GitHub repo collision: leehj825/BatchSnap, moeketsi200/BatchSnap"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:17.183382+00:00"
-  },
-  {
-    "name": "BatchSnap",
-    "slug": "batchsnap",
-    "is_unique": false,
-    "conflicts": [
-      "Domain batchsnap.com already resolves online",
-      "GitHub repo collision: leehj825/BatchSnap, moeketsi200/BatchSnap"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:17.924582+00:00"
-  },
-  {
-    "name": "LotFlow",
-    "slug": "lotflow",
-    "is_unique": false,
-    "conflicts": [
-      "Domain lotflow.com already resolves online",
-      "GitHub repo collision: Ajay-2005/LotFlow, haanes1412-oss/LotFlow"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:18.859089+00:00"
-  },
-  {
-    "name": "TraceVibe",
-    "slug": "tracevibe",
-    "is_unique": false,
-    "conflicts": [
-      "Domain tracevibe.com already resolves online",
-      "GitHub repo collision: techcorp/tracevibe, raghurammutya/TraceVibe"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:19.756272+00:00"
-  },
-  {
-    "name": "NodeBatch",
-    "slug": "nodebatch",
-    "is_unique": false,
-    "conflicts": [
-      "GitHub repo collision: Vansh-sama/nodebatch, NishadTarannum1321/nodebatch"
-    ],
-    "checks": {
-      "dns_com": "CLEAR",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:21.018363+00:00"
-  },
-  {
     "name": "TraceMint",
     "slug": "tracemint",
     "is_unique": false,
@@ -682,5 +507,187 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-30T11:55:28.111657+00:00"
+  },
+  {
+    "name": "SyncDiff",
+    "slug": "syncdiff",
+    "is_unique": false,
+    "conflicts": [
+      "Domain syncdiff.com already resolves online",
+      "GitHub repo collision: warthog9/syncdiff, WenkunHe/SyncDiff"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:26:56.219316+00:00"
+  },
+  {
+    "name": "SyncDiff",
+    "slug": "syncdiff",
+    "is_unique": false,
+    "conflicts": [
+      "Domain syncdiff.com already resolves online",
+      "GitHub repo collision: warthog9/syncdiff, WenkunHe/SyncDiff"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:26:56.684744+00:00"
+  },
+  {
+    "name": "SkuPulse",
+    "slug": "skupulse",
+    "is_unique": false,
+    "conflicts": [
+      "Domain skupulse.com already resolves online",
+      "GitHub repo collision: GoSortplux/skupulse, shibumi2906/SkuPulse"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:26:57.636906+00:00"
+  },
+  {
+    "name": "StockAudit",
+    "slug": "stockaudit",
+    "is_unique": false,
+    "conflicts": [
+      "Domain stockaudit.com already resolves online",
+      "GitHub repo collision: gustavoferreiraomd-commits/Stockaudit, dsarkar10/stockaudit"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:26:58.607916+00:00"
+  },
+  {
+    "name": "OmniLedger",
+    "slug": "omniledger",
+    "is_unique": false,
+    "conflicts": [
+      "Domain omniledger.com already resolves online",
+      "GitHub repo collision: c4dt/omniledger, hitesh771/OmniLedger"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:26:59.940835+00:00"
+  },
+  {
+    "name": "distinctive",
+    "slug": "distinctive",
+    "is_unique": false,
+    "conflicts": [
+      "Domain distinctive.com already resolves online",
+      "Show HN mention: Show HN: Vash, a memorable and distinctive visual hash (side"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "TAKEN"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:27:02.405637+00:00"
+  },
+  {
+    "name": "Pliko",
+    "slug": "pliko",
+    "is_unique": false,
+    "conflicts": [
+      "Domain pliko.com already resolves online",
+      "GitHub repo collision: adhyayan2008/pliko, pla1v/pliko"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:27:03.446823+00:00"
+  },
+  {
+    "name": "Stockify",
+    "slug": "stockify",
+    "is_unique": false,
+    "conflicts": [
+      "Domain stockify.com already resolves online",
+      "npm package 'stockify' already exists",
+      "PyPI package 'stockify' already exists",
+      "GitHub repo collision: amanjagdev/stockify, Maran1947/Stockify"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "TAKEN",
+      "pypi": "TAKEN",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:27:04.650742+00:00"
+  },
+  {
+    "name": "Nodex",
+    "slug": "nodex",
+    "is_unique": false,
+    "conflicts": [
+      "Domain nodex.com already resolves online",
+      "npm package 'nodex' already exists",
+      "PyPI package 'nodex' already exists",
+      "GitHub repo collision: azavaxhuman/Nodex, atapas/nodeX",
+      "Show HN mention: Show HN: NodeX: Professional SaaS Boilerplate Template for N"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "TAKEN",
+      "pypi": "TAKEN",
+      "github": "TAKEN",
+      "show_hn": "TAKEN"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:27:05.530003+00:00"
+  },
+  {
+    "name": "SyncDiffHQ",
+    "slug": "syncdiffhq",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "UNKNOWN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T20:27:06.425831+00:00"
   }
 ]

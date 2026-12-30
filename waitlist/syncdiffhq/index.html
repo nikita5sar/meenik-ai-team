@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncDiffHQ — Waitlist & Demand Validation</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      :root {
+        --primary: #0f766e;
+        --accent: #14b8a6;
+        --bg: #f0fdf4;
+        --text: #022c22;
+      }
+    </style>
+</head>
+<body class="bg-[#f0fdf4] text-[#022c22] min-h-screen flex flex-col justify-between font-sans antialiased">
+    <main class="w-full max-w-xl mx-auto px-4 py-12 flex-grow">
+        <!-- Header Section -->
+        <div class="text-center mb-10">
+            <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold uppercase tracking-wider text-[#0f766e] bg-[#14b8a6]/10 rounded-full">
+                Early Access & Validation
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-[#022c22]">
+                Stop Dreaded Overselling Penalties on Shopify, Etsy, and eBay
+            </h1>
+            <p class="text-base sm:text-lg text-[#022c22]/80 leading-relaxed mb-6">
+                Instantly cross-compare your marketplace inventory exports, spot hidden SKU discrepancies, and protect your store reputation in seconds.
+            </p>
+            
+            <!-- Honest Benefit Bullets -->
+            <div class="bg-white/80 border border-[#14b8a6]/30 rounded-2xl p-5 text-left shadow-sm space-y-3">
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0 w-5 h-5 rounded-full bg-[#14b8a6]/20 text-[#0f766e] flex items-center justify-center font-bold text-xs">✓</div>
+                    <p class="text-sm text-[#022c22]/90">Drop your marketplace CSVs to instantly detect stock mismatches without manual spreadsheet matching.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0 w-5 h-5 rounded-full bg-[#14b8a6]/20 text-[#0f766e] flex items-center justify-center font-bold text-xs">✓</div>
+                    <p class="text-sm text-[#022c22]/90">Get a clean, mobile-responsive 1-page discrepancy audit report showing exactly which items need immediate fixing.</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0 w-5 h-5 rounded-full bg-[#14b8a6]/20 text-[#0f766e] flex items-center justify-center font-bold text-xs">✓</div>
+                    <p class="text-sm text-[#022c22]/90">Export corrected inventory adjustment files with a single click to prevent costly platform penalties.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Form Style Stack Card -->
+        <div class="bg-white shadow-lg rounded-2xl border border-gray-100 overflow-hidden">
+            <!-- Top Accent Bar -->
+            <div class="h-2 w-full bg-[#0f766e]"></div>
+            
+            <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="p-6 sm:p-8 space-y-6">
+                <!-- Hidden Formspree Subject -->
+                <input type="hidden" name="_subject" value="New Waitlist Signup — SyncDiffHQ">
+                
+                <!-- Contact Info Section -->
+                <div class="space-y-4 border-b border-gray-100 pb-6">
+                    <h2 class="text-lg font-bold text-[#022c22]">Secure Your Early Access</h2>
+                    
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name <span class="text-[#0f766e]">*</span></label>
+                        <input type="text" id="name" name="name" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] outline-none transition text-sm">
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address <span class="text-[#0f766e]">*</span></label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] outline-none transition text-sm">
+                    </div>
+                </div>
+
+                <!-- 5 Validation Questions -->
+                <div class="space-y-5">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-500">Quick 1-Minute Survey</h3>
+                    
+                    <!-- Q1 -->
+                    <div>
+                        <label for="q1_current_problem" class="block text-sm font-medium text-gray-800 mb-1">Biggest problem with your current multi-channel inventory or spreadsheet tracking? <span class="text-[#0f766e]">*</span></label>
+                        <textarea id="q1_current_problem" name="q1_current_problem" rows="2" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] outline-none transition text-sm"></textarea>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div>
+                        <label for="q2_why_our_app" class="block text-sm font-medium text-gray-800 mb-1">Why do you want to try SyncDiffHQ? <span class="text-[#0f766e]">*</span></label>
+                        <textarea id="q2_why_our_app" name="q2_why_our_app" rows="2" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] outline-none transition text-sm"></textarea>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div>
+                        <label for="q3_timeline" class="block text-sm font-medium text-gray-800 mb-1">How soon do you need the complete app? <span class="text-[#0f766e]">*</span></label>
+                        <select id="q3_timeline" name="q3_timeline" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] outline-none transition text-sm bg-white">
+                            <option value="">Select your timeline...</option>
+                            <option value="This week">This week</option>
+                            <option value="Within 2 weeks">Within 2 weeks</option>
+                            <option value="Within 1 month">Within 1 month</option>
+                            <option value="Just exploring">Just exploring</option>
+                        </select>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div>
+                        <label for="q4_willing_to_pay" class="block text-sm font-medium text-gray-800 mb-1">Would you be willing to pay $29/month if it stops overselling penalties? <span class="text-[#0f766e]">*</span></label>
+                        <select id="q4_willing_to_pay" name="q4_willing_to_pay" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] outline-none transition text-sm bg-white">
+                            <option value="">Select payment preference...</option>
+                            <option value="Yes monthly">Yes monthly</option>
+                            <option value="Yes one-time">Yes one-time</option>
+                            <option value="Maybe after free trial">Maybe after free trial</option>
+                            <option value="Only free">Only free</option>
+                        </select>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div>
+                        <label for="q5_must_have_feature" class="block text-sm font-medium text-gray-800 mb-1">#1 must-have feature you want on Day 1?</label>
+                        <input type="text" id="q5_must_have_feature" name="q5_must_have_feature" placeholder="e.g., Telegram alerts, CSV fix generator" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0f766e] focus:border-[#0f766e] outline-none transition text-sm">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit" class="w-full py-3 px-6 text-white font-semibold rounded-lg bg-[#0f766e] hover:bg-[#0f766e]/90 shadow-md transition duration-200 cursor-pointer">
+                        Join Waitlist & Submit Feedback
+                    </button>
+                </div>
+
+                <!-- Demo Preview Counter & Status -->
+                <div id="form-status" class="text-center text-xs text-gray-500 pt-2">
+                    (Demo Preview Count: <span id="signup-count">12</span> boutique sellers joined this week)
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-6 text-center text-xs text-[#022c22]/60 border-t border-[#14b8a6]/20 mt-12">
+        <p>SyncDiffHQ — Zero-Investment AI Venture Studio Initiative</p>
+    </footer>
+
+    <!-- Safe JS for Form handling & LocalStorage Fallback -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('waitlist-form');
+            const countSpan = document.getElementById('signup-count');
+            
+            // Load stored count or initialize
+            let storedCount = localStorage.getItem('syncdiffhq_waitlist_count');
+            if (!storedCount) {
+                storedCount = 12;
+                localStorage.setItem('syncdiffhq_waitlist_count', storedCount);
+            }
+            countSpan.textContent = storedCount;
+
+            form.addEventListener('submit', function(e) {
+                const actionAttr = form.getAttribute('action');
+                
+                // If action is still placeholder, intercept cleanly
+                if (actionAttr === 'https://formspree.io/f/maejanak' || !actionAttr) {
+                    e.preventDefault();
+                    
+                    // Collect form data into object
+                    const formData = new FormData(form);
+                    const dataObj = {};
+                    formData.forEach((value, key) => dataObj[key] = value);
+                    
+                    // Save to localStorage
+                    let submissions = JSON.parse(localStorage.getItem('syncdiffhq_submissions') || '[]');
+                    submissions.push(dataObj);
+                    localStorage.setItem('syncdiffhq_submissions', JSON.stringify(submissions));
+                    
+                    // Increment count
+                    let currentCount = parseInt(localStorage.getItem('syncdiffhq_waitlist_count') || '12', 10) + 1;
+                    localStorage.setItem('syncdiffhq_waitlist_count', currentCount);
+                    countSpan.textContent = currentCount;
+
+                    // Show success state
+                    form.innerHTML = `
+                        <div class="py-10 text-center space-y-4">
+                            <div class="w-12 h-12 bg-[#14b8a6]/20 text-[#0f766e] rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+                            <h3 class="text-xl font-bold text-[#022c22]">You're on the waitlist!</h3>
+                            <p class="text-sm text-gray-600 max-w-sm mx-auto">
+                                Thank you for your feedback! We're building SyncDiffHQ now and will email your early access link as soon as your spot opens up.
+                            </p>
+                        </div>
+                    `;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

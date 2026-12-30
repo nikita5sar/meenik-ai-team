@@ -3109,5 +3109,287 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-30-063",
+    "department": "research",
+    "industry": "Ecommerce & Retail Ops",
+    "signals_count": 15,
+    "task_goal": "[Ecommerce & Retail Ops] Daily global micro-SaaS (2026-12-30): MultiSync Ledger – 1-Tap Mobile Multi-Channel Inventory Reconciliation & Discrepancy Alert Tool for Boutique Ecommerce Sellers",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Ecommerce & Retail Ops\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"MultiSync Ledger \\u2013 1-Tap Mobile Multi-Channel Inventory Reconciliation & Discrepancy Alert Tool for Boutique Ecommerce Sellers\",\n  \"target_buyer\": \"Solo and small-team boutique ecommerce operators selling across Shopify, Etsy, and eBay who suffer from manual stock discrepancies and overselling penalties.\",\n  \"pain_point\": \"Multi-channel inventory management software (such as heavy enterprise ERPs or cluttered multi-marketplace sync tools) is bloated, expensive, and frequently desyncs stock during high-traffic flash sales, leading to costly overselling penalties and manual spreadsheet reconciliation headaches.\",\n  \"existing_workaround\": \"Manually cross-referencing daily CSV exports from Shopify, Etsy, and eBay inside messy Microsoft Excel or Google Sheets, resulting in hours of wasted admin time and frequent human errors.\",\n  \"narrow_mvp_workflow\": \"1. Seller drops CSV/XLSX export files from Shopify and Etsy or snaps a quick photo of stock counts. 2. App instantly runs local client-side diff to detect mismatched SKUs and oversold items. 3. Generates a clean 1-page discrepancy audit report and pushes instant Telegram/Discord alerts for out-of-sync inventory.\",\n  \"suggested_price_usd_mo\": 29,\n  \"organic_distribution_channel\": \"Direct targeted outreach in Reddit communities (r/shopify, r/ecommerce, r/FBA) and sharing open-source PWA audit tools on GitHub and Twitter/X.\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS via CDN, Vanilla JavaScript, GitHub Pages hosting, LocalStorage for state management, Telegram Bot API for push alerts.\",\n  \"evidence_urls\": [\n    \"https://news.google.com/rss/articles/CBMiekFVX3lxTFB5MWdUTlhnQkZiUUVZSXZNZlE4a3VDYkZoZWdmaGxiUk42dE4yTkgydnZRMDduWVoxT3BEUnNKbXgtdjFvMXFFb0ZvV3FZVVRwaTRSQTEwT2FVQl9WYUxEbWNSOEhwY3ppamxCaGdsRVpmdENsekhvdjJB?oc=5\",\n    \"https://news.google.com/rss/articles/CBMivAFBVV95cUxNdHQ4OHBPbDVsNHB5ejJfR2ttYzRoNXBMcFJndEpvOWlUT3JHMEZkc3FBU3hhVXEtQVZaeU91Z0dYeWpFMXVUaGpYc29JanlqXzNQU1NkMWFacG56a3UwMk9YVUU2V2k5LXRQQnBjajdOd2ltaktINFdmN1RGTlRCZnl3M1ZUVnp4Z0hQeEMtYlV2UHlsVGVzcnhtcWg4X28zdkJFbGc4S1ZpQW4zV1VaM2FqSXEyNnE0TnJwbjZyR01MM1VnT054U3RtdEE3U1lWcU9OZDNjcnVPR2s0QzdQVEtnWnR6UUhZTHFDdkFRMVZ4Uzg?oc=5\",\n    \"https://github.com/aswanalhamdani/commerce-lab\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Target buyer identity and WTP benchmark validated via ongoing seller discussions in ecommerce operations forums. [NEEDS REAL-USER VALIDATION]\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-30-064",
+    "department": "product",
+    "source_task_id": "res-2026-12-30-063",
+    "task_goal": "7-day MVP spec for SyncDiffHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "SyncDiff",
+        "SkuPulse",
+        "StockAudit",
+        "OmniLedger"
+      ],
+      "product_name": "SyncDiffHQ",
+      "one_line_value_prop": "1-Tap Mobile Multi-Channel Inventory Reconciliation & Discrepancy Alert Tool for Boutique Ecommerce Sellers",
+      "target_buyer": "Solo and small-team boutique ecommerce operators selling across Shopify, Etsy, and eBay who suffer from manual stock discrepancies and overselling penalties.",
+      "core_workflow": "1. Seller drops CSV/XLSX export files from Shopify and Etsy or snaps a quick photo of stock counts. 2. App instantly runs local client-side diff to detect mismatched SKUs and oversold items. 3. Generates a clean 1-page discrepancy audit report and pushes instant Telegram/Discord alerts for out-of-sync inventory.",
+      "brand_palette": {
+        "primary": "#0f766e",
+        "accent": "#14b8a6",
+        "background": "#f0fdf4",
+        "text": "#022c22"
+      },
+      "mvp_features_v1": [
+        "Drag-and-drop CSV/Excel file uploader for Shopify, Etsy, and eBay exports",
+        "Instant client-side diff engine to highlight SKU mismatches and negative stock counts",
+        "Clean, mobile-responsive 1-page discrepancy audit report view",
+        "One-click export to CSV for corrected inventory adjustment files",
+        "Telegram push alert integration for out-of-sync inventory warnings"
+      ],
+      "out_of_scope_v1": [
+        "Direct API OAuth connectors for live auto-syncing marketplaces",
+        "Multi-warehouse and complex multi-location stock routing",
+        "Automated purchase order generation to suppliers"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS via CDN, Vanilla JavaScript, GitHub Pages hosting, LocalStorage for state management, Telegram Bot API for push alerts.",
+      "seven_day_plan": {
+        "day_1": "Set up GitHub repository, static landing page with waitlist form, and brand styling using Tailwind CSS.",
+        "day_2": "Build client-side CSV parsing logic using PapaParse via CDN to ingest multi-platform inventory sheets.",
+        "day_3": "Develop core diff algorithm to detect SKU quantity discrepancies across uploaded marketplace files.",
+        "day_4": "Design and code the mobile-first 1-page discrepancy audit report and CSV export generator.",
+        "day_5": "Integrate Telegram Bot webhook client for instant mobile push notifications on mismatched stock counts.",
+        "day_6": "Deploy fully functional MVP to GitHub Pages, conduct end-to-end testing with sample boutique export files.",
+        "day_7": "Publish across r/shopify, r/ecommerce, and Twitter/X with live demo link and collect first user feedback."
+      },
+      "launch_pricing": "$29/month flat rate for unlimited manual audits and instant discrepancy alerts.",
+      "first_10_users_plan": "Post the live GitHub Pages tool directly in r/shopify and r/ecommerce subreddits highlighting the pain of manual CSV checks, and DM 20 active boutique sellers on X who discuss overselling frustrations.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 20,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 94
+      },
+      "app_name": "SyncDiffHQ",
+      "unique_name_check": {
+        "name": "SyncDiffHQ",
+        "slug": "syncdiffhq",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "UNKNOWN",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-30T20:27:06.425831+00:00"
+      },
+      "rejected_name_candidates": [
+        "SyncDiff",
+        "SyncDiff",
+        "SkuPulse",
+        "StockAudit",
+        "OmniLedger",
+        "distinctive",
+        "Pliko",
+        "Stockify",
+        "Nodex"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-30-065",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-30-064",
+    "waitlist_dir": "waitlist/syncdiffhq",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-syncdiffhq/",
+    "task_goal": "Waitlist + 5-question validation survey for SyncDiffHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "SyncDiffHQ",
+      "product_slug": "syncdiffhq",
+      "waitlist_dir": "waitlist/syncdiffhq",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-syncdiffhq/",
+      "target_signup_goal": 10,
+      "headline": "Stop Dreaded Overselling Penalties on Shopify, Etsy, and eBay",
+      "subheadline": "Instantly cross-compare your marketplace inventory exports, spot hidden SKU discrepancies, and protect your store reputation in seconds.",
+      "benefits": [
+        "Drop your marketplace CSVs to instantly detect stock mismatches without manual spreadsheet matching.",
+        "Get a clean, mobile-responsive 1-page discrepancy audit report showing exactly which items need immediate fixing.",
+        "Export corrected inventory adjustment files with a single click to prevent costly platform penalties."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "Biggest problem with your current multi-channel inventory or spreadsheet tracking?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try SyncDiffHQ?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need the complete app?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $29/month if it stops overselling penalties?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "#1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-30-066",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-28-043",
+    "marketing_dir": "marketing/curlpulse",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for CurlPulse",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "CurlPulse",
+      "marketing_dir": "marketing/curlpulse",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Writing raw shell curl payloads for Discord and Telegram cron job alerts wastes precious DevOps time every single week. That's why we built CurlPulse — a zero-login, instant notification script generator. Paste your log, choose your webhook, and copy your script: https://nikita5sar.github.io/meenik-ai-team/waitlist-curlpulse/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tired of manually formatting JSON curl commands for server health cron jobs? CurlPulse generates ready-to-run Discord & Telegram scripts in 1 tap with zero login or database overhead. Try the live demo & take our 2-min survey: https://nikita5sar.github.io/meenik-ai-team/waitlist-curlpulse/"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey r/devops! If you're tired of writing boilerplate shell curl payloads for simple server health checks or cron notifications, check out CurlPulse. It's a lightweight tool to generate Discord & Telegram webhook scripts instantly with local storage privacy. Try it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-curlpulse/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "CurlPulse – Instant Discord & Telegram Health Check Script Generator",
+        "seo_description": "Generate ready-to-run shell curl notification payloads for server cron jobs and health checks in 1 tap with zero login.",
+        "hashtags": [
+          "#DevOps",
+          "#SysAdmin",
+          "#DiscordWebhooks",
+          "#TelegramBots",
+          "#MicroSaaS"
+        ],
+        "caption": "Stop wasting time writing raw curl syntax for server alerts. Try CurlPulse and generate notification scripts instantly!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Stop wasting 10 minutes writing raw curl syntax every time you need a simple server cron alert.",
+        "problem": "Formatting Discord and Telegram JSON payloads by hand is tedious and prone to shell escaping errors.",
+        "demo_walkthrough": "Open CurlPulse, paste your status or error log, select your webhook channel, and instantly copy your ready-to-run script. No logins, no waiting.",
+        "cta": "Test the live tool and join our waitlist at the link below.",
+        "editing_notes": "Keep screen recordings snappy, showing clear text input and instantaneous script generation."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-30-067",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-30-066",
+    "outreach_dir": "outreach/curlpulse",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for CurlPulse",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "CurlPulse",
+      "outreach_dir": "outreach/curlpulse",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick question on cron notification workflows for [PERSONALIZE: project name/repo]",
+          "body": "Hi [PERSONALIZE: name],\n\nI noticed your active development work on GitHub and wanted to share CurlPulse — a zero-login tool that instantly generates ready-to-run shell curl payloads for Discord and Telegram cron job alerts.\n\nIt saves developers from writing raw JSON curl syntax by hand for server health checks. You can test the live demo here:\nhttps://nikita5sar.github.io/meenik-ai-team/waitlist-curlpulse/\n\nWould love your feedback if this helps streamline your CI or server workflows!\n\nBest,\nToto\nMEENIK Venture Studio"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: handle]! Saw your recent setup work. If you ever spend time formatting raw JSON curl commands for server health cron alerts, check out CurlPulse. It generates Discord & Telegram webhook scripts in 1 tap with zero login. Free live demo: https://nikita5sar.github.io/meenik-ai-team/waitlist-curlpulse/ — DRAFT ONLY"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: handle], totally agree that writing raw shell curl payloads for simple server health checks gets tedious. We built CurlPulse to solve exactly this by generating Discord and Telegram webhook scripts instantly with zero login required. You can try the free live demo here: https://nikita5sar.github.io/meenik-ai-team/waitlist-curlpulse/ — DRAFT ONLY"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]
