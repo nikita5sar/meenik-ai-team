@@ -2,65 +2,57 @@
 **Format:** 9:16 Vertical (YouTube Shorts / Reels) | **Duration:** 45s
 
 ## Concept
-9:16 vertical short-form product demo showing the transition from chaotic paper logs to instant mobile barcode scanning with BatchSnapHQ.
+9:16 Vertical demonstration of BatchSnapHQ for mobile workshop use
 
 ## Full Voiceover Script
-Are you still hunting down messy paper logs right before a plant audit? Manual data entry wastes hours and causes costly tracking errors. Here is how BatchSnapHQ fixes it. Open the mobile portal on your phone or tablet. Tap scan to log incoming raw material lots instantly. Map your production batch with a single click. Boom—your audit-ready CSV report is ready in seconds. Stop chasing paper. Try BatchSnapHQ today.
+Tired of manual batch logs on the shop floor? Meet BatchSnapHQ. Instantly log incoming lots, track component batches, and export clean CSV compliance reports with zero login required. Try it live today.
 
 ## Character Sheet (Brand-Safe)
 ### Use These Characters:
-- Friendly, professional manufacturing floor manager in standard shop attire (safety vest, collared shirt)
-- Clear, respectful tone and natural expressions of relief and ease
+- Friendly manufacturing engineer in standard workshop attire
+- Professional and respectful persona demonstrating the mobile app
 ### DO NOT Use:
-- Misleading or exaggerated earnings claims
-- Stereotypical, disrespectful, or unsafe character portrayals
-- Unlicensed commercial music or stock actors with watermarks
+- Misleading claims about guaranteed compliance certifications
+- Unlicensed stock footage or abusive language
 
 ## Shot-by-Shot Edit Timeline (Captions, Beats & Sounds)
 
 ### 00:00-00:05
-- **Visual:** Close up of messy paper logbooks and binders on a factory desk.
-- **Spoken Line:** Are you still hunting down messy paper logs right before a plant audit?
-- **Caption On-Screen:** Still using paper logs?
+- **Visual:** Close-up of messy paper logbook in a workshop
+- **Spoken Line:** Tired of manual batch logs on the shop floor?
+- **Caption On-Screen:** Manual Batch Logs = Headaches
 - **Beat / Transition Cue:** Hard cut on beat 1
-- **SFX / Sound Cue:** Subtle paper shuffle sfx
+- **SFX / Sound Cue:** Subtle paper rustle
 
-### 00:05-00:12
-- **Visual:** Frustrated factory worker staring at spreadsheet on a desktop screen.
-- **Spoken Line:** Manual data entry wastes hours and causes costly tracking errors.
-- **Caption On-Screen:** Hours wasted on manual entry
-- **Beat / Transition Cue:** Quick dissolve
-- **SFX / Sound Cue:** Low digital click
-
-### 00:12-00:22
-- **Visual:** Clean view of the live BatchSnapHQ mobile interface on a smartphone.
-- **Spoken Line:** Here is how BatchSnapHQ fixes it. Open the mobile portal on your phone or tablet.
-- **Caption On-Screen:** Meet BatchSnapHQ
+### 00:05-00:15
+- **Visual:** BatchSnapHQ mobile dashboard loading on a smartphone
+- **Spoken Line:** Meet BatchSnapHQ, built for instant mobile lot tracking.
+- **Caption On-Screen:** BatchSnapHQ: 1-Tap Lot Logging
 - **Beat / Transition Cue:** Smooth slide up
-- **SFX / Sound Cue:** Clean digital chime
+- **SFX / Sound Cue:** Digital interface chime
 
-### 00:22-00:32
-- **Visual:** User tapping the camera scan button to capture a barcode on a material container.
-- **Spoken Line:** Tap scan to log incoming raw material lots instantly. Map your production batch with a single click.
-- **Caption On-Screen:** 1-Tap Barcode Scanning
+### 00:15-00:30
+- **Visual:** Scanning barcode simulation and auto-filling lot details
+- **Spoken Line:** Scan barcodes instantly, log incoming lots, and map outgoing batches.
+- **Caption On-Screen:** Instant Barcode & Lot Mapping
 - **Beat / Transition Cue:** Fast snap cut
-- **SFX / Sound Cue:** Scanner beep sfx
+- **SFX / Sound Cue:** Scanner beep sound
 
-### 00:32-00:45
-- **Visual:** Export screen showing audit-ready CSV report generated successfully with success badge.
-- **Spoken Line:** Boom—your audit-ready CSV report is ready in seconds. Stop chasing paper. Try BatchSnapHQ today.
-- **Caption On-Screen:** Audit-Ready in Seconds
-- **Beat / Transition Cue:** Fade to brand splash
-- **SFX / Sound Cue:** Satisfying success chord
+### 00:30-00:45
+- **Visual:** Clicking Export CSV and showing downloadable compliance file
+- **Spoken Line:** Export clean compliance audits in one tap. Try it live today!
+- **Caption On-Screen:** 1-Tap CSV Audit Export
+- **Beat / Transition Cue:** Fade out
+- **SFX / Sound Cue:** Success chime
 
 ## 100% Copyright-Safe Original Audio Blueprint
 - **Tempo:** 110 BPM | **Mood:** Focused, professional, energetic tech beat
-- **Original Sound Recipe:** Warm analog synth bass pulse at 110 BPM with rhythmic electronic percussion stabs and clean ambient pad chords.
-- **SFX List:** Subtle paper shuffle sfx, Clean digital scanner beep, Satisfying success chime
+- **Original Sound Recipe:** Subtle analog synth bassline with clean rhythmic electronic percussion and ambient pad stms
+- **SFX List:** Digital interface chime (CC0), Scanner beep (CC0), Success notification bell (CC0)
 - **Source Rule:** 100% original / YouTube Audio Library / CC0 royalty-free ONLY
 
 ## Copyright & Safety Verification
 - [x] No copyrighted music used
-- [x] No unlicensed third-party video clips
-- [x] No watermarked stock assets
+- [x] No unlicensed video clips or watermarked stock
 - [x] No brand trademark misuse
+- [x] 100% original dashboard UI and royalty-free audio elements

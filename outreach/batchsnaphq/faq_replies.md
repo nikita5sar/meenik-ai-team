@@ -1,16 +1,16 @@
 # FAQ & Objection Replies — BatchSnapHQ
 
-**Q:** Does this require an expensive ERP integration?
-**A:** Not at all. BatchSnapHQ is designed as a standalone, lightweight mobile portal. You can start using it immediately without any complex backend integration.
+**Q:** Is BatchSnapHQ really free to use?
+**A:** Yes! BatchSnapHQ is currently provided free-tier with zero-investment requirements as part of our MEENIK micro-SaaS studio releases.
 
-**Q:** Is it really free to join the waitlist?
-**A:** Yes, joining the waitlist is completely free. We are currently gathering feedback to prioritize features that matter most to shop floor managers.
+**Q:** Do I need to install an app or create an account?
+**A:** No login, no installation, and no database bloat required. It runs entirely within your modern mobile or desktop browser.
 
-**Q:** What hardware do I need?
-**A:** Just a standard smartphone! BatchSnapHQ uses your phone's camera to scan barcodes, so no specialized hardware is required.
+**Q:** How do I export my compliance audit logs?
+**A:** You can generate and download clean CSV compliance audit reports instantly with a single tap directly from your device storage.
 
-**Q:** Can I export my data for auditors?
-**A:** Yes, BatchSnapHQ is built specifically to generate audit-ready CSV reports in seconds, saving you hours of manual data entry.
+**Q:** Can I use it offline on the shop floor?
+**A:** Yes, because it relies on lightweight browser storage, you can log lots and batches smoothly even with spotty factory Wi-Fi.
 
-**Q:** How is this different from Excel?
-**A:** Unlike Excel, BatchSnapHQ provides real-time mobile scanning, prevents manual entry errors, and maintains a structured, immutable link between your raw materials and finished goods.
+**Q:** How can I request new features or report bugs?
+**A:** You can reach out directly via our community channels or share feedback on our live deployment pages!

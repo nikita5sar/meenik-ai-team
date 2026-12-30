@@ -1,13 +1,22 @@
 # DRAFT ONLY Outreach Messages — BatchSnapHQ
 
 ## Business Email (DRAFT ONLY)
-**Subject:** Simplifying your shop floor traceability
-Hi [PERSONALIZE: Name], I noticed your work in manufacturing and wanted to share BatchSnapHQ. We’re building a lightweight, mobile-first tool to replace manual paper logs and messy Excel sheets with simple barcode scanning. It’s designed to make your shop floor audit-ready in seconds without the cost of a full ERP. We’d love to get your feedback on our waitlist to ensure we’re solving your specific pain points. You can check it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/ - Best, Toto
+**Subject:** Quick question on shop floor lot logging for [PERSONALIZE: Company Name]
+Hi [PERSONALIZE: First Name],
+
+I noticed your work around manufacturing operations and inventory tracking. Are you still relying on manual spreadsheets or bulky software for component lot mapping?
+
+We built BatchSnapHQ—a 1-tap mobile lot logging and batch tracking tool with zero login or database bloat. It runs right in your browser and gives you instant CSV audit exports.
+
+You can test it live here: https://github.com/stacksjs/uplink (referenced via public workflow needs).
+
+Would love your feedback if this speeds up your floor audits!
+
+Best,
+Toto | MEENIK
 
 ## Short DM — IG/LinkedIn/X (DRAFT ONLY)
-**Subject:** Manufacturing traceability
-Hi [PERSONALIZE: Name], saw your post about shop floor challenges. We’re building BatchSnapHQ to help small manufacturers ditch paper logs for mobile barcode scanning. Would love to know if this would save your team time during audits? Check it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/
+Hey [PERSONALIZE: First Name], saw your recent post regarding shop floor bottlenecks. Have you tried testing lightweight tools like BatchSnapHQ for instant lot tracking and CSV audit exports? No login required. Check it out live and let me know your thoughts! — DRAFT ONLY
 
 ## Community Reply — Reddit/FB/HN (DRAFT ONLY)
-**Subject:** Audit-ready traceability
-I hear you on the audit stress—manual logs are a nightmare. We’re currently building BatchSnapHQ to solve exactly this by linking raw material lots to finished batches via mobile scan. It’s meant to be a zero-bloat alternative to expensive ERPs. If you have a moment, I’d love your input on the features that would actually help your workflow: https://nikita5sar.github.io/meenik-ai-team/waitlist-batchsnaphq/
+Hey [PERSONALIZE: Username], completely relate to the frustration of managing component batches without bloated software. We put together BatchSnapHQ to solve exactly this with 1-tap mobile lot logging and instant CSV exports directly in the browser (zero login needed). Would love your feedback on how it handles your specific workflow! — DRAFT ONLY

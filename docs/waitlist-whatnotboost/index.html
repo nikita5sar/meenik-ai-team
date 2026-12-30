@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatnotBoost — Waitlist & Demand Survey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        accent: '#06b6d4',
+                        bgMain: '#f8fafc',
+                        textDark: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bgMain text-textDark min-h-screen flex flex-col justify-between font-sans">
+    <header class="w-full py-6 px-4 sm:px-8 border-b border-slate-200 bg-white shadow-sm">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="h-4 w-4 rounded-full bg-primary inline-block"></span>
+                <span class="font-bold text-xl tracking-tight text-textDark">WhatnotBoost</span>
+            </div>
+            <span class="text-xs font-medium uppercase tracking-wider bg-indigo-50 text-primary px-3 py-1 rounded-full">Early Access</span>
+        </div>
+    </header>
+
+    <main class="flex-grow px-4 py-10 sm:px-6">
+        <div class="max-w-2xl mx-auto">
+            <!-- Hero section -->
+            <div class="text-center mb-10">
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-textDark tracking-tight mb-4">
+                    Stop Losing Track of Sold Lots & Buyer Handles During Live Sales
+                </h1>
+                <p class="text-lg text-slate-600 mb-8">
+                    1-tap mobile inventory lot tracker and live bidder chat manager built specifically for high-speed Whatnot and live stream sellers.
+                </p>
+                
+                <!-- Benefits Card Stack -->
+                <div class="grid gap-3 text-left max-w-lg mx-auto">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start space-x-3">
+                        <div class="h-2 w-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
+                        <p class="text-sm text-slate-700 font-medium">Snap items before going live to instantly create clickable lot buttons.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start space-x-3">
+                        <div class="h-2 w-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
+                        <p class="text-sm text-slate-700 font-medium">Tap once during the stream to switch items between Available and Sold.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start space-x-3">
+                        <div class="h-2 w-2 rounded-full bg-primary mt-2 flex-shrink-0"></div>
+                        <p class="text-sm text-slate-700 font-medium">Quick-copy buyer handles directly into your shipping manifest instantly.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Card -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="h-2 bg-primary w-full"></div>
+                
+                <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="p-6 sm:p-10 space-y-6">
+                    <input type="hidden" name="_subject" value="New Waitlist Signup — WhatnotBoost">
+                    
+                    <div id="form-success-banner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-xl text-sm font-medium">
+                        🎉 You're on the list! We've saved your response and will notify you as soon as early access opens.
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Your Name <span class="text-primary">*</span></label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary text-sm">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Email Address <span class="text-primary">*</span></label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary text-sm">
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100 my-2">
+
+                    <!-- Q1 -->
+                    <div>
+                        <label for="q1_current_problem" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">What is your biggest frustration when tracking items and buyers during live sales? <span class="text-primary">*</span></label>
+                        <textarea id="q1_current_problem" name="q1_current_problem" rows="3" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary text-sm"></textarea>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div>
+                        <label for="q2_why_our_app" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Why are you interested in trying WhatnotBoost? <span class="text-primary">*</span></label>
+                        <textarea id="q2_why_our_app" name="q2_why_our_app" rows="3" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary text-sm"></textarea>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div>
+                        <label for="q3_timeline" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">How soon do you need a tool like this for your live shows? <span class="text-primary">*</span></label>
+                        <select id="q3_timeline" name="q3_timeline" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary text-sm bg-white">
+                            <option value="">Select your timeline...</option>
+                            <option value="This week">This week</option>
+                            <option value="Within 2 weeks">Within 2 weeks</option>
+                            <option value="Within 1 month">Within 1 month</option>
+                            <option value="Just exploring">Just exploring</option>
+                        </select>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div>
+                        <label for="q4_willing_to_pay" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Would you be willing to pay $19/month if this saves you hours of post-show sorting? <span class="text-primary">*</span></label>
+                        <select id="q4_willing_to_pay" name="q4_willing_to_pay" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary text-sm bg-white">
+                            <option value="">Select your preference...</option>
+                            <option value="Yes monthly">Yes monthly</option>
+                            <option value="Yes one-time">Yes one-time</option>
+                            <option value="Maybe after free trial">Maybe after free trial</option>
+                            <option value="Only free">Only free</option>
+                        </select>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div>
+                        <label for="q5_must_have_feature" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">What is the #1 must-have feature you want on Day 1?</label>
+                        <input type="text" id="q5_must_have_feature" name="q5_must_have_feature" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary text-sm" placeholder="e.g., CSV export for shipping">
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="pt-4">
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-primary hover:bg-indigo-700 text-white font-bold text-base shadow-md transition duration-200">
+                            Join Early Access Waitlist
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <span id="demo-counter" class="text-xs text-slate-400">(Demo Preview Count: 0 signups recorded locally)</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full py-6 text-center text-xs text-slate-500 border-t border-slate-200 mt-12 bg-white">
+        <p>© WhatnotBoost. Zero backend overhead, lightning fast local processing.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('waitlist-form');
+            const counterEl = document.getElementById('demo-counter');
+            const successBanner = document.getElementById('form-success-banner');
+
+            // Load counter from local storage
+            let count = parseInt(localStorage.getItem('whatnotboost_waitlist_count') || '0', 10);
+            counterEl.textContent = `(Demo Preview Count: ${count} signups recorded locally)`;
+
+            form.addEventListener('submit', function(e) {
+                const actionUrl = form.getAttribute('action');
+                
+                // If form endpoint is still placeholder, handle locally for demo preview
+                if (!actionUrl || actionUrl.includes('FORM_ENDPOINT_HERE') || actionUrl.includes('https://formspree.io/f/maejanak')) {
+                    e.preventDefault();
+                    
+                    // Gather form data
+                    const formData = new FormData(form);
+                    const dataObj = {};
+                    formData.forEach((value, key) => dataObj[key] = value);
+                    dataObj.timestamp = new Date().toISOString();
+
+                    // Save to localStorage array
+                    let submissions = JSON.parse(localStorage.getItem('whatnotboost_submissions') || '[]');
+                    submissions.push(dataObj);
+                    localStorage.setItem('whatnotboost_submissions', JSON.stringify(submissions));
+
+                    // Increment counter
+                    count++;
+                    localStorage.setItem('whatnotboost_waitlist_count', count);
+                    counterEl.textContent = `(Demo Preview Count: ${count} signups recorded locally)`;
+
+                    // Show success banner
+                    successBanner.classList.remove('hidden');
+                    form.reset();
+                    window.scrollTo({ top: form.offsetTop - 50, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

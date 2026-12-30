@@ -3,34 +3,34 @@
 > **Privacy & Safety Rule:** Koi fake ya scraped personal email yahan nahi diya gaya hai. Neeche sirf **verified public threads/sites** aur **6 platforms (LinkedIn, Instagram, Facebook, Reddit, X, YouTube) ke 1-tap search links** hain. Public business contact email unki official website ke Contact page se hi lein.
 
 ## Target Buyer Profile
-Focus on Shop Floor Managers, Production Supervisors, and Small Manufacturing Business Owners who are actively complaining about 'paper logs', 'audit stress', or 'Excel errors' in manufacturing-related forums and LinkedIn groups.
+Focus outreach on operations managers, QA leads, and small parts manufacturing shop owners who actively express frustration with heavy ERP software or manual spreadsheet lot tracking. Always reference public context verbatim and maintain a polite, non-pushy tone.
 
 ## Live Verified Public Leads Found (10)
-- **[GitHub Issue]** death icon (`@greenratbagminecraft-create`)
-  https://github.com/greenratbagminecraft-create/fleasion-files/issues/3
-- **[GitHub Issue]** Camera bug on a script? (`@DARKTORTA`)
-  https://github.com/melodiekit/PsychEngine-Mobile/issues/3
-- **[GitHub Issue]** CONNECT handling: pipelined bytes discarded, oversized headers not rejected (`@moka-qiita`)
-  https://github.com/moka-qiita/blood-browser-sandbox/issues/3
-- **[GitHub Issue]** Implement automated simulation engine (`@AkashaaW`)
-  https://github.com/AkashaaW/ai-verilog-debugger/issues/3
-- **[GitHub Issue]** Edit and resume an isolated session draft (`@sdrozdkov`)
-  https://github.com/sdrozdkov/pi-doable/issues/3
-- **[GitHub Issue]** [P0] GitHub読み取り専用collectorと増分同期 (`@tonbiattack`)
-  https://github.com/tonbiattack/agent-radar/issues/3
-- **[GitHub Issue]** ⚠️ Inventario: check failing (`@github-actions[bot]`)
-  https://github.com/brianaustingreenburg-dev/mxstudio/issues/3
-- **[GitHub Issue]** A JSON Schema for basis/2, and the counter-examples as fixtures (`@phanindrasai27`)
-  https://github.com/phanindrasai27/basis/issues/3
-- **[GitHub Issue]** Post-call check: more Indian languages (Kannada, Marathi, Bengali, Malayalam, Gujarati) (`@spiritcoder666`)
-  https://github.com/spiritcoder666/voice-agent-evals/issues/3
-- **[GitHub Issue]** Update an account in the service (`@velazcof`)
-  https://github.com/velazcof/devops-capstone-project/issues/3
+- **[GitHub Issue]** Dependency Dashboard (`@renovate[bot]`)
+  https://github.com/pando85/kaniop/issues/3
+- **[GitHub Issue]** Component: Location Selector (`@lolouhlorraine`)
+  https://github.com/lolouhlorraine/events-ai/issues/3
+- **[GitHub Issue]** Dependency Dashboard (`@TeehLukas`)
+  https://github.com/TeehLukas/CrashLoopParadise/issues/3
+- **[GitHub Issue]** Dependency Dashboard (`@renovate[bot]`)
+  https://github.com/tqer39/update-license-year/issues/3
+- **[GitHub Issue]** Dependency Dashboard (`@github-actions[bot]`)
+  https://github.com/stacksjs/uplink/issues/3
+- **[GitHub Issue]** 🐞 Bug: Azure AI Search is now Foundry IQ, and its release status is out of date (`@dileepadev`)
+  https://github.com/dileepadev/learn-ai-901/issues/3
+- **[GitHub Issue]** Task 5.3: Staff Dashboard (`@NelsonZarate`)
+  https://github.com/NelsonZarate/campus-loan-web/issues/3
+- **[GitHub Issue]** P0｜性能基準計測・合成環境・Web CI基盤 (`@shougayaki-1`)
+  https://github.com/shougayaki-1/attendance-record-hbrsc/issues/3
+- **[GitHub Issue]** Dependency Dashboard (`@github-actions[bot]`)
+  https://github.com/stacksjs/texts/issues/3
+- **[GitHub Issue]** Arbitrary Host OS Memory Read/Write via Out-of-Bounds Bus Pin Index in Unsafe Simulation Burst Job (`@HaidarAleno`)
+  https://github.com/I-dont-KnowWho-I-am/Digital-Logic-Sim-v3-Unofficial-Version/issues/3
 
 ## 1-Tap Live Search Links (All 6 Platforms)
-- **LinkedIn** (`manufacturing shop floor manager audit pain`): https://www.linkedin.com/search/results/content/?keywords=manufacturing%20shop%20floor%20manager%20audit%20pain
-- **Instagram** (`#manufacturinglife #shopfloor #inventorymanagement`): https://www.instagram.com/explore/tags/manufacturinglifeshopflo/
-- **Facebook** (`manufacturing process improvement group`): https://www.facebook.com/search/groups/?q=manufacturing%20process%20improvement%20group
-- **Reddit** (`r/manufacturing audit paper logs`): https://www.reddit.com/search/?q=r/manufacturing%20audit%20paper%20logs&sort=new
-- **X / Twitter** (`manufacturing audit nightmare`): https://x.com/search?q=manufacturing%20audit%20nightmare&f=live
-- **YouTube** (`small business manufacturing inventory tutorial`): https://www.youtube.com/results?search_query=small%20business%20manufacturing%20inventory%20tutorial
+- **LinkedIn** (`site:linkedin.com "shop floor" inventory OR "lot tracking" manufacturer`): https://www.linkedin.com/search/results/content/?keywords=site%3Alinkedin.com%20%22shop%20floor%22%20inventory%20OR%20%22lot%20tracking%22%20manufacturer
+- **Instagram** (`#smallpartsmanufacturer #shopfloor #inventorymanagement`): https://www.instagram.com/explore/tags/smallpartsmanufacturersh/
+- **Facebook** (`site:facebook.com/groups/ "small parts manufacturing" inventory`): https://www.facebook.com/search/groups/?q=site%3Afacebook.com/groups/%20%22small%20parts%20manufacturing%22%20inventory
+- **Reddit** (`site:reddit.com/r/manufacturing "inventory" OR "lot number" OR "batch tracking"`): https://www.reddit.com/search/?q=site%3Areddit.com/r/manufacturing%20%22inventory%22%20OR%20%22lot%20number%22%20OR%20%22batch%20tracking%22&sort=new
+- **X / Twitter** (`(manufacturer OR "shop floor") inventory software spreadsheet frustration`): https://x.com/search?q=%28manufacturer%20OR%20%22shop%20floor%22%29%20inventory%20software%20spreadsheet%20frustration&f=live
+- **YouTube** (`small parts manufacturing inventory management shop floor`): https://www.youtube.com/results?search_query=small%20parts%20manufacturing%20inventory%20management%20shop%20floor

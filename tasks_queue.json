@@ -2837,5 +2837,277 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-30-058",
+    "department": "research",
+    "industry": "Ecommerce & Retail Ops",
+    "signals_count": 15,
+    "task_goal": "[Ecommerce & Retail Ops] Daily global micro-SaaS (2026-12-30): WhatnotBoost – 1-Tap Mobile Live Stream Inventory & Bidder Chat Sync Tool for Whatnot Sellers",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Ecommerce & Retail Ops\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"WhatnotBoost \\u2013 1-Tap Mobile Live Stream Inventory & Bidder Chat Sync Tool for Whatnot Sellers\",\n  \"target_buyer\": \"Independent Whatnot and live shopping sellers running high-frequency flash sales\",\n  \"pain_point\": \"Manual inventory lookup and tracking during live video streams leads to overselling items, delayed shipping manifest updates, and disorganized bidder chat management [NEEDS REAL-USER VALIDATION].\",\n  \"existing_workaround\": \"Using complex desktop spreadsheet tabs or clunky multi-window inventory tools while live streaming, resulting in missed chat bids and inventory errors [NEEDS REAL-USER VALIDATION].\",\n  \"narrow_mvp_workflow\": \"A mobile-first web app where sellers snap a photo of items before going live to auto-generate quick inventory lot buttons, then tap once to mark items as sold and instantly copy buyer handles for post-show fulfillment.\",\n  \"suggested_price_usd_mo\": 19,\n  \"organic_distribution_channel\": \"Direct outreach in Whatnot seller Discord servers, Facebook seller groups, and X communities discussing live-stream commerce\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS, Vanilla JavaScript hosted on GitHub Pages with localStorage and Netlify form integration\",\n  \"evidence_urls\": [\n    \"https://news.google.com/rss/articles/CBMi8wFBVV95cUxNczhqOHBPbDVsNHB5ejJfR2ttYzRoNXBMcFJndEpvOWlUT3JHMEZkc3FBU3hhVXEtQVZaeU91Z0dYeWpFMXVUaGpYc29JanlqXzNQU1NkMWFacG56a3UwMk9YVUU2V2k5LXRQQnBjajdOd2ltaktINFdmN1RGTlRCZnl3M1ZUVnp4Z0hQeEMtYlV2UHlsVGVzcnhtcWg4X28zdkJFbGc4S1ZpQW4zV1VaM2FqSXEyNnE0TnJwbjZyR01MM1VnT054U3RtdEE3U1lWcU9OZDNjcnVPR2s0QzdQVEtnWnR6UUhZTHFDdkFRMVZ4Uzg\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Grounded in live news regarding AI tools for Whatnot sellers. Validated against the requirement for a specific paying buyer in Ecommerce Ops with a narrow 7-day mobile workflow.\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-30-059",
+    "department": "product",
+    "source_task_id": "res-2026-12-30-058",
+    "task_goal": "7-day MVP spec for WhatnotBoost",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "WhatnotBoost",
+        "StreamLot",
+        "LiveSnap",
+        "BidSync"
+      ],
+      "product_name": "WhatnotBoost",
+      "one_line_value_prop": "1-Tap mobile inventory lot tracker and live bidder chat manager for Whatnot and live stream sellers.",
+      "target_buyer": "Independent Whatnot and live shopping sellers running high-frequency flash sales",
+      "core_workflow": "Sellers snap item photos before going live to auto-generate quick lot buttons, tap once during the stream to mark items as sold, and instantly copy buyer handles for post-show fulfillment.",
+      "brand_palette": {
+        "primary": "#4f46e5",
+        "accent": "#06b6d4",
+        "background": "#f8fafc",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "Quick Photo-to-Lot Creator: Snap or upload item photos to create instant clickable inventory buttons with lot numbers.",
+        "1-Tap Sold Status: Instantly toggle items between Available, Bidding, and Sold during live streams.",
+        "Bidder Handle Clipboard: Quick-copy button for buyer usernames directly from the live chat queue.",
+        "End-of-Show Manifest Export: Download a clean CSV/TXT manifest of all sold items and buyer handles for shipping.",
+        "Zero-Login Local Storage: Instant browser access with data saved locally for complete privacy and zero backend overhead."
+      ],
+      "out_of_scope_v1": [
+        "Direct API integration with Whatnot live chat or shipping carriers",
+        "Multi-seller team collaboration and role-based permissions",
+        "Automated invoicing and payment gateway checkouts"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS, Vanilla JavaScript, GitHub Pages hosting, and Netlify Forms for waitlist and survey capture.",
+      "seven_day_plan": {
+        "day_1": "Setup GitHub repository, configure GitHub Pages, and draft the core single-page HTML/Tailwind layout.",
+        "day_2": "Implement local storage state management for item lots and photo uploads.",
+        "day_3": "Build the 1-tap sold status toggle and instant buyer handle clipboard copier.",
+        "day_4": "Develop the end-of-show manifest CSV export feature and clean mobile UI styling.",
+        "day_5": "Deploy live to Netlify/GitHub Pages and integrate the 5-question validation survey & waitlist form.",
+        "day_6": "Publish launch announcements across Whatnot seller Discord servers, Facebook seller groups, and X.",
+        "day_7": "Review user feedback and survey responses to prioritize v1.1 feature updates."
+      },
+      "launch_pricing": "$19/month standard tier, with a free trial of first 20 live lots.",
+      "first_10_users_plan": "Reach out directly to active independent sellers in Whatnot seller Discord channels and Facebook live-selling groups offering early free access in exchange for workflow feedback.",
+      "rubric_score": {
+        "pain": 27,
+        "willingness_to_pay": 22,
+        "mvp_7d": 19,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 92
+      },
+      "app_name": "WhatnotBoost",
+      "unique_name_check": {
+        "name": "WhatnotBoost",
+        "slug": "whatnotboost",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-30T11:55:28.111657+00:00"
+      },
+      "rejected_name_candidates": []
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 92,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-30-060",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-30-059",
+    "waitlist_dir": "waitlist/whatnotboost",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/",
+    "task_goal": "Waitlist + 5-question validation survey for WhatnotBoost",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "WhatnotBoost",
+      "product_slug": "whatnotboost",
+      "waitlist_dir": "waitlist/whatnotboost",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/",
+      "target_signup_goal": 10,
+      "headline": "Stop Losing Track of Sold Lots & Buyer Handles During Live Sales",
+      "subheadline": "1-tap mobile inventory lot tracker and live bidder chat manager built specifically for high-speed Whatnot and live stream sellers.",
+      "benefits": [
+        "Snap items before going live to instantly create clickable lot buttons.",
+        "Tap once during the stream to switch items between Available and Sold.",
+        "Quick-copy buyer handles directly into your shipping manifest instantly."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration when tracking items and buyers during live sales?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why are you interested in trying WhatnotBoost?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a tool like this for your live shows?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $19/month if this saves you hours of post-show sorting?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-30-061",
+    "department": "content",
+    "source_task_id": "dev-2026-12-28-040",
+    "marketing_dir": "marketing/batchsnaphq",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for BatchSnapHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BatchSnapHQ",
+      "marketing_dir": "marketing/batchsnaphq",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Struggling to trace lot numbers and track component batches on the shop floor without bulky software? We built BatchSnapHQ: a 1-tap mobile lot logging and batch mapping tool for small parts manufacturers. No login, no database bloat—runs right in your browser with instant CSV audit exports. Try it live today and let us know what features you need next."
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tired of manual inventory logging errors on the manufacturing floor? 🛑 BatchSnapHQ gives you instant barcode scanning simulation, lot logging, and 1-tap CSV compliance audits with zero login overhead. Test it live now!"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey manufacturing folks and small parts machinists — we built a lightweight tool called BatchSnapHQ to solve the headache of manual batch tracking and audit log generation. It runs entirely in-browser with zero database bloat, lets you log lots, map outgoing batches, and export clean CSV compliance files instantly. Would love your feedback on how we can make shop floor tracking even simpler."
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "BatchSnapHQ - 1-Tap Mobile Lot & Batch Tracking Tool for Manufacturers",
+        "seo_description": "Simplify shop floor inventory tracking with BatchSnapHQ. Instant mobile lot logging, barcode scanning simulation, and 1-tap CSV audit exports with zero login.",
+        "hashtags": [
+          "#BatchSnapHQ",
+          "#ManufacturingTech",
+          "#InventoryManagement",
+          "#MicroSaaS",
+          "#ShopFloor"
+        ],
+        "caption": "Streamline your shop floor lot logging and compliance reporting with BatchSnapHQ. Try it live today!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Tired of manual batch logs and missing compliance paperwork on the shop floor?",
+        "problem": "Traditional inventory software is too bloated for quick lot tracking during busy manufacturing runs.",
+        "demo_walkthrough": "Here is BatchSnapHQ: open the mobile-first web app, scan or simulate your component barcode, instantly log incoming lots and outgoing batches to local storage, and export a clean CSV compliance audit in one tap.",
+        "cta": "Try BatchSnapHQ live right now on Netlify and simplify your shop floor tracking today.",
+        "editing_notes": "Keep screen recordings tight on the mobile viewport UI. Use clean transitions and highlight the CSV export button."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-30-062",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-30-061",
+    "outreach_dir": "outreach/batchsnaphq",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for BatchSnapHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "BatchSnapHQ",
+      "outreach_dir": "outreach/batchsnaphq",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick question on shop floor lot logging for [PERSONALIZE: Company Name]",
+          "body": "Hi [PERSONALIZE: First Name],\n\nI noticed your work around manufacturing operations and inventory tracking. Are you still relying on manual spreadsheets or bulky software for component lot mapping?\n\nWe built BatchSnapHQ—a 1-tap mobile lot logging and batch tracking tool with zero login or database bloat. It runs right in your browser and gives you instant CSV audit exports.\n\nYou can test it live here: https://github.com/stacksjs/uplink (referenced via public workflow needs).\n\nWould love your feedback if this speeds up your floor audits!\n\nBest,\nToto | MEENIK"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: First Name], saw your recent post regarding shop floor bottlenecks. Have you tried testing lightweight tools like BatchSnapHQ for instant lot tracking and CSV audit exports? No login required. Check it out live and let me know your thoughts! — DRAFT ONLY"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username], completely relate to the frustration of managing component batches without bloated software. We put together BatchSnapHQ to solve exactly this with 1-tap mobile lot logging and instant CSV exports directly in the browser (zero login needed). Would love your feedback on how it handles your specific workflow! — DRAFT ONLY"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

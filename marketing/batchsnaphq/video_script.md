@@ -1,11 +1,11 @@
 # Short Video Script (45s) — BatchSnapHQ
 
-**Hook (0-3s):** Are you still hunting down messy paper logs right before an audit?
+**Hook (0-3s):** Tired of manual batch logs and missing compliance paperwork on the shop floor?
 
-**Problem:** Manual data entry wastes hours and leads to costly errors when trying to link raw material lots to finished batches.
+**Problem:** Traditional inventory software is too bloated for quick lot tracking during busy manufacturing runs.
 
-**Dashboard / Live Demo Walkthrough:** Meet BatchSnapHQ. Open the mobile web app, tap the scan button to capture raw material barcodes instantly, map them to finished production runs, and generate an audit-ready CSV report in under 5 seconds.
+**Dashboard / Live Demo Walkthrough:** Here is BatchSnapHQ: open the mobile-first web app, scan or simulate your component barcode, instantly log incoming lots and outgoing batches to local storage, and export a clean CSV compliance audit in one tap.
 
-**CTA:** Stop chasing paper logs. Join the BatchSnapHQ waitlist at the link below.
+**CTA:** Try BatchSnapHQ live right now on Netlify and simplify your shop floor tracking today.
 
-**Editing Notes:** Use clean, direct screen recordings of the mobile web interface. Fast cuts between paper logbooks and the clean mobile dashboard.
+**Editing Notes:** Keep screen recordings tight on the mobile viewport UI. Use clean transitions and highlight the CSV export button.

@@ -15,24 +15,6 @@
       "show_hn": "CLEAR"
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:26:43.127273+00:00"
-  },
-  {
-    "name": "BatchSnap",
-    "slug": "batchsnap",
-    "is_unique": false,
-    "conflicts": [
-      "Domain batchsnap.com already resolves online",
-      "GitHub repo collision: leehj825/BatchSnap, moeketsi200/BatchSnap"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-27T09:26:44.075304+00:00"
   },
   {
@@ -685,5 +667,20 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-29T20:58:47.942696+00:00"
+  },
+  {
+    "name": "WhatnotBoost",
+    "slug": "whatnotboost",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-30T11:55:28.111657+00:00"
   }
 ]

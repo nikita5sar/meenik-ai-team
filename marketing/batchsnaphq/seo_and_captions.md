@@ -1,9 +1,9 @@
 # Viral SEO & Captions — BatchSnapHQ
 
-**SEO Title:** BatchSnapHQ | Mobile Barcode Scanning & Audit-Ready Traceability for Manufacturers
+**SEO Title:** BatchSnapHQ - 1-Tap Mobile Lot & Batch Tracking Tool for Manufacturers
 
-**SEO Description:** Stop chasing paper logs and messy spreadsheets. BatchSnapHQ is the 1-tap mobile portal for small manufacturers to link raw material lots to finished batches instantly.
+**SEO Description:** Simplify shop floor inventory tracking with BatchSnapHQ. Instant mobile lot logging, barcode scanning simulation, and 1-tap CSV audit exports with zero login.
 
-**Caption:** Eliminate manual data entry and paper logs on your shop floor. BatchSnapHQ gives you instant mobile barcode scanning and audit-ready traceability in seconds. Check out the live waitlist link in bio!
+**Caption:** Streamline your shop floor lot logging and compliance reporting with BatchSnapHQ. Try it live today!
 
-**Hashtags:** #Manufacturing #SupplyChain #InventoryManagement #MicroSaaS #ShopFloor #AuditReady
+**Hashtags:** #BatchSnapHQ #ManufacturingTech #InventoryManagement #MicroSaaS #ShopFloor
