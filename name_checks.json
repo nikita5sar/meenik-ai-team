@@ -1,171 +1,5 @@
 [
   {
-    "name": "TraceMint",
-    "slug": "tracemint",
-    "is_unique": false,
-    "conflicts": [
-      "Domain tracemint.com already resolves online",
-      "GitHub repo collision: FENGJIA666/TraceMint, Akifali-1/tracemint"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:22.550218+00:00"
-  },
-  {
-    "name": "LotPulse",
-    "slug": "lotpulse",
-    "is_unique": false,
-    "conflicts": [
-      "Domain lotpulse.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:23.721016+00:00"
-  },
-  {
-    "name": "PartVolt",
-    "slug": "partvolt",
-    "is_unique": false,
-    "conflicts": [
-      "Domain partvolt.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:24.614767+00:00"
-  },
-  {
-    "name": "BatchNest",
-    "slug": "batchnest",
-    "is_unique": false,
-    "conflicts": [
-      "Domain batchnest.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:25.701452+00:00"
-  },
-  {
-    "name": "BatchSnapHQ",
-    "slug": "batchsnaphq",
-    "is_unique": true,
-    "conflicts": [],
-    "checks": {
-      "dns_com": "CLEAR",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T09:27:26.462701+00:00"
-  },
-  {
-    "name": "TolVibe",
-    "slug": "tolvibe",
-    "is_unique": false,
-    "conflicts": [
-      "Domain tolvibe.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "CLEAR",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T11:11:31.648414+00:00"
-  },
-  {
-    "name": "TolVibe",
-    "slug": "tolvibe",
-    "is_unique": false,
-    "conflicts": [
-      "Domain tolvibe.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "CLEAR",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T11:11:32.190060+00:00"
-  },
-  {
-    "name": "LimitSnap",
-    "slug": "limitsnap",
-    "is_unique": true,
-    "conflicts": [],
-    "checks": {
-      "dns_com": "CLEAR",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "CLEAR",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T11:11:32.825388+00:00"
-  },
-  {
-    "name": "LabelSnap",
-    "slug": "labelsnap",
-    "is_unique": false,
-    "conflicts": [
-      "Domain labelsnap.com already resolves online",
-      "GitHub repo collision: LabelSnap/labelsnap, abhicool09/LABELSNAP"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T18:36:31.811495+00:00"
-  },
-  {
-    "name": "ScanVeri",
-    "slug": "scanveri",
-    "is_unique": true,
-    "conflicts": [],
-    "checks": {
-      "dns_com": "CLEAR",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "CLEAR",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-27T18:36:44.812778+00:00"
-  },
-  {
     "name": "FlakeGuard",
     "slug": "flakeguard",
     "is_unique": false,
@@ -689,5 +523,183 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-30T20:27:06.425831+00:00"
+  },
+  {
+    "name": "ScribePulse",
+    "slug": "scribepulse",
+    "is_unique": false,
+    "conflicts": [
+      "Domain scribepulse.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:22:59.362881+00:00"
+  },
+  {
+    "name": "ScribePulse",
+    "slug": "scribepulse",
+    "is_unique": false,
+    "conflicts": [
+      "Domain scribepulse.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:00.135384+00:00"
+  },
+  {
+    "name": "SoapFlow",
+    "slug": "soapflow",
+    "is_unique": false,
+    "conflicts": [
+      "Domain soapflow.com already resolves online",
+      "GitHub repo collision: amandaghassaei/SoapFlow, ballotsky-cyber/SoapFlow"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:01.390503+00:00"
+  },
+  {
+    "name": "ClinScribe",
+    "slug": "clinscribe",
+    "is_unique": false,
+    "conflicts": [
+      "Domain clinscribe.com already resolves online",
+      "GitHub repo collision: TGMadhusoodhan/Clinscribe, nicolasagurto-lgtm/ClinScribe"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:02.488830+00:00"
+  },
+  {
+    "name": "MedNoteAI",
+    "slug": "mednoteai",
+    "is_unique": false,
+    "conflicts": [
+      "Domain mednoteai.com already resolves online",
+      "GitHub repo collision: tig3r66/mednoteai, salmanvosulipour/MedNoteAI"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:03.638630+00:00"
+  },
+  {
+    "name": "VeloMed",
+    "slug": "velomed",
+    "is_unique": false,
+    "conflicts": [
+      "Domain velomed.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:07.184181+00:00"
+  },
+  {
+    "name": "Chartix",
+    "slug": "chartix",
+    "is_unique": false,
+    "conflicts": [
+      "Domain chartix.com already resolves online",
+      "npm package 'chartix' already exists",
+      "GitHub repo collision: freber6684/Chartix, Vonder85/Chartix"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "TAKEN",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:08.434848+00:00"
+  },
+  {
+    "name": "Remedi",
+    "slug": "remedi",
+    "is_unique": false,
+    "conflicts": [
+      "Domain remedi.com already resolves online",
+      "npm package 'remedi' already exists",
+      "PyPI package 'remedi' already exists",
+      "GitHub repo collision: evandez/REMEDI"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "TAKEN",
+      "pypi": "TAKEN",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:09.426682+00:00"
+  },
+  {
+    "name": "PulseOps",
+    "slug": "pulseops",
+    "is_unique": false,
+    "conflicts": [
+      "Domain pulseops.com already resolves online",
+      "npm package 'pulseops' already exists",
+      "GitHub repo collision: dockopslab/pulseops, nuhanhabib/pulseops"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "TAKEN",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:10.499515+00:00"
+  },
+  {
+    "name": "ScribePulseHQ",
+    "slug": "scribepulsehq",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "UNKNOWN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T12:23:11.406532+00:00"
   }
 ]

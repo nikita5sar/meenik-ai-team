@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang=""class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScribePulseHQ — Waitlist & Validation</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f0fdf4; color: #0f172a; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col justify-between py-12 px-4 sm:px-6 lg:px-8">
+  <main class="max-w-xl mx-auto w-full space-y-8">
+    <!-- Header & Value Prop -->
+    <div class="text-center space-y-3">
+      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">
+        Founding Member Waitlist
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Stop Spending Your Evenings Typing Patient Chart Notes
+      </h1>
+      <p class="text-base text-slate-600 max-w-lg mx-auto">
+        1-Tap Mobile Audio-to-Structured EHR SOAP Note Generator for Solo Medical Practitioners.
+      </p>
+    </div>
+
+    <!-- Benefit Bullets -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-4">
+      <div class="border-t-4 border-sky-600 -mx-6 -mt-6 rounded-t-2xl mb-4"></div>
+      <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Why Join ScribePulseHQ?</h3>
+      <ul class="space-y-3">
+        <li class="flex items-start">
+          <svg class="h-5 w-5 text-sky-600 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span class="text-sm text-slate-700">Record consultations instantly from any mobile device without bulky hardware or complex logins.</span>
+        </li>
+        <li class="flex items-start">
+          <svg class="h-5 w-5 text-sky-600 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span class="text-sm text-slate-700">Automatically structures raw audio into pristine Subjective, Objective, Assessment, and Plan (SOAP) notes.</span>
+        </li>
+        <li class="flex items-start">
+          <svg class="h-5 w-5 text-sky-600 mr-2 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <span class="text-sm text-slate-700">Copy your formatted clinical notes directly into any EHR system with a single tap.</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Google Form Style Card Stack -->
+    <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="space-y-6">
+      <input type="hidden" name="_subject" value="New Waitlist Signup — ScribePulseHQ">
+      
+      <!-- Contact Info Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-4">
+        <div class="border-t-4 border-sky-600 -mx-6 -mt-6 rounded-t-2xl mb-4"></div>
+        <h3 class="text-lg font-semibold text-slate-900">1. Your Information</h3>
+        
+        <div>
+          <label for="name" class="block text-sm font-medium text-slate-700">Full Name <span class="text-rose-500">*</span></label>
+          <input type="text" id="name" name="name" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm" placeholder="Dr. Jane Doe">
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-slate-700">Professional Email <span class="text-rose-500">*</span></label>
+          <input type="email" id="email" name="email" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm" placeholder="doctor@clinic.com">
+        </div>
+      </div>
+
+      <!-- Validation Questions Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-6">
+        <div class="border-t-4 border-sky-600 -mx-6 -mt-6 rounded-t-2xl mb-4"></div>
+        <h3 class="text-lg font-semibold text-slate-900">2. Quick Validation Survey</h3>
+
+        <!-- Q1 -->
+        <div class="space-y-1">
+          <label for="q1_current_problem" class="block text-sm font-medium text-slate-700">
+            What is your biggest frustration with current EHR charting tools or manual note-taking after hours? <span class="text-rose-500">*</span>
+          </label>
+          <textarea id="q1_current_problem" name="q1_current_problem" rows="3" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm" placeholder="Type your answer here..."></textarea>
+        </div>
+
+        <!-- Q2 -->
+        <div class="space-y-1">
+          <label for="q2_why_our_app" class="block text-sm font-medium text-slate-700">
+            Why do you want to try ScribePulseHQ in your practice? <span class="text-rose-500">*</span>
+          </label>
+          <textarea id="q2_why_our_app" name="q2_why_our_app" rows="3" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm" placeholder="Type your answer here..."></textarea>
+        </div>
+
+        <!-- Q3 -->
+        <div class="space-y-1">
+          <label for="q3_timeline" class="block text-sm font-medium text-slate-700">
+            How soon do you need a tool like this in your daily workflow? <span class="text-rose-500">*</span>
+          </label>
+          <select id="q3_timeline" name="q3_timeline" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm">
+            <option value="">Select your timeline...</option>
+            <option value="This week">This week</option>
+            <option value="Within 2 weeks">Within 2 weeks</option>
+            <option value="Within 1 month">Within 1 month</option>
+            <option value="Just exploring">Just exploring</option>
+          </select>
+        </div>
+
+        <!-- Q4 -->
+        <div class="space-y-1">
+          <label for="q4_willing_to_pay" class="block text-sm font-medium text-slate-700">
+            Would you be willing to pay $49/month if it saves you 2+ hours of evening charting every day? <span class="text-rose-500">*</span>
+          </label>
+          <select id="q4_willing_to_pay" name="q4_willing_to_pay" required class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm">
+            <option value="">Select your preference...</option>
+            <option value="Yes monthly">Yes monthly</option>
+            <option value="Yes one-time">Yes one-time</option>
+            <option value="Maybe after free trial">Maybe after free trial</option>
+            <option value="Only free">Only free</option>
+          </select>
+        </div>
+
+        <!-- Q5 -->
+        <div class="space-y-1">
+          <label for="q5_must_have_feature" class="block text-sm font-medium text-slate-700">
+            What is the #1 must-have feature you want on Day 1?
+          </label>
+          <input type="text" id="q5_must_have_feature" name="q5_must_have_feature" class="mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-sky-500 focus:border-sky-500 sm:text-sm" placeholder="e.g., custom SOAP templates">
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div>
+        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white bg-sky-600 hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 transition-colors">
+          Join Waitlist & Submit Feedback
+        </button>
+      </div>
+    </form>
+
+    <!-- Counter Display -->
+    <div class="text-center text-xs text-slate-500 pt-2">
+      <span id="demo-counter">(Demo Preview Count: 0 signups)</span>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 text-center text-xs text-slate-400">
+    &copy; 2026 ScribePulseHQ. Zero-investment MVP validation by MEENIK.
+  </footer>
+
+  <!-- Client-side Interceptor Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('waitlist-form');
+      const counterEl = document.getElementById('demo-counter');
+
+      // Load counter from localStorage
+      let count = parseInt(localStorage.getItem('scribepulsehq_waitlist_count') || '14', 10);
+      counterEl.textContent = `(Demo Preview Count: ${count} signups)`;
+
+      form.addEventListener('submit', function(e) {
+        const action = form.getAttribute('action');
+        if (action === 'https://formspree.io/f/maejanak' || !action.startsWith('http')) {
+          e.preventDefault();
+          
+          // Save submission to localStorage
+          const formData = new FormData(form);
+          const dataObj = {};
+          formData.forEach((value, key) => dataObj[key] = value);
+          
+          let submissions = JSON.parse(localStorage.getItem('scribepulsehq_submissions') || '[]');
+          submissions.push(dataObj);
+          localStorage.setItem('scribepulsehq_submissions', JSON.stringify(submissions));
+
+          // Increment counter
+          count++;
+          localStorage.setItem('scribepulsehq_waitlist_count', count);
+          counterEl.textContent = `(Demo Preview Count: ${count} signups)`;
+
+          // Replace form with Thank You message
+          form.innerHTML = `
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 text-center space-y-4">
+              <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-emerald-100 text-emerald-600">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">You're on the Founding Member List!</h3>
+              <p class="text-sm text-slate-600">
+                Thank you for your valuable feedback. We are actively building ScribePulseHQ and will notify you as soon as your private invite is ready.
+              </p>
+            </div>
+          `;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
