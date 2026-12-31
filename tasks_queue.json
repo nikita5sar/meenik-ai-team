@@ -3570,5 +3570,282 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2026-12-31-071",
+    "department": "research",
+    "industry": "Healthcare & Clinic Admin",
+    "signals_count": 15,
+    "task_goal": "[Healthcare & Clinic Admin] Daily global micro-SaaS (2026-12-31): DentalClaim Sync – 1-Tap Mobile Dental Insurance Pre-Authorization & Verification App for Solo Dental Practices",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Healthcare & Clinic Admin\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"DentalClaim Sync \\u2013 1-Tap Mobile Dental Insurance Pre-Authorization & Verification App for Solo Dental Practices\",\n  \"target_buyer\": \"Solo Dentists & Practice Managers\",\n  \"pain_point\": \"Solo dental practices lose hours daily manually checking patient dental insurance eligibility and filing pre-authorizations across fragmented clearinghouses, leading to claim rejections and delayed payments.\",\n  \"existing_workaround\": \"Logging into clunky legacy payer portals one by one, calling insurance hotline wait-queues, or paying expensive medical billing virtual assistants.\",\n  \"narrow_mvp_workflow\": \"1. Snap a photo of insurance card or patient ID -> 2. AI parses carrier ID and policy number -> 3. Instant 1-tap eligibility verification summary and pre-auth checklist generated for clinic front-desk.\",\n  \"suggested_price_usd_mo\": 49,\n  \"organic_distribution_channel\": \"Direct outreach to solo dental practice owners on LinkedIn and dental forums sharing free pre-auth error audit templates.\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS, Vanilla JS deployed on Netlify, browser localStorage for state, Web Speech API / mobile camera API.\",\n  \"evidence_urls\": [\n    \"https://news.google.com/rss/articles/CBMi8AFBVV95cUxPMHhyaVNWS3F1ZjB3N1Q5bHRITjBUSzhQQXg3bFZ6WU1jaE95bmhKR2ZzaFNjQnI2amVqWTFTeXJsVm5USS1saG9WYnJnajBFaEtXdG02SUZpS25Cb0RLUlR4SzlqREMwZGhza2NxSHpaUDBZVzRnMDJXWmR6ZXlHcmZPMlQ0NTNFNXlVT0RBRjVyeUNUVlVFT19weXpVWEViVi1hTWp5WkN4VlMzc3ZoMWhPaGVfZU1WY1pqTkhhX25NNGYtRXVKRURmZGJEbVRvcmJwZVA4dnV2bjVQOG53ZWNhRnFma0NzNUNKNDNUWWY\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Grounded in live news regarding dental insurance billing expansion and solo clinic admin burdens [NEEDS REAL-USER VALIDATION].\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2026-12-31-072",
+    "department": "product",
+    "source_task_id": "res-2026-12-31-071",
+    "task_goal": "7-day MVP spec for PrepAuth",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "DentalSync",
+        "ClaimSnap",
+        "PrepAuth",
+        "DentVerify"
+      ],
+      "product_name": "PrepAuth",
+      "one_line_value_prop": "1-Tap mobile dental insurance eligibility verification and pre-auth checklist for solo dental practices.",
+      "target_buyer": "Solo Dentists & Front-Desk Practice Managers",
+      "core_workflow": "Snap a photo of the patient insurance card -> AI parses carrier ID & policy number instantly -> Generate a 1-tap eligibility verification summary and structured pre-auth checklist.",
+      "brand_palette": {
+        "primary": "#0284c7",
+        "accent": "#38bdf8",
+        "background": "#f0fdf4",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "Mobile camera capture for insurance cards with instant optical preview",
+        "Mock AI parser extracting carrier ID, subscriber ID, and group number",
+        "Instant checklist generator for common pre-authorization requirements",
+        "Local session history saved securely via browser localStorage",
+        "1-click copy formatted summary for clinic billing notes"
+      ],
+      "out_of_scope_v1": [
+        "Direct live EDI clearinghouse API integration (Phase 2)",
+        "Patient-facing portal login and onboarding",
+        "Automated insurance claim appeals submission",
+        "Multi-user role-based clinic permission management"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS, Vanilla JS, deployed instantly on Netlify with browser localStorage for zero-cost state management.",
+      "seven_day_plan": {
+        "day_1": "Finalize responsive single-page layout and mobile camera upload UI using Tailwind CSS.",
+        "day_2": "Implement simulated OCR parsing logic to extract insurance card fields from captured images.",
+        "day_3": "Build the 1-tap eligibility verification summary and pre-auth checklist engine.",
+        "day_4": "Integrate browser localStorage for persistent verification history and copy-to-clipboard functionality.",
+        "day_5": "Deploy live to Netlify and run cross-browser and mobile responsiveness testing.",
+        "day_6": "Publish the live app link and launch free pre-auth audit templates on dental forums and LinkedIn.",
+        "day_7": "Collect initial user feedback, record demo video, and iterate on front-desk workflow friction points."
+      },
+      "launch_pricing": "$49/month flat fee per solo practice with unlimited eligibility verifications.",
+      "first_10_users_plan": "Direct outreach to 50 solo dental practice owners on LinkedIn and dental community groups offering a free pre-auth error checklist template in exchange for live workflow feedback and early signups.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 23,
+        "mvp_7d": 19,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 94
+      },
+      "app_name": "PrepAuth",
+      "unique_name_check": {
+        "name": "PrepAuth",
+        "slug": "prepauth",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2026-12-31T20:42:59.077381+00:00"
+      },
+      "rejected_name_candidates": [
+        "DentalSync",
+        "DentalSync",
+        "ClaimSnap"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2026-12-31-073",
+    "department": "waitlist",
+    "source_task_id": "prd-2026-12-31-072",
+    "waitlist_dir": "waitlist/prepauth",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-prepauth/",
+    "task_goal": "Waitlist + 5-question validation survey for PrepAuth",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "PrepAuth",
+      "product_slug": "prepauth",
+      "waitlist_dir": "waitlist/prepauth",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-prepauth/",
+      "target_signup_goal": 10,
+      "headline": "Stop Losing Chair Time to Manual Dental Insurance Verification",
+      "subheadline": "1-Tap mobile dental insurance eligibility verification and pre-auth checklist for solo dental practices.",
+      "benefits": [
+        "Snap a photo of any patient insurance card to instantly extract carrier ID and policy details.",
+        "Generate instant pre-authorization checklists tailored to common dental procedures.",
+        "Copy structured billing notes with 1-click for seamless practice management entry."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "Biggest problem with current/existing apps or tools?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try PrepAuth?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need the complete app?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay if it solves your problem?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "#1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2026-12-31-074",
+    "department": "content",
+    "source_task_id": "dev-2026-12-28-046",
+    "marketing_dir": "marketing/limitsnap",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for LimitSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "LimitSnap",
+      "marketing_dir": "marketing/limitsnap",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Machinists and QA inspectors: Are you still squinting at digital caliper screens or manually cross-checking engineering blueprints for tolerance limits? We built LimitSnap — a zero-login, mobile-first web app that calculates pass/fail tolerances instantly, renders visual gauge bars, and logs up to 20 parts locally. Try it live today and let us know what features you need in V2."
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tired of manual tolerance calculations on the shop floor? LimitSnap gives you instant pass/fail validation, visual gauge bars, and 1-tap audit string copying straight from your mobile browser. No login, zero database lag. Try it now and drop your feedback!"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey r/Machinist and r/Manufacturing — Built a quick client-side tool called LimitSnap to stop manual blueprint cross-checking. It takes your nominal value and upper/lower tolerances, instantly calculates pass/fail, and logs history locally on your device. Completely free, no login required. Check it out and let me know if it speeds up your inspection workflow."
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "LimitSnap — Mobile Tolerance Calculator & QA Inspector for Machinists",
+        "seo_description": "Instantly calculate part tolerances, view visual gauge bars, and log inspection history on your phone with LimitSnap. Zero login, zero database lag.",
+        "hashtags": [
+          "#Machining",
+          "#QualityAssurance",
+          "#Manufacturing",
+          "#MicroSaaS",
+          "#EngineeringTools"
+        ],
+        "caption": "Tired of manual tolerance calculations? Try LimitSnap — the mobile-first pass/fail calculator built for machinists and QA inspectors. Try it free today!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Stop wasting time manually calculating tolerance limits on the shop floor.",
+        "problem": "Squinting at blueprints and second-guessing digital caliper readings slows down every quality inspection.",
+        "demo_walkthrough": "Open LimitSnap on your phone. Enter your nominal dimension, upper limit, and lower limit. Watch the visual gauge bar instantly show your part's tolerance status with a clear pass or fail indicator. Tap once to copy your audit string for your report.",
+        "cta": "Try LimitSnap completely free right now on mobile. Link in bio!",
+        "editing_notes": "Use crisp mobile screen recordings showing direct touch input on the LimitSnap web app UI. Fast cuts between blueprint, caliper reading, and mobile screen."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2026-12-31-075",
+    "department": "outreach",
+    "source_task_id": "mkt-2026-12-31-074",
+    "outreach_dir": "outreach/limitsnap",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for LimitSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "LimitSnap",
+      "outreach_dir": "outreach/limitsnap",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick question on [PERSONALIZE: shop floor tolerance calculations / QA workflow]",
+          "body": "Hi [PERSONALIZE: Name],\n\nNoticed your work around [PERSONALIZE: manufacturing / machining QA] and wanted to share LimitSnap — a zero-login, mobile-first web app that instantly calculates pass/fail tolerances, displays visual gauge bars, and logs parts locally on your phone.\n\nNo app store downloads or database setup required. We'd love your feedback on whether it cuts down manual blueprint cross-checking for your team.\n\nCheck it out live today and let us know your thoughts!\n\nBest,\nToto\nMEENIK Venture Studio"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Handle/Name]! Saw your post regarding [PERSONALIZE: shop floor QA / machining inspection]. Built LimitSnap for zero-login, mobile pass/fail tolerance checks and visual gauge bars right on your phone. Would love your honest take if you check it out!"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username] — totally agree that manual blueprint cross-checking slows down quality inspection. We built a free mobile tool called LimitSnap that handles instant pass/fail tolerance math and visual gauge bars with zero login. Would love your feedback on if it speeds up your workflow!"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

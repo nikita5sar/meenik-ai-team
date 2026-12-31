@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepAuth — Waitlist & Demand Validation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f0fdf4; color: #0f172a; }
+        .card-top-bar { height: 6px; background-color: #0284c7; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; }
+    </style>
+</head>
+<body class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto space-y-8">
+        
+        <!-- Header Section -->
+        <div class="text-center space-y-3">
+            <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-700 bg-sky-100 rounded-full">Early Access Waitlist</span>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Stop Losing Chair Time to Manual Dental Insurance Verification</h1>
+            <p class="text-lg text-slate-600">1-Tap mobile dental insurance eligibility verification and pre-auth checklist for solo dental practices.</p>
+        </div>
+
+        <!-- Benefits Card Stack -->
+        <div class="bg-white shadow-md rounded-lg overflow-hidden border border-slate-100">
+            <div class="card-top-bar"></div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <h2 class="text-xl font-semibold text-slate-900">Why Solo Practices Choose PrepAuth</h2>
+                <ul class="space-y-3 text-slate-700">
+                    <li class="flex items-start">
+                        <span class="text-sky-600 font-bold mr-2">✓</span>
+                        <span>Snap a photo of any patient insurance card to instantly extract carrier ID and policy details.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-sky-600 font-bold mr-2">✓</span>
+                        <span>Generate instant pre-authorization checklists tailored to common dental procedures.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-sky-600 font-bold mr-2">✓</span>
+                        <span>Copy structured billing notes with 1-click for seamless practice management entry.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Survey & Waitlist Form Card -->
+        <div class="bg-white shadow-md rounded-lg overflow-hidden border border-slate-100">
+            <div class="card-top-bar"></div>
+            <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="p-6 sm:p-8 space-y-6">
+                <input type="hidden" name="_subject" value="New Waitlist Signup — PrepAuth">
+
+                <div id="success-banner" class="hidden p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg">
+                    Thank you! Your spot on the waitlist is secured and your feedback has been recorded.
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Your Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Work Email <span class="text-red-500">*</span></label>
+                        <input type="email" name="email" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                </div>
+
+                <hr class="border-slate-200">
+
+                <!-- Q1 -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Biggest problem with current/existing apps or tools? <span class="text-red-500">*</span></label>
+                    <textarea name="q1_current_problem" rows="2" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Why do you want to try PrepAuth? <span class="text-red-500">*</span></label>
+                    <textarea name="q2_why_our_app" rows="2" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+                </div>
+
+                <!-- Q3 -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">How soon do you need the complete app? <span class="text-red-500">*</span></label>
+                    <select name="q3_timeline" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <option value="">Select timeline...</option>
+                        <option value="This week">This week</option>
+                        <option value="Within 2 weeks">Within 2 weeks</option>
+                        <option value="Within 1 month">Within 1 month</option>
+                        <option value="Just exploring">Just exploring</option>
+                    </select>
+                </div>
+
+                <!-- Q4 -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Would you be willing to pay if it solves your problem? <span class="text-red-500">*</span></label>
+                    <select name="q4_willing_to_pay" required class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <option value="">Select preference...</option>
+                        <option value="Yes monthly">Yes monthly</option>
+                        <option value="Yes one-time">Yes one-time</option>
+                        <option value="Maybe after free trial">Maybe after free trial</option>
+                        <option value="Only free">Only free</option>
+                    </select>
+                </div>
+
+                <!-- Q5 -->
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">#1 must-have feature you want on Day 1?</label>
+                    <input type="text" name="q5_must_have_feature" class="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+
+                <div>
+                    <button type="submit" class="w-full py-3 px-4 bg-sky-600 hover:bg-sky-700 text-white font-medium rounded-md shadow transition duration-150">
+                        Join Waitlist & Submit Feedback
+                    </button>
+                    <p id="demo-counter" class="text-xs text-center text-slate-500 mt-2">(Demo Preview Count: 0 signups stored locally)</p>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successBanner = document.getElementById('success-banner');
+        const demoCounter = document.getElementById('demo-counter');
+
+        // Update local demo counter on load
+        let signups = JSON.parse(localStorage.getItem('prepauth_waitlist') || '[]');
+        demoCounter.textContent = `(Demo Preview Count: ${signups.length} signups stored locally)`;
+
+        form.addEventListener('submit', function(e) {
+            const actionAttr = form.getAttribute('action');
+            if (actionAttr === 'https://formspree.io/f/maejanak' || !actionAttr) {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const data = {};
+                formData.forEach((value, key) => data[key] = value);
+                data.timestamp = new Date().toISOString();
+
+                signups.push(data);
+                localStorage.setItem('prepauth_waitlist', JSON.stringify(signups));
+
+                successBanner.classList.remove('hidden');
+                demoCounter.textContent = `(Demo Preview Count: ${signups.length} signups stored locally)`;
+                form.reset();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>

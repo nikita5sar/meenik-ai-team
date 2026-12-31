@@ -1,10 +1,10 @@
 # Daily Social Posts (3 Slots) — LimitSnap
 
 ## Morning — LinkedIn
-Machinists and quality inspectors: Are calculation errors on tight-tolerance drawings still costing your shop precious hours and scrap material? We built LimitSnap to eliminate manual math on the shop floor. Enter nominal dimensions and bilateral tolerances for an instant green/red pass-fail verdict. Try it live today: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/
+Machinists and QA inspectors: Are you still squinting at digital caliper screens or manually cross-checking engineering blueprints for tolerance limits? We built LimitSnap — a zero-login, mobile-first web app that calculates pass/fail tolerances instantly, renders visual gauge bars, and logs up to 20 parts locally. Try it live today and let us know what features you need in V2.
 
 ## Afternoon — X / Twitter
-Stop fumbling with calculators and scratch pads on the shop floor. LimitSnap gives you instant mobile dimension verification and pass-fail gauges. No setup fees, zero fluff. Test the live waitlist & tool here: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/
+Tired of manual tolerance calculations on the shop floor? LimitSnap gives you instant pass/fail validation, visual gauge bars, and 1-tap audit string copying straight from your mobile browser. No login, zero database lag. Try it now and drop your feedback!
 
 ## Evening — Community / Reddit-safe
-Hey manufacturing folks — built a quick, zero-cost web tool called LimitSnap to instantly verify part dimensions against blueprint limits without manual math or scrap risk. Check out the live preview and share your feedback on what features you need most: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/
+Hey r/Machinist and r/Manufacturing — Built a quick client-side tool called LimitSnap to stop manual blueprint cross-checking. It takes your nominal value and upper/lower tolerances, instantly calculates pass/fail, and logs history locally on your device. Completely free, no login required. Check it out and let me know if it speeds up your inspection workflow.

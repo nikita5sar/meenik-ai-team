@@ -1,9 +1,9 @@
 # Viral SEO & Captions — LimitSnap
 
-**SEO Title:** LimitSnap — Instant Mobile Dimension & Tolerance Verification Tool
+**SEO Title:** LimitSnap — Mobile Tolerance Calculator & QA Inspector for Machinists
 
-**SEO Description:** Eliminate costly scrap parts with LimitSnap. Enter nominal dimensions and bilateral tolerances for instant green/red pass-fail verdicts on any mobile device.
+**SEO Description:** Instantly calculate part tolerances, view visual gauge bars, and log inspection history on your phone with LimitSnap. Zero login, zero database lag.
 
-**Caption:** Stop fumbling with manual calculations on the shop floor. LimitSnap gives machinists instant green/red pass-fail gauges for precision parts. Try it live today!
+**Caption:** Tired of manual tolerance calculations? Try LimitSnap — the mobile-first pass/fail calculator built for machinists and QA inspectors. Try it free today!
 
-**Hashtags:** #Machining #QualityControl #Manufacturing #CNC #MicroSaaS #LimitSnap
+**Hashtags:** #Machining #QualityAssurance #Manufacturing #MicroSaaS #EngineeringTools

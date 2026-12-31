@@ -1,76 +1,5 @@
 [
   {
-    "name": "FlakeGuard",
-    "slug": "flakeguard",
-    "is_unique": false,
-    "conflicts": [
-      "Domain flakeguard.com already resolves online",
-      "PyPI package 'flakeguard' already exists",
-      "GitHub repo collision: notzorua/flakeguard, AbhishekTopiwala/FlakeGuard"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "TAKEN",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-28T13:11:34.327200+00:00"
-  },
-  {
-    "name": "Flakify",
-    "slug": "flakify",
-    "is_unique": false,
-    "conflicts": [
-      "Domain flakify.com already resolves online",
-      "npm package 'flakify' already exists",
-      "GitHub repo collision: uOttawa-Nanda-Lab/Flakify, Munksgaard/flakify"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "TAKEN",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-28T13:11:35.997866+00:00"
-  },
-  {
-    "name": "TestQuarantine",
-    "slug": "testquarantine",
-    "is_unique": true,
-    "conflicts": [],
-    "checks": {
-      "dns_com": "CLEAR",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "CLEAR",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-28T13:11:36.874441+00:00"
-  },
-  {
-    "name": "Pingsmith",
-    "slug": "pingsmith",
-    "is_unique": false,
-    "conflicts": [
-      "Domain pingsmith.com already resolves online",
-      "GitHub repo collision: aarav-malviya9/pingsmith"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "TAKEN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-28T23:31:44.473647+00:00"
-  },
-  {
     "name": "Pingsmith",
     "slug": "pingsmith",
     "is_unique": false,
@@ -701,5 +630,73 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2026-12-31T12:23:11.406532+00:00"
+  },
+  {
+    "name": "DentalSync",
+    "slug": "dentalsync",
+    "is_unique": false,
+    "conflicts": [
+      "Domain dentalsync.com already resolves online",
+      "GitHub repo collision: Pauuwiii/Dentalsync, Creativemindstack/DentalSync"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T20:42:56.022648+00:00"
+  },
+  {
+    "name": "DentalSync",
+    "slug": "dentalsync",
+    "is_unique": false,
+    "conflicts": [
+      "Domain dentalsync.com already resolves online",
+      "GitHub repo collision: Pauuwiii/Dentalsync, Creativemindstack/DentalSync"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T20:42:56.535807+00:00"
+  },
+  {
+    "name": "ClaimSnap",
+    "slug": "claimsnap",
+    "is_unique": false,
+    "conflicts": [
+      "GitHub repo collision: Reece12378/ClaimSnap, theshreyasnair/claimsnap"
+    ],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T20:42:58.170148+00:00"
+  },
+  {
+    "name": "PrepAuth",
+    "slug": "prepauth",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2026-12-31T20:42:59.077381+00:00"
   }
 ]

@@ -1,16 +1,16 @@
 # FAQ & Objection Replies — LimitSnap
 
 **Q:** Is LimitSnap really free to use?
-**A:** Yes! LimitSnap offers a free tier for individual machinists and small shops with zero upfront cost or credit card required.
+**A:** Yes! LimitSnap is completely free for individual machinists and QA inspectors with zero login or signup required.
 
-**Q:** Do I need to download an app from the app store?
-**A:** No app store download needed. LimitSnap runs directly in any mobile or desktop browser for instant shop-floor access.
+**Q:** Where is my inspection history saved?
+**A:** All your part logs and history are saved securely and locally right on your device's browser storage — zero external database lag.
 
-**Q:** How accurate are the tolerance pass-fail calculations?
-**A:** LimitSnap uses strict mathematical bilateral tolerance formulas to instantly compare nominal inputs against upper and lower blueprint limits.
+**Q:** Do I need to download an app from the App Store?
+**A:** No downloads needed. LimitSnap runs instantly inside any mobile browser as a lightweight, lightning-fast web app.
 
-**Q:** Can I save or export my inspection history?
-**A:** Our upcoming Pro tier introduces session logs and exportable PDF audit reports for quality control compliance.
+**Q:** Can I copy my audit strings for reports?
+**A:** Yes, LimitSnap includes a 1-tap audit string copy feature so you can quickly paste your inspection data into your reports.
 
-**Q:** How do I share feedback or request custom features?
-**A:** You can fill out our quick 5-question survey directly on the waitlist page or drop a note on our community channels!
+**Q:** How can I request custom features for V2?
+**A:** You can try LimitSnap live today and drop your feedback directly or reach out to our team at MEENIK Venture Studio!

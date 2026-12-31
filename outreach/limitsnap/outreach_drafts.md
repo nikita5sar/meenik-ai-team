@@ -1,20 +1,21 @@
 # DRAFT ONLY Outreach Messages — LimitSnap
 
 ## Business Email (DRAFT ONLY)
-**Subject:** Quick question on tolerance checks for [PERSONALIZE: Company Name]
-Hi [PERSONALIZE: First Name],
+**Subject:** Quick question on [PERSONALIZE: shop floor tolerance calculations / QA workflow]
+Hi [PERSONALIZE: Name],
 
-Noticed your team's work in precision manufacturing. Are manual tolerance calculations still causing scrap issues on your shop floor?
+Noticed your work around [PERSONALIZE: manufacturing / machining QA] and wanted to share LimitSnap — a zero-login, mobile-first web app that instantly calculates pass/fail tolerances, displays visual gauge bars, and logs parts locally on your phone.
 
-We built LimitSnap—a zero-install mobile web tool that gives machinists instant green/red pass-fail verdicts for bilateral dimensions, cutting math errors completely.
+No app store downloads or database setup required. We'd love your feedback on whether it cuts down manual blueprint cross-checking for your team.
 
-Would love your feedback on the live tool: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/
+Check it out live today and let us know your thoughts!
 
 Best,
-Toto | MEENIK
+Toto
+MEENIK Venture Studio
 
 ## Short DM — IG/LinkedIn/X (DRAFT ONLY)
-Hey [PERSONALIZE: First Name]! Saw your recent post on CNC machining challenges. Are manual tolerance checks ever slowing down your operators? We created LimitSnap for instant mobile pass-fail checks right at the machine. Check it out here: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/ — would love your thoughts!
+Hey [PERSONALIZE: Handle/Name]! Saw your post regarding [PERSONALIZE: shop floor QA / machining inspection]. Built LimitSnap for zero-login, mobile pass/fail tolerance checks and visual gauge bars right on your phone. Would love your honest take if you check it out!
 
 ## Community Reply — Reddit/FB/HN (DRAFT ONLY)
-Hey [PERSONALIZE: Username]! Completely agree that blueprint math on the shop floor wastes precious time. We put together a lightweight tool called LimitSnap to let machinists verify dimensions instantly on mobile with zero setup. Feel free to test the live preview here: https://nikita5sar.github.io/meenik-ai-team/waitlist-limitsnap/ and let us know what features would make it even more useful for your shop!
+Hey [PERSONALIZE: Username] — totally agree that manual blueprint cross-checking slows down quality inspection. We built a free mobile tool called LimitSnap that handles instant pass/fail tolerance math and visual gauge bars with zero login. Would love your feedback on if it speeds up your workflow!

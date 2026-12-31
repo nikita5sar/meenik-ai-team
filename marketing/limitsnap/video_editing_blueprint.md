@@ -2,66 +2,66 @@
 **Format:** 9:16 Vertical (YouTube Shorts / Reels) | **Duration:** 45s
 
 ## Concept
-9:16 Vertical walkthrough showing shop floor dimension verification using LimitSnap on a smartphone.
+9:16 vertical demonstration showing real-time tolerance pass/fail calculation on the shop floor.
 
 ## Full Voiceover Script
-Tired of math errors on the shop floor turning precision parts into costly scrap? Every minute spent double-checking bilateral tolerance limits manually is time wasted. Watch LimitSnap in action: open your mobile browser, enter your nominal dimension and tolerance limits, and instantly get a clear green or red pass-fail verdict. Stop scrap before it happens. Try LimitSnap live today.
+Stop wasting time manually checking blueprint tolerances. LimitSnap lets you type your nominal size and limits right on your phone. The visual gauge bar instantly tells you pass or fail. Tap once to copy your audit string. No logins, zero friction. Try it live today.
 
 ## Character Sheet (Brand-Safe)
 ### Use These Characters:
-- Friendly, realistic machinist wearing shop safety glasses and clean work polo
-- Clear professional lighting focused on mobile phone screen showing LimitSnap UI
-- Respectful, direct tone demonstrating real productivity gains
+- Friendly quality assurance inspector in workshop attire
+- Realistic hands operating a smartphone
+- Clean, professional shop floor environment with proper safety gear
 ### DO NOT Use:
-- No misleading earnings claims or exaggerated financial guarantees
-- No unsafe workshop behavior (lack of PPE or dangerous machine proximity)
-- No disruptive sound effects or flashing strobe visuals
+- Misleading claims about replacing certified metrology equipment
+- Unsafe shop practices or missing PPE
+- Aggressive or hype-driven personas
 
 ## Shot-by-Shot Edit Timeline (Captions, Beats & Sounds)
 
 ### 00:00-00:05
-- **Visual:** Close-up of machinist looking at a complex CNC blueprint with worried expression.
-- **Spoken Line:** Tired of math errors on the shop floor turning precision parts into costly scrap?
-- **Caption On-Screen:** Stop Costly Scrap Parts
+- **Visual:** Close-up of machinist looking frustrated at a complex blueprint and digital caliper.
+- **Spoken Line:** Stop wasting time manually checking blueprint tolerances.
+- **Caption On-Screen:** Stop Manual Tolerance Checks
 - **Beat / Transition Cue:** Hard cut on beat 1
 - **SFX / Sound Cue:** Subtle mechanical click
 
 ### 00:05-00:15
-- **Visual:** Screen recording of smartphone opening LimitSnap web interface.
-- **Spoken Line:** Every minute spent double-checking bilateral tolerance limits manually is time wasted.
-- **Caption On-Screen:** Instant Mobile Verification
-- **Beat / Transition Cue:** Smooth slide left
-- **SFX / Sound Cue:** Digital whoosh
+- **Visual:** Mobile screen showing LimitSnap interface with nominal input field.
+- **Spoken Line:** LimitSnap lets you type your nominal size and limits right on your phone.
+- **Caption On-Screen:** Instant Pass/Fail Calculation
+- **Beat / Transition Cue:** Quick slide left
+- **SFX / Sound Cue:** Soft UI tap
 
-### 00:15-00:30
-- **Visual:** User typing nominal dimension (50.00) and limits (+0.05 / -0.02) into LimitSnap inputs.
-- **Spoken Line:** Watch LimitSnap in action: open your mobile browser, enter your nominal dimension and tolerance limits...
-- **Caption On-Screen:** Type Nominal & Limits
-- **Beat / Transition Cue:** Fast cut to input field
-- **SFX / Sound Cue:** Tap sound effect
+### 00:15-00:25
+- **Visual:** Visual gauge bar animating to show green pass indicator based on entered tolerances.
+- **Spoken Line:** The visual gauge bar instantly tells you pass or fail.
+- **Caption On-Screen:** Visual Gauge Bar
+- **Beat / Transition Cue:** Zoom in on gauge
+- **SFX / Sound Cue:** Clean digital chime
 
-### 00:30-00:40
-- **Visual:** Screen displays large flashing GREEN pass gauge with automatic deviation breakdown.
-- **Spoken Line:** ...and instantly get a clear green or red pass-fail verdict.
-- **Caption On-Screen:** Instant Pass/Fail Gauge
-- **Beat / Transition Cue:** Zoom in punch
-- **SFX / Sound Cue:** Positive chime
+### 00:25-00:35
+- **Visual:** Tapping 'Copy Audit String' button with confirmation toast notification.
+- **Spoken Line:** Tap once to copy your audit string.
+- **Caption On-Screen:** 1-Tap Audit String Copy
+- **Beat / Transition Cue:** Cut to clipboard action
+- **SFX / Sound Cue:** Whoosh transition
 
-### 00:40-00:45
-- **Visual:** Call-to-action text overlay showing live URL with machinist smiling next to CNC mill.
-- **Spoken Line:** Stop scrap before it happens. Try LimitSnap live today.
-- **Caption On-Screen:** Try Free: Link in Bio
-- **Beat / Transition Cue:** Fade to black
-- **SFX / Sound Cue:** Clean synth resolve
+### 00:35-00:45
+- **Visual:** Call to action overlay displaying web app URL and free tier badge.
+- **Spoken Line:** No logins, zero friction. Try it live today.
+- **Caption On-Screen:** Try Free on Mobile
+- **Beat / Transition Cue:** Fade to end screen
+- **SFX / Sound Cue:** Subtle synth swell
 
 ## 100% Copyright-Safe Original Audio Blueprint
-- **Tempo:** 105 BPM | **Mood:** Focused, industrial, reliable, forward-moving
-- **Original Sound Recipe:** Subtle sub-bass pulse at 105 BPM layered with crisp mid-frequency rhythmic synth plucked strings (analog warm filter) and clean ambient white noise riser.
-- **SFX List:** Mechanical click (0.02s), Digital whoosh transition, Soft mobile tap, Positive success chime
+- **Tempo:** 110 BPM | **Mood:** Focused, industrial, clean, and motivating
+- **Original Sound Recipe:** Warm analog synth bass pulse at 110 BPM layered with crisp electronic percussion stems and ambient mechanical background texture.
+- **SFX List:** Mechanical click (0.02s), Soft UI tap (0.05s), Digital success chime (0.10s), Whoosh transition (0.15s)
 - **Source Rule:** 100% original / YouTube Audio Library / CC0 royalty-free ONLY
 
 ## Copyright & Safety Verification
 - [x] No copyrighted music used
-- [x] No unlicensed video footage or stock watermarks
-- [x] No brand trademark misuse
-- [x] All visuals and UI elements are authentic to MEENIK studio
+- [x] No unlicensed third-party video clips
+- [x] No watermarked stock imagery
+- [x] Zero brand trademark misuse
