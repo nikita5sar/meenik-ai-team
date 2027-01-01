@@ -1,22 +1,16 @@
 # Daily Social Posts (3 Slots) — ScanVeri
 
 ## Morning — LinkedIn
-Manual label verification on the factory floor leaves too much room for costly shipping errors and rework.
+Manual receiving checks in the warehouse lead to missed part numbers, delayed shipments, and constant inventory mismatches.
 
-We built ScanVeri to solve this: instant mobile camera OCR that matches part labels against your work order CSV manifest in seconds.
+We built ScanVeri to solve this: a 1-tap mobile camera verification app that runs client-side OCR and instantly matches labels against your work order CSV with zero server overhead.
 
-No bulky scanners, no manual re-checking. Try it live and share your thoughts: https://nikita5sar.github.io/meenik-ai-team/waitlist-scanveri/
+Try the live demo and join the waitlist today: https://scanveri.netlify.app
 
 ## Afternoon — X / Twitter
-Tired of catching shipping errors only after the pallet leaves the dock? 
+Tired of tedious manual part verification and mismatched shipping manifests? ScanVeri lets you snap a photo of any thermal label, run instant local OCR, and match it against your CSV work order in seconds. No login, no database. 
 
-ScanVeri uses your phone camera to instantly match SKUs, serials, and batch numbers against your work order manifest.
-
-Try the live web app & give feedback: https://nikita5sar.github.io/meenik-ai-team/waitlist-scanveri/
+Test it live: https://scanveri.netlify.app
 
 ## Evening — Community / Reddit-safe
-Hey QA leads and small manufacturers — we built a lightweight mobile tool to automate part label verification without expensive hardware.
-
-Point your phone at a component label, instantly parse OCR text, and get a clear Green/Red check against your CSV manifest.
-
-Check out the live demo and quick feedback survey: https://nikita5sar.github.io/meenik-ai-team/waitlist-scanveri/
+Hey operations and warehouse folks—built a lightweight, browser-based tool called ScanVeri. It uses client-side OCR via mobile camera to scan item labels and match them directly against uploaded work order CSVs with zero server storage or logins needed. Would love feedback from anyone dealing with receiving audits: https://scanveri.netlify.app

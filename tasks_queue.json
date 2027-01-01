@@ -4123,5 +4123,277 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2027-01-01-081",
+    "department": "research",
+    "industry": "Healthcare & Clinic Admin",
+    "signals_count": 15,
+    "task_goal": "[Healthcare & Clinic Admin] Daily global micro-SaaS (2027-01-01): RxDispatch Lite – 1-Tap Mobile Prescription PDF Dispatch & Pharmacy WhatsApp Relay for Solo Practitioners",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Healthcare & Clinic Admin\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"RxDispatch Lite \\u2013 1-Tap Mobile Prescription PDF Dispatch & Pharmacy WhatsApp Relay for Solo Practitioners\",\n  \"target_buyer\": \"Solo medical practitioners and boutique clinic managers\",\n  \"pain_point\": \"Solo doctors spend 30-45 minutes daily manually formatting prescription PDFs, opening WhatsApp or email, and sending them to local pharmacies or patients, leading to lost prescriptions and communication delays.\",\n  \"existing_workaround\": \"Manually downloading PDF reports from legacy EHR software, opening separate WhatsApp Web tabs, typing patient phone numbers, and attaching files one by one.\",\n  \"narrow_mvp_workflow\": \"1. Doctor snaps a photo or types medication name -> 2. App instantly generates a clean, standardized Rx PDF -> 3. One tap dispatches the PDF directly via WhatsApp Web API or SMS to the patient and local pharmacy.\",\n  \"suggested_price_usd_mo\": 29,\n  \"organic_distribution_channel\": \"Direct outreach to independent local clinic directories, medical forums, and GitHub clinic automation communities\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS, Vanilla JS, Netlify Hosting, GitHub Pages, Web Share API\",\n  \"evidence_urls\": [\n    \"https://github.com/obsidian-daemon/clinic-os-automation\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Targeting solo medical practitioners who experience friction in digital prescription delivery. Validated via open-source clinic automation demand on GitHub [NEEDS REAL-USER VALIDATION].\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2027-01-01-082",
+    "department": "product",
+    "source_task_id": "res-2027-01-01-081",
+    "task_goal": "7-day MVP spec for RxDispatch Lite",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "RxSwift",
+        "MedDrop",
+        "PillSync",
+        "Dispensely"
+      ],
+      "product_name": "RxDispatch Lite",
+      "one_line_value_prop": "1-Tap Mobile Prescription PDF Dispatch & Pharmacy WhatsApp Relay for Solo Practitioners",
+      "target_buyer": "Solo medical practitioners and boutique clinic managers",
+      "core_workflow": "1. Doctor types or selects medication details on mobile -> 2. App instantly generates a clean, standardized Rx PDF -> 3. One tap dispatches the PDF directly via Web Share API / WhatsApp to the patient and local pharmacy.",
+      "brand_palette": {
+        "primary": "#0ea5e9",
+        "accent": "#10b981",
+        "background": "#f8fafc",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "Mobile-optimized medication entry form for solo doctors",
+        "Instant client-side PDF generation using jsPDF",
+        "One-tap WhatsApp Web API & native share integration",
+        "Zero-login local session storage for patient history",
+        "Built-in 5-question validation survey & waitlist capture"
+      ],
+      "out_of_scope_v1": [
+        "Full electronic health record (EHR) database integration",
+        "Multi-doctor clinic role-based access control and permissions",
+        "Automated pharmacy insurance claim processing and billing"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS, Vanilla JS, jsPDF, GitHub Pages, Netlify Hosting",
+      "seven_day_plan": {
+        "day_1": "Initialize GitHub repository and configure Netlify continuous deployment for instant global publishing.",
+        "day_2": "Build mobile-first single-screen HTML/Tailwind interface with zero login requirements.",
+        "day_3": "Integrate client-side jsPDF library for instant professional prescription document rendering.",
+        "day_4": "Implement Web Share API and WhatsApp deep-linking for 1-tap PDF relay.",
+        "day_5": "Embed 5-question validation survey and waitlist lead capture form.",
+        "day_6": "Publish live URL to Netlify and deploy social distribution posts across medical developer communities.",
+        "day_7": "Review initial waitlist signups and survey feedback to validate real-user buying intent."
+      },
+      "launch_pricing": "$29/month founding practitioner tier with zero upfront payment links required",
+      "first_10_users_plan": "Direct outreach to 25 solo medical practitioners on independent medical forums, GitHub clinic automation threads, and local clinic directories offering free early access in exchange for structured feedback.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 20,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 94
+      },
+      "app_name": "RxDispatch Lite",
+      "unique_name_check": {
+        "name": "RxDispatch Lite",
+        "slug": "rxdispatch-lite",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2027-01-01T21:10:00.053625+00:00"
+      },
+      "rejected_name_candidates": []
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2027-01-01-083",
+    "department": "waitlist",
+    "source_task_id": "prd-2027-01-01-082",
+    "waitlist_dir": "waitlist/rxdispatch-lite",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-rxdispatch-lite/",
+    "task_goal": "Waitlist + 5-question validation survey for RxDispatch Lite",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "RxDispatch Lite",
+      "product_slug": "rxdispatch-lite",
+      "waitlist_dir": "waitlist/rxdispatch-lite",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-rxdispatch-lite/",
+      "target_signup_goal": 10,
+      "headline": "Stop Wasting Time on Manual Prescription Paperwork Between Consultations",
+      "subheadline": "1-Tap Mobile Prescription PDF Dispatch & Pharmacy WhatsApp Relay for Solo Medical Practitioners",
+      "benefits": [
+        "Instant Mobile Rx Entry: Type or select medication details directly on your phone with zero clutter.",
+        "Client-Side PDF Generation: Instantly render clean, professional prescription documents right in your browser.",
+        "One-Tap WhatsApp & Share: Instantly relay PDFs securely to patients and local pharmacies via native share."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "Biggest problem with current prescription tools or manual paper pads?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try RxDispatch Lite in your daily clinic practice?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a complete zero-login prescription dispatch mobile tool?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $29/month if it saves hours of clinic admin time?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "#1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2027-01-01-084",
+    "department": "content",
+    "source_task_id": "dev-2026-12-29-052",
+    "marketing_dir": "marketing/scanveri",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for ScanVeri",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "ScanVeri",
+      "marketing_dir": "marketing/scanveri",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Manual receiving checks in the warehouse lead to missed part numbers, delayed shipments, and constant inventory mismatches.\n\nWe built ScanVeri to solve this: a 1-tap mobile camera verification app that runs client-side OCR and instantly matches labels against your work order CSV with zero server overhead.\n\nTry the live demo and join the waitlist today: https://scanveri.netlify.app"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tired of tedious manual part verification and mismatched shipping manifests? ScanVeri lets you snap a photo of any thermal label, run instant local OCR, and match it against your CSV work order in seconds. No login, no database. \n\nTest it live: https://scanveri.netlify.app"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey operations and warehouse folks—built a lightweight, browser-based tool called ScanVeri. It uses client-side OCR via mobile camera to scan item labels and match them directly against uploaded work order CSVs with zero server storage or logins needed. Would love feedback from anyone dealing with receiving audits: https://scanveri.netlify.app"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "ScanVeri – 1-Tap Mobile OCR Label & Work Order Verification App",
+        "seo_description": "Streamline warehouse and receiving audits with ScanVeri. Snap part labels using your mobile camera, run client-side OCR, and match against work order CSVs instantly.",
+        "hashtags": [
+          "#WarehouseOps",
+          "#InventoryManagement",
+          "#MicroSaaS",
+          "#SupplyChainTech",
+          "#WebOCR"
+        ],
+        "caption": "Stop struggling with manual shipping verification. ScanVeri provides instant mobile OCR label matching against work order CSVs with zero server storage or logins required. Try it live: https://scanveri.netlify.app"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Still manually matching shipping labels to clipboard spreadsheets in the warehouse?",
+        "problem": "Every missed part number or slow manual check delays your outbound shipping manifest and causes costly errors.",
+        "demo_walkthrough": "Watch ScanVeri in action. Open the mobile web app, load your work order CSV, tap the camera icon to snap the part label, and get an instant green pass-fail match right in your browser.",
+        "cta": "Test the live web app instantly with zero login required at scanveri.netlify.app",
+        "editing_notes": "Keep screen recordings snappy, showing clear smartphone camera capture leading directly to the green pass confirmation state."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2027-01-01-085",
+    "department": "outreach",
+    "source_task_id": "mkt-2027-01-01-084",
+    "outreach_dir": "outreach/scanveri",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for ScanVeri",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "ScanVeri",
+      "outreach_dir": "outreach/scanveri",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick question on warehouse receiving audits for [PERSONALIZE: Company Name]",
+          "body": "Hi [PERSONALIZE: First Name],\n\nI noticed your team managing warehouse receiving and inventory workflows. We built ScanVeri to make part verification faster using client-side mobile OCR that matches thermal labels against your work order CSVs instantly—with zero server storage or logins required.\n\nYou can test the live demo right in your browser here: https://scanveri.netlify.app\n\nWould love to hear how your current receiving checks handle manual part matching.\n\nBest,\nToto\nMEENIK Venture Studio"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: First Name]! Saw your recent post about warehouse operations bottlenecks. If manual part label checks and shipping manifest mismatches slow you down, you might like ScanVeri. It's a 1-tap mobile OCR tool that matches labels to work order CSVs instantly with zero login. Check the live demo: https://scanveri.netlify.app. Would love your feedback!"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username]! Completely understand the headache with manual receiving checks and shipping discrepancies. We built a lightweight tool called ScanVeri to address this exact issue using client-side mobile OCR to match labels against work order CSVs with zero server storage or login. You can try the live demo here: https://scanveri.netlify.app. Would love to know if this fits your current workflow!"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

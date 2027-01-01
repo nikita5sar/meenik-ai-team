@@ -1,22 +1,21 @@
 # DRAFT ONLY Outreach Messages — ScanVeri
 
 ## Business Email (DRAFT ONLY)
-**Subject:** Quick question on batch label verification at [Company Name]
+**Subject:** Quick question on warehouse receiving audits for [PERSONALIZE: Company Name]
 Hi [PERSONALIZE: First Name],
 
-Noticed your work around quality assurance and inventory workflows. I'm Toto with MEENIK, helping manufacturing teams eliminate shipping errors without bulky hardware.
+I noticed your team managing warehouse receiving and inventory workflows. We built ScanVeri to make part verification faster using client-side mobile OCR that matches thermal labels against your work order CSVs instantly—with zero server storage or logins required.
 
-We built ScanVeri—a mobile OCR tool that instantly matches part labels against work order manifests using your phone camera. No setup friction.
+You can test the live demo right in your browser here: https://scanveri.netlify.app
 
-Would you be open to testing our live web app and sharing 2 minutes of feedback?
+Would love to hear how your current receiving checks handle manual part matching.
 
 Best,
-Toto | MEENIK
-
-DRAFT ONLY
+Toto
+MEENIK Venture Studio
 
 ## Short DM — IG/LinkedIn/X (DRAFT ONLY)
-Hi [PERSONALIZE: First Name], saw your post regarding factory floor quality control. Are you still using manual checklists for part labels? We built ScanVeri to let you scan component labels via phone camera against CSV manifests instantly. Want a quick link to test it live? DRAFT ONLY
+Hey [PERSONALIZE: First Name]! Saw your recent post about warehouse operations bottlenecks. If manual part label checks and shipping manifest mismatches slow you down, you might like ScanVeri. It's a 1-tap mobile OCR tool that matches labels to work order CSVs instantly with zero login. Check the live demo: https://scanveri.netlify.app. Would love your feedback!
 
 ## Community Reply — Reddit/FB/HN (DRAFT ONLY)
-Hey [PERSONALIZE: Username], completely understand the frustration with manual SKU checking on the dock. We ran into similar issues and put together ScanVeri—a zero-install mobile web app that does instant OCR verification against CSV work orders. Happy to share the live link if you want to test it out! DRAFT ONLY
+Hey [PERSONALIZE: Username]! Completely understand the headache with manual receiving checks and shipping discrepancies. We built a lightweight tool called ScanVeri to address this exact issue using client-side mobile OCR to match labels against work order CSVs with zero server storage or login. You can try the live demo here: https://scanveri.netlify.app. Would love to know if this fits your current workflow!

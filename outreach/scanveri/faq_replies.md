@@ -1,16 +1,16 @@
 # FAQ & Objection Replies — ScanVeri
 
-**Q:** Does ScanVeri require installing a mobile app from the app store?
-**A:** No installation required! ScanVeri runs directly in your mobile browser as a lightweight web app so your team can start scanning component labels instantly.
+**Q:** Is my inventory and CSV data stored on your servers?
+**A:** No. ScanVeri runs entirely client-side in your mobile browser. Your uploaded work order CSV and camera images are never uploaded or stored on any server, ensuring complete privacy.
 
-**Q:** How does ScanVeri check part labels against work orders?
-**A:** You simply upload your work order CSV manifest to the tool, and your phone camera uses instant OCR to parse the component label and provide a clear Green or Red match verification.
+**Q:** Do I need to download an app or create an account?
+**A:** Zero login or app store download required. ScanVeri is a mobile-first web app that runs directly in your phone's browser for instant access.
 
-**Q:** Is there any cost to test or use the waitlist version?
-**A:** ScanVeri is completely free to test and evaluate during our early validation and waitlist phase as part of the MEENIK zero-investment studio model.
+**Q:** What file formats does ScanVeri support for work orders?
+**A:** ScanVeri supports standard CSV work order files containing part numbers and descriptions for immediate local matching against scanned OCR label text.
 
-**Q:** What kind of hardware or scanners do we need on the factory floor?
-**A:** Zero special hardware needed! ScanVeri works using standard smartphone and tablet cameras that your team already carries in their pockets.
+**Q:** How accurate is the mobile OCR label matching?
+**A:** It uses optimized browser-based OCR engines designed to capture standard thermal shipping and part labels quickly under normal warehouse lighting conditions.
 
-**Q:** How do I share feedback or request custom features for our plant?
-**A:** Every page features a quick 5-question feedback survey built right into the workflow, or you can reply directly to our team outreach messages.
+**Q:** How can I participate in testing or give feedback?
+**A:** You can test the live application instantly at https://scanveri.netlify.app and join our waitlist survey to share your workflow requirements.

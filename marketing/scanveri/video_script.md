@@ -1,11 +1,11 @@
 # Short Video Script (45s) — ScanVeri
 
-**Hook (0-3s):** Stop wasting hours manually checking part labels and risking costly shipping errors.
+**Hook (0-3s):** Still manually matching shipping labels to clipboard spreadsheets in the warehouse?
 
-**Problem:** Manual cross-checking of SKUs, serials, and batch numbers leads to missed mismatches and expensive factory rework.
+**Problem:** Every missed part number or slow manual check delays your outbound shipping manifest and causes costly errors.
 
-**Dashboard / Live Demo Walkthrough:** Meet ScanVeri. Open the mobile web app on your phone, upload your work order CSV, and scan any component label with your camera for instant OCR Green or Red verification.
+**Dashboard / Live Demo Walkthrough:** Watch ScanVeri in action. Open the mobile web app, load your work order CSV, tap the camera icon to snap the part label, and get an instant green pass-fail match right in your browser.
 
-**CTA:** Test the live app and join our early feedback group today at the link below.
+**CTA:** Test the live web app instantly with zero login required at scanveri.netlify.app
 
-**Editing Notes:** Keep screen recordings crisp, showing the live camera interface matching part numbers against the manifest seamlessly.
+**Editing Notes:** Keep screen recordings snappy, showing clear smartphone camera capture leading directly to the green pass confirmation state.
