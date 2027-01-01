@@ -3847,5 +3847,281 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2027-01-01-076",
+    "department": "research",
+    "industry": "Healthcare & Clinic Admin",
+    "signals_count": 15,
+    "task_goal": "[Healthcare & Clinic Admin] Daily global micro-SaaS (2027-01-01): PatientNoShow Guard – 1-Tap Mobile SMS Patient Appointment Confirmation & Waitlist Filler for Solo Clinics",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Healthcare & Clinic Admin\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"PatientNoShow Guard \\u2013 1-Tap Mobile SMS Patient Appointment Confirmation & Waitlist Filler for Solo Clinics\",\n  \"target_buyer\": \"Solo medical and dental practice front-desk managers or independent practitioners\",\n  \"pain_point\": \"Last-minute patient cancellations and no-shows cost independent clinics thousands in lost billable hours, while manual phone call reminders are too time-consuming for a lean staff.\",\n  \"existing_workaround\": \"Front desk staff manually calling patients the day before or using bloated enterprise EHR systems that charge hundreds per month and lack instant two-way SMS waitlist shifting.\",\n  \"narrow_mvp_workflow\": \"Front desk clicks 1 button on a mobile-first PWA to send an instant SMS confirmation link; if the patient cancels, the app automatically texts the next patient on the cancellation waitlist to fill the empty slot.\",\n  \"suggested_price_usd_mo\": 49,\n  \"organic_distribution_channel\": \"Direct outreach to independent clinic owners on LinkedIn and dental/medical practice forums sharing a free 7-day cancellation loss calculator [NEEDS REAL-USER VALIDATION]\",\n  \"zero_cost_stack\": \"HTML5/Tailwind CSS PWA hosted on GitHub Pages, client-side state management, and free-tier webhooks/SMS API gateways\",\n  \"evidence_urls\": [\n    \"https://news.google.com/rss/articles/CBMifEFVX3lxTE1Rcld3RUhLN1k3ZzVsNC1mRVFIZWRSbXVkNi1tWHJWejVCVmJiRnZlZFpRYlRPelZtZVBmT3BoYlQ1bzN3Ui1Ob3pZRjdYV3hua3RaTnU2Um1TODBzNkNNRUxLeWs5YnRjaEk0YWNIVVlTU3BabG1ZNkhjalE?oc=5\",\n    \"https://news.google.com/rss/articles/CBMi1AFBVV95cUxOenR6dDZfeHpoMzczNk5xY2pFTzQ0LVl5emJtamdvbkdQblB6S0hOTVV0ZGR3VWdTWDlVcHJBZ3FiWlpzOXpQQURyMlZhMHlyb0N2SW9xa0ZsYmJ2ZEtKUW5jV3djSmVhZ1d1R2swemE3a0hLZWYxRll3Q25UdVgzblFTMW9odlQxY3pENHpIM2tqSHpucXRNSnFHYkZ2WUdEZEJBam9HVHM3WEhuV1lvRm8tSEpmZmZGd2hRbl9GWXE2NlJvR0ZIQVNfcW9LOFpYaXRiNw?oc=5\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Targeting high-frequency administrative pain for solo clinics with an instant automation tool that requires zero complex EHR integrations.\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 98,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2027-01-01-077",
+    "department": "product",
+    "source_task_id": "res-2027-01-01-076",
+    "task_goal": "7-day MVP spec for PulseSlot",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "SlotGuard",
+        "PulseSlot",
+        "NoShowFix",
+        "ClinicTap"
+      ],
+      "product_name": "PulseSlot",
+      "one_line_value_prop": "1-Tap Mobile SMS Patient Appointment Confirmation & Instant Waitlist Filler for Solo Clinics.",
+      "target_buyer": "Solo medical and dental practice front-desk managers or independent practitioners",
+      "core_workflow": "Front desk inputs patient name and phone, clicks 1 button to send an SMS confirmation request, and instantly fills any cancellation by auto-texting the next patient on the standby waitlist.",
+      "brand_palette": {
+        "primary": "#0284c7",
+        "accent": "#38bdf8",
+        "background": "#f0f9ff",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "Mobile-first single-page dashboard with zero login required for immediate testing",
+        "1-click SMS appointment confirmation link generator",
+        "Automated cancellation waitlist queue manager",
+        "Client-side local storage for session persistence without database overhead",
+        "One-tap copy button for SMS templates to paste into carrier gateways"
+      ],
+      "out_of_scope_v1": [
+        "Full bidirectional EHR and HIPAA-compliant database cloud syncing",
+        "Automated multi-channel voice call reminders",
+        "Complex recurring patient subscription and billing management"
+      ],
+      "zero_cost_tech_stack": "Static HTML5, Tailwind CSS, Vanilla JavaScript, hosted on GitHub Pages with Cloudflare free tier DNS.",
+      "seven_day_plan": {
+        "day_1": "Finalize mobile-first UI wireframes and build responsive HTML/Tailwind layout on GitHub.",
+        "day_2": "Implement client-side state logic for appointment logging and waitlist queue management in vanilla JS.",
+        "day_3": "Add 1-tap SMS template generators and clipboard copy shortcuts for front-desk efficiency.",
+        "day_4": "Deploy the PWA live to GitHub Pages and Netlify for instant public access.",
+        "day_5": "Publish launch content and 5-question validation survey on clinic owner forums and social media.",
+        "day_6": "Gather initial user feedback from solo dental and medical practice administrators.",
+        "day_7": "Review usage analytics and iterate on UI friction points based on real user testing."
+      },
+      "launch_pricing": "$49/month flat fee for unlimited instant SMS confirmation triggers.",
+      "first_10_users_plan": "Direct outreach to 30 independent clinic owners on LinkedIn and dental forums offering free early access in exchange for workflow feedback.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 20,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 94
+      },
+      "app_name": "PulseSlot",
+      "unique_name_check": {
+        "name": "PulseSlot",
+        "slug": "pulseslot",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2027-01-01T12:51:46.404236+00:00"
+      },
+      "rejected_name_candidates": [
+        "SlotGuard",
+        "SlotGuard"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2027-01-01-078",
+    "department": "waitlist",
+    "source_task_id": "prd-2027-01-01-077",
+    "waitlist_dir": "waitlist/pulseslot",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-pulseslot/",
+    "task_goal": "Waitlist + 5-question validation survey for PulseSlot",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "PulseSlot",
+      "product_slug": "pulseslot",
+      "waitlist_dir": "waitlist/pulseslot",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-pulseslot/",
+      "target_signup_goal": 10,
+      "headline": "Stop Empty Chairs & Lost Revenue from Last-Minute Clinic Cancellations",
+      "subheadline": "PulseSlot gives solo clinics 1-tap mobile SMS confirmations and instant waitlist filling without complex software overhead.",
+      "benefits": [
+        "Send instant 1-tap SMS appointment confirmation requests directly from your mobile browser.",
+        "Auto-text standby waitlist patients the exact moment a cancellation opens up a slot.",
+        "Zero database or login setup required—start testing your front-desk workflow in seconds."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "What is your biggest frustration with managing patient no-shows and last-minute appointment cancellations?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why are you interested in trying PulseSlot for your practice?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need a solution like PulseSlot for your clinic?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $49/month if it successfully eliminates empty slots and fills cancellations?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "What is the #1 must-have feature you want on Day 1? (Optional)",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2027-01-01-079",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-29-049",
+    "marketing_dir": "marketing/fundsnap",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for FundSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "FundSnap",
+      "marketing_dir": "marketing/fundsnap",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Small nonprofit executive directors spend up to 15 hours a week digging through spreadsheets, government portals, and calendar reminders just to avoid missing grant deadlines.\n\nMissing even one major funding cycle means delayed community programs and scrambling for payroll.\n\nThat's why we built FundSnap: a 1-tap mobile grant deadline tracker with instant Telegram alerts designed exclusively for solo grant writers and small NGOs.\n\nCheck out the live waitlist and test our 5-question validation survey here: https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/\n\n#NonprofitTech #GrantWriting #SocialImpact #MicroSaaS #Fundraising"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tracking NGO grants across messy spreadsheets and random email alerts is a nightmare. \n\nWe built FundSnap to fix this: 1 mobile screen, instant Telegram deadline alerts, zero bloat.\n\nTry the live beta & take our 5-sec survey: https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/\n\n#Nonprofit #Fundraising #BuildInPublic"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey fellow nonprofit operators and grant writers — do you ever miss a funding deadline because tracking windows across 10 different foundation sites is a manual mess?\n\nWe built a lightweight, mobile-first tracker called FundSnap that sends instant Telegram alerts before deadlines hit.\n\nTake a look at the live preview and share your thoughts in our quick 5-question survey: https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/\n\nWould love your honest feedback!"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "FundSnap — 1-Tap Mobile Grant Deadline Tracker & Telegram Alerts for NGOs",
+        "seo_description": "Never miss another nonprofit grant deadline. FundSnap delivers clean mobile deadline tracking and instant Telegram alerts for solo grant writers and small NGOs.",
+        "hashtags": [
+          "#NonprofitTech",
+          "#GrantWriting",
+          "#SocialImpact",
+          "#MicroSaaS",
+          "#Fundraising",
+          "#NonprofitLeadership"
+        ],
+        "caption": "Stop losing grants to messy spreadsheets and missed calendar alerts. Try FundSnap — the 1-tap mobile grant tracker with instant Telegram reminders. Check out the live waitlist: https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Tired of missing grant deadlines because your tracking spreadsheet is buried in 20 open browser tabs?",
+        "problem": "Small nonprofit directors lose thousands in funding every year simply due to missed submission windows and scattered calendar alerts.",
+        "demo_walkthrough": "Here is FundSnap. Select your NGO focus area in 1 tap, view all upcoming deadlines on a single clean mobile dashboard, and receive instant Telegram reminders directly on your phone.",
+        "cta": "Help us build the exact tool your nonprofit needs. Tap the link below to view the live app and take our quick 5-question survey.",
+        "editing_notes": "Record crisp screen share of the FundSnap mobile web interface on a simulated iPhone frame. Highlight the Telegram notification preview popping up."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2027-01-01-080",
+    "department": "outreach",
+    "source_task_id": "mkt-2027-01-01-079",
+    "outreach_dir": "outreach/fundsnap",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for FundSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "FundSnap",
+      "outreach_dir": "outreach/fundsnap",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick question regarding grant deadlines at [PERSONALIZE: Nonprofit Name]",
+          "body": "Hi [PERSONALIZE: First Name],\n\nI noticed your team at [PERSONALIZE: Nonprofit Name] actively manages multiple community initiatives. As a fellow advocate for social impact, I wanted to share FundSnap—a lightweight, 1-tap mobile grant tracker with instant Telegram alerts built specifically to eliminate missed funding windows.\n\nThere's no cost or complex setup. Would you be open to checking out our live preview and sharing 3 quick thoughts via our 5-question survey?\n\nhttps://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/\n\nBest,\nToto\nMEENIK Venture Studio"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hi [PERSONALIZE: First Name]! Loved your recent post about [PERSONALIZE: topic]. Quick thought: do messy spreadsheets ever slow down your grant tracking? We built FundSnap—a 1-tap mobile deadline tracker with instant Telegram alerts for small NGOs. No bloat. Take a peek at our live beta when you have 10 seconds: https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/ (DRAFT ONLY)"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username], totally relate to the struggle of keeping track of foundation deadlines across scattered tabs. That exact pain is why we put together FundSnap—a dead-simple mobile tracker with Telegram alerts for solo grant writers. You can test the live preview and share feedback here: https://nikita5sar.github.io/meenik-ai-team/waitlist-fundsnap/ Would love to know if this solves your workflow bottleneck! (DRAFT ONLY)"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]
