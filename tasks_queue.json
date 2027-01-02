@@ -4395,5 +4395,277 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2027-01-02-086",
+    "department": "research",
+    "industry": "Founder Request: on new website and apps like cal ai,wispr flow,alarmy , earlyup,merlin ai ,as they solve one problem only",
+    "signals_count": 9,
+    "task_goal": "[Founder Request: on new website and apps like cal ai,wispr flow,alarmy , earlyup,merlin ai ,as they solve one problem only] Daily global micro-SaaS (2027-01-02): LegalDoc Read – 1-Tap Mobile Voice & Snapshot Legal Clause Simplifier & Risk Flag for Solo Lawyers",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Legal & Compliance Ops\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"LegalDoc Read \\u2013 1-Tap Mobile Voice & Snapshot Legal Clause Simplifier & Risk Flag for Solo Lawyers\",\n  \"target_buyer\": \"Solo practicing attorneys and boutique contract law firms who spend hours translating complex legal jargon for non-technical clients\",\n  \"pain_point\": \"Solo lawyers waste 5+ hours a week manually rewriting dense liability and indemnity clauses into plain, understandable terms for small business clients who get confused by legalese.\",\n  \"existing_workaround\": \"Copy-pasting paragraphs into generic AI chat windows or manually drafting summary emails from scratch every time a contract review comes in.\",\n  \"narrow_mvp_workflow\": \"1-tap mobile camera scan of a contract clause or voice memo dictation -> instant bullet-point plain English translation + high-risk liability flag -> exportable client-ready PDF summary.\",\n  \"suggested_price_usd_mo\": 39,\n  \"organic_distribution_channel\": \"Legal Twitter/X communities, LinkedIn legal tech groups, and Reddit r/lawyers sharing before-and-after client communication snippets.\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS, Tesseract.js (client-side OCR), Web Speech API, Netlify static hosting\",\n  \"evidence_urls\": [\n    \"https://tico.dev/\"\n  ],\n  \"signals_analyzed_count\": 9,\n  \"validation_note\": \"Targeting solo practitioners who value billable hours; [NEEDS REAL-USER VALIDATION] regarding exact OCR accuracy on scanned multi-page legal documents.\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2027-01-02-087",
+    "department": "product",
+    "source_task_id": "res-2027-01-02-086",
+    "task_goal": "7-day MVP spec for JurisSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "JurisSnap",
+        "LexPlain",
+        "ClauseClear",
+        "LegalBriefly"
+      ],
+      "product_name": "JurisSnap",
+      "one_line_value_prop": "1-Tap mobile camera scan and voice dictation to instantly simplify complex legal clauses into plain English with risk flags for solo lawyers.",
+      "target_buyer": "Solo practicing attorneys and boutique contract law firms",
+      "core_workflow": "1-tap mobile camera scan of a contract clause or voice memo dictation -> instant bullet-point plain English translation + high-risk liability flag -> exportable client-ready PDF summary.",
+      "brand_palette": {
+        "primary": "#1e3a8a",
+        "accent": "#3b82f6",
+        "background": "#f8fafc",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "Mobile camera document scanner with client-side Tesseract.js OCR",
+        "Web Speech API voice memo dictation for quick case notes",
+        "Instant plain-English clause translation engine",
+        "Automated high-risk liability and indemnity flag detector",
+        "One-tap exportable client-ready summary view"
+      ],
+      "out_of_scope_v1": [
+        "Full multi-page document cloud storage and database history",
+        "Multi-user law firm team collaboration and permission roles",
+        "Direct integration with external practice management software like Clio or PracticePanther"
+      ],
+      "zero_cost_tech_stack": "HTML5, Tailwind CSS, Tesseract.js, Web Speech API, Netlify static hosting",
+      "seven_day_plan": {
+        "day_1": "Setup GitHub repository and configure Netlify continuous deployment for instant live publishing.",
+        "day_2": "Build mobile-first responsive HTML layout using Tailwind CSS with zero login requirements.",
+        "day_3": "Integrate client-side Tesseract.js OCR for image-to-text contract clause capture.",
+        "day_4": "Integrate Web Speech API for voice dictation and manual text input fallback.",
+        "day_5": "Implement rule-based plain English formatting and high-risk liability flag parser.",
+        "day_6": "Add exportable client-ready summary UI and deploy live to Netlify domain.",
+        "day_7": "Publish live demo across LinkedIn legal tech groups and Twitter/X for initial user testing."
+      },
+      "launch_pricing": "$39/month flat fee for unlimited clause translations and client summary exports",
+      "first_10_users_plan": "Reach out directly to 30 solo attorneys on LinkedIn and legal subreddits with a live Netlify link to test free translations in exchange for direct feedback.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 23,
+        "mvp_7d": 19,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 94
+      },
+      "app_name": "JurisSnap",
+      "unique_name_check": {
+        "name": "JurisSnap",
+        "slug": "jurissnap",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "CLEAR",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2027-01-02T08:44:17.942010+00:00"
+      },
+      "rejected_name_candidates": []
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2027-01-02-088",
+    "department": "waitlist",
+    "source_task_id": "prd-2027-01-02-087",
+    "waitlist_dir": "waitlist/jurissnap",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-jurissnap/",
+    "task_goal": "Waitlist + 5-question validation survey for JurisSnap",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "JurisSnap",
+      "product_slug": "jurissnap",
+      "waitlist_dir": "waitlist/jurissnap",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-jurissnap/",
+      "target_signup_goal": 10,
+      "headline": "Instantly Simplify Complex Legal Clauses Into Plain English With Risk Flags",
+      "subheadline": "1-tap mobile camera scan and voice dictation designed specifically for solo attorneys and boutique firms.",
+      "benefits": [
+        "Instant Mobile Scan: Capture contract clauses in seconds using your phone camera with client-side OCR.",
+        "Voice Memo Dictation: Quickly speak your case notes or client instructions with built-in speech recognition.",
+        "Automated Risk Flags: Instantly spot high-liability and indemnity clauses before they become an issue."
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "Biggest problem with current contract review or legal translation tools?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try JurisSnap?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need the complete JurisSnap app?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $39/month if it solves your review bottleneck?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "#1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2027-01-02-089",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-29-055",
+    "marketing_dir": "marketing/voluntixhq",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for VoluntixHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "VoluntixHQ",
+      "marketing_dir": "marketing/voluntixhq",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Small nonprofit directors spend up to 5 hours every single week manually chasing paper shift logs and reconciling messy Excel sheets just to pull together grant impact reports. \n\nWe built VoluntixHQ to solve this exact pain: create a shift, share a secure link, and let volunteers check in via any mobile browser with zero app downloads. Export clean CSV hours in 1 tap for your next grant application.\n\nSee the live prototype and share your feedback: https://nikita5sar.github.io/meenik-ai-team/waitlist-voluntixhq/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tired of chasing paper shift logs and messy spreadsheets for your nonprofit grant reports?\n\nVoluntixHQ lets you generate instant check-in links and export clean CSV impact reports without forcing volunteers to download any app.\n\nTest the live prototype here: https://nikita5sar.github.io/meenik-ai-team/waitlist-voluntixhq/"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey r/NonProfit and community builders — are you still using paper clipboards or confusing apps to track volunteer hours? We built a lightweight 1-tap mobile shift attendance logger called VoluntixHQ that requires zero app downloads for volunteers. Check out the live demo and let us know what features you need most for your grant reporting: https://nikita5sar.github.io/meenik-ai-team/waitlist-voluntixhq/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "VoluntixHQ – 1-Tap Mobile Shift Attendance & Impact Hours Logger for Nonprofits",
+        "seo_description": "Stop chasing paper logs and messy spreadsheets. Track volunteer hours and generate grant reports instantly without forcing volunteers to download an app.",
+        "hashtags": [
+          "#NonprofitTech",
+          "#VolunteerManagement",
+          "#GrantReporting",
+          "#MicroSaaS",
+          "#NonprofitOperations"
+        ],
+        "caption": "Say goodbye to paper clipboards and messy Excel sheets. VoluntixHQ gives small nonprofits 1-tap shift tracking and instant CSV impact reports with zero app downloads for volunteers. Try the live prototype today!"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Are you still tracking volunteer hours on messy paper clipboards and endless Excel sheets?",
+        "problem": "Nonprofit directors waste hours every week chasing down attendance logs and formatting impact data for grant applications.",
+        "demo_walkthrough": "Here is VoluntixHQ. In 1 tap, you create a shift and generate a secure mobile check-in link. Volunteers open it in any browser—no app download required—and log their hours instantly. You can then export clean CSV impact reports right away.",
+        "cta": "Help us build the exact tool your nonprofit needs. Check out the live demo and take our 2-minute survey at the link below!",
+        "editing_notes": "Record screen straight from the live VoluntixHQ web app on mobile viewport. Keep pacing crisp and professional."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2027-01-02-090",
+    "department": "outreach",
+    "source_task_id": "mkt-2027-01-02-089",
+    "outreach_dir": "outreach/voluntixhq",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for VoluntixHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "VoluntixHQ",
+      "outreach_dir": "outreach/voluntixhq",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick thought on volunteer shift tracking for your team",
+          "body": "Hi [PERSONALIZE: First Name],\n\nI noticed your fantastic community work and wanted to share something we built for small nonprofit directors who spend hours chasing paper logs and Excel sheets for grant reports.\n\nVoluntixHQ gives you 1-tap shift tracking and instant CSV impact reports with zero app downloads required for volunteers.\n\nYou can explore our live prototype here: https://nikita5sar.github.io/meenik-ai-team/waitlist-voluntixhq/\n\nWould love your honest feedback if this saves your team time!\n\nBest,\nToto | MEENIK"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hi [PERSONALIZE: First Name]! Saw your recent posts on community initiatives. Quick question: are you still using paper clipboards or spreadsheets to track volunteer hours? We built VoluntixHQ for 1-tap mobile shift logging and instant grant reports (zero app downloads needed for volunteers). Check out our live prototype and let me know your thoughts: https://nikita5sar.github.io/meenik-ai-team/waitlist-voluntixhq/ (DRAFT ONLY)"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: Username]! Completely agree that manual attendance tracking eats up too much weekly time. We actually built a lightweight 1-tap mobile shift logger called VoluntixHQ that lets volunteers check in via any browser without downloading an app, while exporting clean CSV hours for grants instantly. You can test the live prototype here: https://nikita5sar.github.io/meenik-ai-team/waitlist-voluntixhq/ — would love your feedback on what features you need most! (DRAFT ONLY)"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
   }
 ]

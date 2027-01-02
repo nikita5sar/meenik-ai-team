@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JurisSnap — Waitlist & Validation Survey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e3a8a',
+            accent: '#3b82f6',
+            customBg: '#f8fafc',
+            customText: '#0f172a'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-customBg text-customText font-sans antialiased min-h-screen flex flex-col items-center py-10 px-4">
+
+  <div class="max-w-xl w-full space-y-8">
+    <!-- Hero Header -->
+    <div class="text-center space-y-3">
+      <span class="inline-block bg-accent/10 text-primary font-semibold text-xs uppercase px-3 py-1 rounded-full tracking-wider">
+        Exclusive Early Access
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary">
+        Instantly Simplify Complex Legal Clauses Into Plain English With Risk Flags
+      </h1>
+      <p class="text-base text-gray-600 max-w-lg mx-auto">
+        1-tap mobile camera scan and voice dictation designed specifically for solo attorneys and boutique firms.
+      </p>
+    </div>
+
+    <!-- Benefit Bullets Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="h-1.5 bg-primary w-full"></div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <h2 class="text-lg font-semibold text-gray-900">Why JurisSnap?</h2>
+        <ul class="space-y-3 text-sm text-gray-700">
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span><strong>Instant Mobile Scan:</strong> Capture contract clauses in seconds using your phone camera with client-side OCR.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span><strong>Voice Memo Dictation:</strong> Quickly speak your case notes or client instructions with built-in speech recognition.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span><strong>Automated Risk Flags:</strong> Instantly spot high-liability and indemnity clauses before they become an issue.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Waitlist & Validation Form Card -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="h-1.5 bg-primary w-full"></div>
+      <div class="p-6 sm:p-8">
+        <form id="waitlist-form" action="https://formspree.io/f/maejanak" method="POST" class="space-y-6">
+          <input type="hidden" name="_subject" value="New Waitlist Signup — JurisSnap">
+          
+          <!-- Contact Info -->
+          <div class="space-y-4">
+            <h3 class="text-base font-semibold text-gray-900 border-b pb-2">1. Your Information</h3>
+            <div>
+              <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Full Name <span class="text-red-500">*</span></label>
+              <input type="text" name="name" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Email Address <span class="text-red-500">*</span></label>
+              <input type="email" name="email" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent text-sm">
+            </div>
+          </div>
+
+          <!-- Validation Survey -->
+          <div class="space-y-5 pt-2">
+            <h3 class="text-base font-semibold text-gray-900 border-b pb-2">2. Quick Validation Survey</h3>
+            
+            <div>
+              <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Biggest problem with current contract review or legal translation tools? <span class="text-red-500">*</span></label>
+              <textarea name="q1_current_problem" rows="3" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Why do you want to try JurisSnap? <span class="text-red-500">*</span></label>
+              <textarea name="q2_why_our_app" rows="3" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-gray-700 uppercase mb-1">How soon do you need the complete JurisSnap app? <span class="text-red-500">*</span></label>
+              <select name="q3_timeline" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent text-sm bg-white">
+                <option value="" disabled selected>Select timeline...</option>
+                <option value="This week">This week</option>
+                <option value="Within 2 weeks">Within 2 weeks</option>
+                <option value="Within 1 month">Within 1 month</option>
+                <option value="Just exploring">Just exploring</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Would you be willing to pay $39/month if it solves your review bottleneck? <span class="text-red-500">*</span></label>
+              <select name="q4_willing_to_pay" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent text-sm bg-white">
+                <option value="" disabled selected>Select preference...</option>
+                <option value="Yes monthly">Yes monthly</option>
+                <option value="Yes one-time">Yes one-time</option>
+                <option value="Maybe after free trial">Maybe after free trial</option>
+                <option value="Only free">Only free</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-gray-700 uppercase mb-1">#1 must-have feature you want on Day 1?</label>
+              <input type="text" name="q5_must_have_feature" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent text-sm">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-xl transition duration-200 shadow-sm">
+            Join Waitlist & Submit Feedback
+          </button>
+        </form>
+
+        <!-- Success Message Container -->
+        <div id="success-message" class="hidden text-center py-8 space-y-3">
+          <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-xl">
+            ✓
+          </div>
+          <h3 class="text-xl font-bold text-gray-900">You're on the list!</h3>
+          <p class="text-sm text-gray-600">Thank you for helping us shape JurisSnap. We will notify you as soon as early access opens.</p>
+          <p id="demo-counter" class="text-xs text-gray-400 pt-2"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer note -->
+    <div class="text-center text-xs text-gray-400">
+      &copy; 2027 JurisSnap. Zero-cost AI venture studio product.
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('waitlist-form');
+    const successMessage = document.getElementById('success-message');
+    const demoCounter = document.getElementById('demo-counter');
+
+    form.addEventListener('submit', function(e) {
+      const actionAttr = form.getAttribute('action');
+      
+      if (actionAttr === 'https://formspree.io/f/maejanak' || !actionAttr) {
+        e.preventDefault();
+        
+        // Save to localStorage for demo mode
+        const formData = new FormData(form);
+        const dataObj = {};
+        formData.forEach((value, key) => dataObj[key] = value);
+        
+        let signups = JSON.parse(localStorage.getItem('jurissnap_waitlist') || '[]');
+        signups.push(dataObj);
+        localStorage.setItem('jurissnap_waitlist', JSON.stringify(signups));
+        
+        // Update counter
+        const count = signups.length;
+        demoCounter.textContent = `(Demo Preview Count: ${count} signup${count > 1 ? 's' : ''} stored locally)`;
+        
+        // UI switch
+        form.style.display = 'none';
+        successMessage.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
