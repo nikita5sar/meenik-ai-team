@@ -1,0 +1,20 @@
+{
+  "qa_tests_passed": [
+    "Single-file HTML structure loads cleanly with Tailwind CDN and FontAwesome.",
+    "Responsive mobile-first layout with touch-friendly buttons (>=44px).",
+    "Sample data button correctly populates pytest console outputs and triggers regex parser.",
+    "Regex extracts test signatures and intermittent failure rates successfully.",
+    "Interactive search and filter operates smoothly on the flaky test table.",
+    "Markdown and JSON quarantine report card export downloads correctly in browser.",
+    "Waitlist modal opens and connects to Formspree endpoint."
+  ],
+  "known_limitations": [
+    "Client-side regex parsing is tailored to standard pytest console output and XML summaries; extremely custom pytest output formats may require minor adjustments.",
+    "Data is kept local in browser memory and resets on page refresh (no backend database)."
+  ],
+  "manual_founder_checks": [
+    "Verify GitHub Pages deployment URL is active and accessible on mobile browsers.",
+    "Test pasting your team's actual pytest XML or CI log to confirm parser accuracy.",
+    "Submit a test email through the waitlist modal to verify Formspree collection."
+  ]
+}

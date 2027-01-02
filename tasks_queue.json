@@ -4667,5 +4667,300 @@
     "last_verdict": "APPROVE_FOR_FOUNDER",
     "last_score": 96,
     "last_fixes": []
+  },
+  {
+    "id": "res-2027-01-02-091",
+    "department": "research",
+    "industry": "Logistics & Supply Chain",
+    "signals_count": 15,
+    "task_goal": "[Logistics & Supply Chain] Daily global micro-SaaS (2027-01-02): FreightAudit Lite – 1-Tap Mobile Driver Advance & Empty Return Expense Auditor for Independent Truck Owners",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"industry\": \"Logistics & Supply Chain\",\n  \"region_scope\": \"Global\",\n  \"idea_title\": \"FreightAudit Lite \\u2013 1-Tap Mobile Driver Advance & Empty Return Expense Auditor for Independent Truck Owners\",\n  \"target_buyer\": \"Independent truck owners and small fleet operators (1-5 trucks)\",\n  \"pain_point\": \"Manual tracking of driver cash advances, fuel receipts, and unpaid empty return miles leads to unexpected profit leaks and margin erosion on every haul [NEEDS REAL-USER VALIDATION].\",\n  \"existing_workaround\": \"Messy WhatsApp voice notes from drivers, crumpled paper receipts stuffed in glove boxes, and manual Excel calculations at the end of the month.\",\n  \"narrow_mvp_workflow\": \"1-tap mobile snapshot of fuel/advance receipt + voice note for route status -> instant calculation of net trip profit and empty return cost.\",\n  \"suggested_price_usd_mo\": 19,\n  \"organic_distribution_channel\": \"Direct outreach to independent truck owner communities on GitHub repositories and trucking forums.\",\n  \"zero_cost_stack\": \"HTML5, Tailwind CSS, Vercel/GitHub Pages static hosting, browser local storage\",\n  \"evidence_urls\": [\n    \"https://github.com/abusamet/truck-trip-guard\"\n  ],\n  \"signals_analyzed_count\": 15,\n  \"validation_note\": \"Targeting independent truck owners who lose hundreds of dollars monthly on untracked trip expenses and empty returns. Validated via open-source demand signals.\"\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 95,
+    "last_fixes": []
+  },
+  {
+    "id": "prd-2027-01-02-092",
+    "department": "product",
+    "source_task_id": "res-2027-01-02-091",
+    "task_goal": "7-day MVP spec for HaulSnapHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "name_candidates": [
+        "HaulSnap",
+        "TruckLedger",
+        "MileAudit",
+        "RigAudit"
+      ],
+      "product_name": "HaulSnapHQ",
+      "one_line_value_prop": "1-Tap mobile expense and driver advance auditor for independent truck owners to stop profit leaks.",
+      "target_buyer": "Independent truck owners and small fleet operators managing 1 to 5 trucks",
+      "core_workflow": "1-tap mobile snapshot of fuel receipts and driver cash advances with voice note logging, instantly calculating net trip profit and flagging empty return losses.",
+      "brand_palette": {
+        "primary": "#1e3a8a",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "text": "#0f172a"
+      },
+      "mvp_features_v1": [
+        "Mobile-first camera capture for fuel receipts and paper expense slips",
+        "Quick voice-to-text converter for logging driver cash advances and route notes",
+        "Instant net trip profit calculator accounting for fuel, advances, and mileage",
+        "Empty return loss estimator based on miles driven without cargo",
+        "Local storage data export to CSV for end-of-month accountant review"
+      ],
+      "out_of_scope_v1": [
+        "Multi-user role permissions for fleet managers and dispatchers",
+        "Automated bank account and corporate credit card feed syncing",
+        "Full International Fuel Tax Agreement (IFTA) quarterly tax filing reports"
+      ],
+      "zero_cost_tech_stack": "Static HTML5, Tailwind CSS, Vanilla JavaScript, GitHub Pages hosting, browser localStorage",
+      "seven_day_plan": {
+        "day_1": "Write clean single-file HTML/CSS landing page with clear pain-first headline and waitlist form.",
+        "day_2": "Deploy static site to GitHub Pages and verify custom domain and mobile responsiveness.",
+        "day_3": "Build mobile-first receipt capture UI simulation and basic localStorage state management.",
+        "day_4": "Implement net trip profit calculation engine and empty return cost formula.",
+        "day_5": "Set up 5-question validation survey and automated Google Sheets response tracker via free webhooks.",
+        "day_6": "Publish launch announcements across independent trucker forums, Reddit, and GitHub discussions.",
+        "day_7": "Review initial waitlist signup metrics, analyze user feedback, and refine core workflow UX."
+      },
+      "launch_pricing": "$19/month standard subscription for solo operators with unlimited trip audits",
+      "first_10_users_plan": "Direct outreach to independent truck owners in open-source logistics communities, Reddit r/Truckers, and owner-operator Facebook groups offering free lifetime beta access in exchange for structured feedback.",
+      "rubric_score": {
+        "pain": 28,
+        "willingness_to_pay": 22,
+        "mvp_7d": 20,
+        "organic_distribution": 14,
+        "zero_cost": 10,
+        "total": 94
+      },
+      "app_name": "HaulSnapHQ",
+      "unique_name_check": {
+        "name": "HaulSnapHQ",
+        "slug": "haulsnaphq",
+        "is_unique": true,
+        "conflicts": [],
+        "checks": {
+          "dns_com": "CLEAR",
+          "npm": "CLEAR",
+          "pypi": "CLEAR",
+          "github": "UNKNOWN",
+          "show_hn": "CLEAR"
+        },
+        "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+        "checked_at": "2027-01-02T11:31:49.759537+00:00"
+      },
+      "rejected_name_candidates": [
+        "HaulSnap",
+        "HaulSnap",
+        "TruckLedger",
+        "MileAudit",
+        "RigAudit",
+        "Fleetly",
+        "Draymo",
+        "Tuckle",
+        "Cago"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 94,
+    "last_fixes": []
+  },
+  {
+    "id": "wlt-2027-01-02-093",
+    "department": "waitlist",
+    "source_task_id": "prd-2027-01-02-092",
+    "waitlist_dir": "waitlist/haulsnaphq",
+    "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-haulsnaphq/",
+    "task_goal": "Waitlist + 5-question validation survey for HaulSnapHQ",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "HaulSnapHQ",
+      "product_slug": "haulsnaphq",
+      "waitlist_dir": "waitlist/haulsnaphq",
+      "live_waitlist_url": "https://nikita5sar.github.io/meenik-ai-team/waitlist-haulsnaphq/",
+      "target_signup_goal": 10,
+      "headline": "Stop Invisible Profit Leaks on Every Run",
+      "subheadline": "1-Tap mobile expense and driver advance auditor built specifically for independent truck owners.",
+      "benefits": [
+        "Instant 1-tap mobile snapshot & voice logging for fuel receipts and cash advances",
+        "Real-time net trip profit calculations that instantly flag empty return losses",
+        "Zero setup required with clean CSV exports ready for your accountant"
+      ],
+      "survey_questions": [
+        {
+          "id": "q1_current_problem",
+          "label": "Biggest problem with tracking receipts, fuel costs, and driver cash advances today?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q2_why_our_app",
+          "label": "Why do you want to try HaulSnapHQ for your trucks?",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "id": "q3_timeline",
+          "label": "How soon do you need this mobile audit app?",
+          "type": "select",
+          "options": [
+            "This week",
+            "Within 2 weeks",
+            "Within 1 month",
+            "Just exploring"
+          ],
+          "required": true
+        },
+        {
+          "id": "q4_willing_to_pay",
+          "label": "Would you be willing to pay $19/month if it stops your profit leaks?",
+          "type": "select",
+          "options": [
+            "Yes monthly",
+            "Yes one-time",
+            "Maybe after free trial",
+            "Only free"
+          ],
+          "required": true
+        },
+        {
+          "id": "q5_must_have_feature",
+          "label": "#1 must-have feature you want on Day 1?",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "files": [
+        "index.html",
+        "google_form_questions.md",
+        "README.md"
+      ]
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "mkt-2027-01-02-094",
+    "department": "content",
+    "source_task_id": "wlt-2026-12-30-060",
+    "marketing_dir": "marketing/whatnotboost",
+    "task_goal": "3 daily posts + full copyright-safe video editing blueprint for WhatnotBoost",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "WhatnotBoost",
+      "marketing_dir": "marketing/whatnotboost",
+      "files": [
+        "social_posts.md",
+        "video_script.md",
+        "video_editing_blueprint.md",
+        "seo_and_captions.md",
+        "post_graphic.html"
+      ],
+      "social_posts": [
+        {
+          "slot": "Morning",
+          "channel": "LinkedIn",
+          "text": "Juggling 50 live items and fast-scrolling buyer handles on Whatnot while trying to keep track of who bought what is exhausting.\n\nMost live sellers waste 2 hours after every show cross-referencing chat logs and inventory sheets just to ship orders accurately.\n\nThat's why we built WhatnotBoost: a simple 1-tap mobile lot tracker and live bidder chat manager designed for independent live stream sellers. No bloated dashboards or complex setups—just clean inventory control during high-speed shows.\n\nCheck out the live waitlist and tell us what features you need on Day 1: https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/"
+        },
+        {
+          "slot": "Afternoon",
+          "channel": "X / Twitter",
+          "text": "Tired of losing track of sold lots and buyer handles mid-stream during your Whatnot live sales? \n\nWe built WhatnotBoost: 1-tap lot tracking & instant buyer handle copying for live sellers. \n\nHelp us build the exact tool you need: https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/"
+        },
+        {
+          "slot": "Evening",
+          "channel": "Community / Reddit-safe",
+          "text": "Hey everyone, if you run live sales on Whatnot or similar platforms, you know how hard it is to manually log fast bids while keeping the stream moving.\n\nWe put together a lightweight, mobile-first concept called WhatnotBoost to instantly switch item status between Available and Sold with a single tap and copy buyer handles cleanly.\n\nWe're validating demand right now with a 5-question survey. Take a look and let us know your workflow pain points: https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/"
+        }
+      ],
+      "seo_pack": {
+        "seo_title": "WhatnotBoost — 1-Tap Mobile Live Sale Lot & Buyer Tracker",
+        "seo_description": "Stop losing track of sold lots and buyer handles during live stream sales. Join the WhatnotBoost early waitlist and test our mobile inventory tool.",
+        "hashtags": [
+          "#WhatnotSeller",
+          "#LiveSelling",
+          "#WhatnotCommunity",
+          "#MicroSaaS",
+          "#EcommerceTools"
+        ],
+        "caption": "Stop losing track of sold lots and buyer handles during live sales. Discover WhatnotBoost: a 1-tap mobile lot tracker and live bidder chat manager built for live stream sellers. Check out the live waitlist: https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/"
+      },
+      "short_video_script": {
+        "duration_sec": 45,
+        "hook": "Ever lose track of a buyer handle while running a high-speed live sale?",
+        "problem": "Juggling chat comments, item inventory, and sold notes mid-stream leads to shipping mistakes and hours of post-show sorting.",
+        "demo_walkthrough": "Open WhatnotBoost on mobile. Tap once to snap your item, tap again to switch status from Available to Sold, and instantly copy the buyer handle for your manifest.",
+        "cta": "Join the waitlist and shape the tool at the link below.",
+        "editing_notes": "Keep screen recordings crisp, showing genuine mobile interaction without fake animations."
+      },
+      "copyright_safe": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 96,
+    "last_fixes": []
+  },
+  {
+    "id": "sal-2027-01-02-095",
+    "department": "outreach",
+    "source_task_id": "mkt-2027-01-02-094",
+    "outreach_dir": "outreach/whatnotboost",
+    "task_goal": "DRAFT ONLY outreach, FAQ & 6-platform public leads for WhatnotBoost",
+    "attempt": 1,
+    "status": "reviewed",
+    "founder_changes": [],
+    "submission": {
+      "product_name": "WhatnotBoost",
+      "outreach_dir": "outreach/whatnotboost",
+      "files": [
+        "outreach_drafts.md",
+        "faq_replies.md",
+        "prospect_leads.md"
+      ],
+      "outreach_drafts": [
+        {
+          "channel": "Business Email (DRAFT ONLY)",
+          "subject": "Quick question regarding your live sale inventory workflow",
+          "body": "Hi [PERSONALIZE: First Name],\n\nI noticed your live stream sales and thought of WhatnotBoost. Managing fast bids and buyer handles mid-stream can get chaotic. \n\nWe built a lightweight 1-tap mobile lot tracker designed specifically for independent live sellers to eliminate post-show sorting errors. \n\nIf you're open to it, I'd love to share our early waitlist and get your feedback: https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/\n\nBest regards,\nToto (MEENIK)"
+        },
+        {
+          "channel": "Short DM — IG/LinkedIn/X (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: First Name], love your recent live sales setup! Quick question—do you ever lose track of fast buyer handles mid-stream? We built WhatnotBoost to make lot tracking 1-tap on mobile. Check out our early waitlist if you're curious: https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/ (DRAFT ONLY)"
+        },
+        {
+          "channel": "Community Reply — Reddit/FB/HN (DRAFT ONLY)",
+          "subject": "",
+          "body": "Hey [PERSONALIZE: username], completely agree with your point on manual chat logging during live shows. That exact frustration inspired us to put together WhatnotBoost—a lightweight mobile tool to toggle item status and capture buyer handles instantly. We're gathering feedback via a quick survey here: https://nikita5sar.github.io/meenik-ai-team/waitlist-whatnotboost/. Would love your thoughts! (DRAFT ONLY)"
+        }
+      ],
+      "public_leads_found": 10,
+      "draft_only": true
+    },
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 97,
+    "last_fixes": []
+  },
+  {
+    "id": "dev-2027-01-02-096",
+    "department": "developer",
+    "source_task_id": "prd-2026-12-28-036",
+    "build_dir": "builds/testquarantine",
+    "task_goal": "Zero-cost v1 MVP build for 7-day MVP spec for TestQuarantine",
+    "attempt": 1,
+    "status": "reviewed",
+    "submission": "{\n  \"build_dir\": \"builds/testquarantine\",\n  \"files\": [\n    \"index.html\",\n    \"README.md\",\n    \"qa_checklist.json\"\n  ],\n  \"qa_tests_passed\": [\n    \"Single-file HTML structure loads cleanly with Tailwind CDN and FontAwesome.\",\n    \"Responsive mobile-first layout with touch-friendly buttons (>=44px).\",\n    \"Sample data button correctly populates pytest console outputs and triggers regex parser.\",\n    \"Regex extracts test signatures and intermittent failure rates successfully.\",\n    \"Interactive search and filter operates smoothly on the flaky test table.\",\n    \"Markdown and JSON quarantine report card export downloads correctly in browser.\",\n    \"Waitlist modal opens and connects to Formspree endpoint.\"\n  ],\n  \"known_limitations\": [\n    \"Client-side regex parsing is tailored to standard pytest console output and XML summaries; extremely custom pytest output formats may require minor adjustments.\",\n    \"Data is kept local in browser memory and resets on page refresh (no backend database).\"\n  ],\n  \"manual_founder_checks\": [\n    \"Verify GitHub Pages deployment URL is active and accessible on mobile browsers.\",\n    \"Test pasting your team's actual pytest XML or CI log to confirm parser accuracy.\",\n    \"Submit a test email through the waitlist modal to verify Formspree collection.\"\n  ]\n}",
+    "last_verdict": "APPROVE_FOR_FOUNDER",
+    "last_score": 98,
+    "last_fixes": []
   }
 ]

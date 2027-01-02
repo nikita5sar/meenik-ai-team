@@ -1,177 +1,5 @@
 [
   {
-    "name": "Voluntix",
-    "slug": "voluntix",
-    "is_unique": false,
-    "conflicts": [
-      "Domain voluntix.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:39.919281+00:00"
-  },
-  {
-    "name": "Voluntix",
-    "slug": "voluntix",
-    "is_unique": false,
-    "conflicts": [
-      "Domain voluntix.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:40.596954+00:00"
-  },
-  {
-    "name": "ShiftLogix",
-    "slug": "shiftlogix",
-    "is_unique": false,
-    "conflicts": [
-      "Domain shiftlogix.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:41.278116+00:00"
-  },
-  {
-    "name": "CivicPulse",
-    "slug": "civicpulse",
-    "is_unique": false,
-    "conflicts": [
-      "Domain civicpulse.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:42.007223+00:00"
-  },
-  {
-    "name": "HourSync",
-    "slug": "hoursync",
-    "is_unique": false,
-    "conflicts": [
-      "Domain hoursync.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:42.846657+00:00"
-  },
-  {
-    "name": "Vesta",
-    "slug": "vesta",
-    "is_unique": false,
-    "conflicts": [
-      "Domain vesta.com already resolves online",
-      "npm package 'vesta' already exists",
-      "PyPI package 'vesta' already exists",
-      "Show HN mention: Show HN: Agentic – Vesta AI Explorer"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "TAKEN",
-      "pypi": "TAKEN",
-      "github": "UNKNOWN",
-      "show_hn": "TAKEN"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:44.171178+00:00"
-  },
-  {
-    "name": "Gively",
-    "slug": "gively",
-    "is_unique": false,
-    "conflicts": [
-      "Domain gively.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:44.976189+00:00"
-  },
-  {
-    "name": "Krowd",
-    "slug": "krowd",
-    "is_unique": false,
-    "conflicts": [
-      "Domain krowd.com already resolves online",
-      "npm package 'krowd' already exists"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "TAKEN",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:46.318994+00:00"
-  },
-  {
-    "name": "Zesta",
-    "slug": "zesta",
-    "is_unique": false,
-    "conflicts": [
-      "Domain zesta.com already resolves online"
-    ],
-    "checks": {
-      "dns_com": "TAKEN",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:47.024173+00:00"
-  },
-  {
-    "name": "VoluntixHQ",
-    "slug": "voluntixhq",
-    "is_unique": true,
-    "conflicts": [],
-    "checks": {
-      "dns_com": "CLEAR",
-      "npm": "CLEAR",
-      "pypi": "CLEAR",
-      "github": "UNKNOWN",
-      "show_hn": "CLEAR"
-    },
-    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
-    "checked_at": "2026-12-29T20:58:47.942696+00:00"
-  },
-  {
     "name": "WhatnotBoost",
     "slug": "whatnotboost",
     "is_unique": true,
@@ -694,5 +522,179 @@
     },
     "note": "Public web/code/DNS check only (not a formal legal trademark search).",
     "checked_at": "2027-01-02T08:44:17.942010+00:00"
+  },
+  {
+    "name": "HaulSnap",
+    "slug": "haulsnap",
+    "is_unique": false,
+    "conflicts": [
+      "Domain haulsnap.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:37.200499+00:00"
+  },
+  {
+    "name": "HaulSnap",
+    "slug": "haulsnap",
+    "is_unique": false,
+    "conflicts": [
+      "Domain haulsnap.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:38.544322+00:00"
+  },
+  {
+    "name": "TruckLedger",
+    "slug": "truckledger",
+    "is_unique": false,
+    "conflicts": [
+      "Domain truckledger.com already resolves online",
+      "GitHub repo collision: sugalyzaky-ops/TruckLedger, Alex0502y/truckledger"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:39.910658+00:00"
+  },
+  {
+    "name": "MileAudit",
+    "slug": "mileaudit",
+    "is_unique": false,
+    "conflicts": [
+      "Domain mileaudit.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:41.882523+00:00"
+  },
+  {
+    "name": "RigAudit",
+    "slug": "rigaudit",
+    "is_unique": false,
+    "conflicts": [
+      "Domain rigaudit.com already resolves online",
+      "npm package 'rigaudit' already exists",
+      "GitHub repo collision: zsj1227/RigAudit"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "TAKEN",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:42.755639+00:00"
+  },
+  {
+    "name": "Fleetly",
+    "slug": "fleetly",
+    "is_unique": false,
+    "conflicts": [
+      "Domain fleetly.com already resolves online",
+      "npm package 'fleetly' already exists",
+      "GitHub repo collision: pathaksomesh06/Fleetly, sathasivamrangasamy/fleetly"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "TAKEN",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:44.422536+00:00"
+  },
+  {
+    "name": "Draymo",
+    "slug": "draymo",
+    "is_unique": false,
+    "conflicts": [
+      "Domain draymo.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "CLEAR",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:45.717457+00:00"
+  },
+  {
+    "name": "Tuckle",
+    "slug": "tuckle",
+    "is_unique": false,
+    "conflicts": [
+      "Domain tuckle.com already resolves online",
+      "GitHub repo collision: SloppyWyn/Tuckle, Muhammad-AnasKhan/tuckle"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "TAKEN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:47.354022+00:00"
+  },
+  {
+    "name": "Cago",
+    "slug": "cago",
+    "is_unique": false,
+    "conflicts": [
+      "Domain cago.com already resolves online"
+    ],
+    "checks": {
+      "dns_com": "TAKEN",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "UNKNOWN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:48.326779+00:00"
+  },
+  {
+    "name": "HaulSnapHQ",
+    "slug": "haulsnaphq",
+    "is_unique": true,
+    "conflicts": [],
+    "checks": {
+      "dns_com": "CLEAR",
+      "npm": "CLEAR",
+      "pypi": "CLEAR",
+      "github": "UNKNOWN",
+      "show_hn": "CLEAR"
+    },
+    "note": "Public web/code/DNS check only (not a formal legal trademark search).",
+    "checked_at": "2027-01-02T11:31:49.759537+00:00"
   }
 ]
